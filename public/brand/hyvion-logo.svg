@@ -1,0 +1,24 @@
+<svg width="240" height="56" viewBox="0 0 240 56" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hyvion Technologies">
+  <defs>
+    <linearGradient id="hyvionGradA" x1="4" y1="6" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8EDBFF" />
+      <stop offset="50%" stop-color="#168BFF" />
+      <stop offset="100%" stop-color="#00D9FF" />
+    </linearGradient>
+    <linearGradient id="hyvionGradB" x1="12" y1="8" x2="44" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D9FF" />
+      <stop offset="100%" stop-color="#168BFF" />
+    </linearGradient>
+  </defs>
+  <!-- Hexagonal Orbit & Stylized H Mark -->
+  <path d="M26 4L45.05 15V37L26 48L6.95 37V15L26 4Z" stroke="url(#hyvionGradA)" stroke-width="2.2" fill="#06162D" fill-opacity="0.65" />
+  <path d="M17.5 16.5V35.5" stroke="#8EDBFF" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M34.5 16.5V35.5" stroke="#00D9FF" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M17.5 26H34.5" stroke="url(#hyvionGradB)" stroke-width="3.2" stroke-linecap="round" />
+  <circle cx="26" cy="26" r="2.6" fill="#FFFFFF" />
+  <circle cx="45.05" cy="15" r="2.2" fill="#00D9FF" />
+  <circle cx="6.95" cy="37" r="2.2" fill="#8EDBFF" />
+  <!-- Wordmark -->
+  <text x="58" y="29" fill="#FFFFFF" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" letter-spacing="0.06em">HYVION</text>
+  <text x="59" y="43" fill="#8EDBFF" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.28em">TECHNOLOGIES</text>
+</svg>
