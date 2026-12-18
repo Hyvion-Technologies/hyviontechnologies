@@ -6,11 +6,11 @@ export const SITE_CONFIG = {
     role: "CEO & Founder",
     image: "/team/muhammad-zain-shabbir-v2.jpg",
     quote:
-      "At Hyvion Technologies, our goal is simple: combine thoughtful design, reliable software engineering, and clear digital strategy so every business we partner with can innovate with confidence and grow sustainably.",
-    bio: "As CEO & Founder of Hyvion Technologies, Muhammad Zain Shabbir leads the agency's vision, client partnerships, and quality standards across custom web development, e-commerce, Shopify, WordPress, SEO, and digital marketing.",
+      "Good software and web design come down to clarity: listening carefully to how a business actually works, building clean systems that hold up over time, and staying accountable after launch.",
+    bio: "As CEO & Founder of Hyvion Technologies, Muhammad Zain Shabbir oversees client partnerships, technical direction, and delivery standards across custom websites, custom-built e-commerce stores, Shopify, WordPress, SEO, and digital marketing.",
   },
   description:
-    "Hyvion Technologies is a modern software development and digital solutions agency building custom websites, e-commerce experiences, Shopify and WordPress platforms, SEO systems, and digital growth strategies.",
+    "Hyvion Technologies is a software development and digital agency building custom websites, bespoke e-commerce stores from scratch, Shopify and WordPress platforms, technical SEO, and digital marketing programs.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://hyviontechnologies.example",
   contact: {
     emailPlaceholder: "hello@hyviontechnologies.example",
@@ -29,8 +29,8 @@ export const SITE_CONFIG = {
     { label: "About", href: "/about" },
     { label: "Services", href: "/services", hasMegaMenu: true },
     { label: "Portfolio", href: "/portfolio" },
+    { label: "Process", href: "/process" },
     { label: "Blog", href: "/blog" },
-    { label: "Careers", href: "/careers" },
     { label: "Contact", href: "/contact" },
   ],
 } as const;
@@ -40,43 +40,43 @@ export const PROCESS_STEPS = [
     number: "01",
     title: "Discover",
     description:
-      "Understand the client's business, audience, technical landscape, goals, and functional requirements.",
-    deliverable: "Discovery Brief & Requirement Map",
+      "We review your business model, customers, existing site or store, and practical goals before writing a single line of code.",
+    deliverable: "Project Brief & Scope Outline",
   },
   {
     number: "02",
     title: "Strategize",
     description:
-      "Create the project roadmap, information architecture, conversion plan, and scalable technical strategy.",
-    deliverable: "Technical Architecture & Roadmap",
+      "We map out the sitemap, technical stack, content structure, and delivery milestones so expectations are clear from the start.",
+    deliverable: "Architecture Plan & Timeline",
   },
   {
     number: "03",
     title: "Design",
     description:
-      "Develop modern, brand-aligned, and user-friendly interfaces with interactive prototypes and design systems.",
-    deliverable: "Interactive UI/UX Prototype",
+      "We design clean, responsive page layouts and interface components tailored to your brand and easy for visitors to navigate.",
+    deliverable: "Interactive Design Prototype",
   },
   {
     number: "04",
     title: "Develop",
     description:
-      "Build reliable, high-performance, and scalable digital solutions with clean engineering and best practices.",
-    deliverable: "Production-Ready Codebase",
+      "We engineer the frontend, integrations, and CMS or storefront templates with clean, maintainable code.",
+    deliverable: "Staging Build & Codebase",
   },
   {
     number: "05",
     title: "Launch",
     description:
-      "Test across devices, optimize Core Web Vitals and SEO foundations, and launch the final product smoothly.",
-    deliverable: "QA Verification & Live Deployment",
+      "We test across desktop and mobile devices, verify forms, redirects, and SEO metadata, and deploy smoothly to production.",
+    deliverable: "QA Sign-Off & Production Release",
   },
   {
     number: "06",
     title: "Grow",
     description:
-      "Provide ongoing improvements, analytics-informed iteration, maintenance, and reliable technical support.",
-    deliverable: "Continuous Optimization & Support",
+      "After launch, we support updates, technical maintenance, SEO improvements, and marketing campaigns as your needs evolve.",
+    deliverable: "Ongoing Support & Optimization",
   },
 ] as const;
 
@@ -85,43 +85,64 @@ export const WHY_CHOOSE_ITEMS = [
     id: "client-focused",
     title: "Client-Focused Approach",
     description:
-      "Every engagement begins with listening. We align architecture, design decisions, and timelines directly with your business objectives.",
-    tag: "Partnership First",
+      "We start by understanding how your business operates and how customers buy from you—then tailor the scope to what actually matters.",
+    tag: "Partnership",
   },
   {
     id: "modern-tech",
     title: "Modern Technology",
     description:
-      "We build on resilient, future-ready stacks—TypeScript, Next.js, headless commerce, and semantic web standards—without bloated legacy dependencies.",
-    tag: "Future-Ready Stack",
+      "We use proven, maintainable tools—TypeScript, React, Next.js, custom full-stack commerce architectures, Shopify 2.0, and clean WordPress setups—without unnecessary bloat.",
+    tag: "Engineering",
   },
   {
     id: "creative-solutions",
     title: "Creative Solutions",
     description:
-      "We pair visual craft with pragmatic problem-solving so your digital presence feels distinct, memorable, and effortless to navigate.",
-    tag: "Bespoke Craft",
+      "Every layout is designed around your brand and content rather than forcing your company into a recycled theme.",
+    tag: "Design",
   },
   {
     id: "quality-development",
     title: "Quality Development",
     description:
-      "Clean component architecture, responsive precision, accessibility awareness, and rigorous QA are built into every sprint from day one.",
-    tag: "Engineering Rigor",
+      "Responsive testing, accessibility checks, clean code structure, and fast page loads are part of standard delivery.",
+    tag: "Standards",
   },
   {
     id: "scalable-experiences",
     title: "Scalable Digital Experiences",
     description:
-      "Whether launching a brand site or a high-catalog storefront, we structure systems that expand smoothly as your traffic and product lines grow.",
-    tag: "Built to Scale",
+      "We structure pages, catalogs, and CMS templates so your team can add new products, articles, and services without rebuilding.",
+    tag: "Longevity",
   },
   {
     id: "reliable-support",
     title: "Reliable Support",
     description:
-      "Launch is only the beginning. We offer structured maintenance, performance monitoring, and responsive guidance long after go-live.",
-    tag: "Long-Term Reliability",
+      "You get direct communication and dependable post-launch maintenance whenever updates, fixes, or new features are needed.",
+    tag: "Support",
+  },
+] as const;
+
+export const SHOW_TESTIMONIALS = false;
+
+export const PROOF_STRIP_ITEMS = [
+  {
+    value: "Custom-coded",
+    label: "No recycled themes",
+  },
+  {
+    value: "Next.js · Shopify · WordPress",
+    label: "One coordinated team",
+  },
+  {
+    value: "Mobile-first",
+    label: "Tested on every breakpoint",
+  },
+  {
+    value: "< 24h",
+    label: "Response time",
   },
 ] as const;
 
@@ -137,29 +158,29 @@ export interface TestimonialPlaceholder {
 export const TESTIMONIAL_PLACEHOLDERS: TestimonialPlaceholder[] = [
   {
     id: "testimonial-slot-1",
-    label: "Client Testimonial Placeholder 01",
+    label: "Client Review Slot 01",
     quote:
-      "[Verified client testimonial will be added here once approved for publication. This slot is reserved for feedback on Custom Website Development engagements.]",
-    authorPlaceholder: "Client Representative (Placeholder)",
-    rolePlaceholder: "Role & Company Name (Pending Approval)",
+      "Verified client feedback for Custom Website Development engagements will be published here once approved by the client.",
+    authorPlaceholder: "Client Name (Pending Publication)",
+    rolePlaceholder: "Title & Organization",
     projectType: "Custom Website Development",
   },
   {
     id: "testimonial-slot-2",
-    label: "Client Testimonial Placeholder 02",
+    label: "Client Review Slot 02",
     quote:
-      "[Verified client testimonial will be added here once approved for publication. This slot is reserved for feedback on E-commerce & Shopify Development projects.]",
-    authorPlaceholder: "Client Representative (Placeholder)",
-    rolePlaceholder: "Role & Company Name (Pending Approval)",
+      "Verified client feedback for E-commerce and Shopify Development projects will be published here once approved by the client.",
+    authorPlaceholder: "Client Name (Pending Publication)",
+    rolePlaceholder: "Title & Organization",
     projectType: "E-commerce & Shopify",
   },
   {
     id: "testimonial-slot-3",
-    label: "Client Testimonial Placeholder 03",
+    label: "Client Review Slot 03",
     quote:
-      "[Verified client testimonial will be added here once approved for publication. This slot is reserved for feedback on SEO & Digital Marketing partnerships.]",
-    authorPlaceholder: "Client Representative (Placeholder)",
-    rolePlaceholder: "Role & Company Name (Pending Approval)",
+      "Verified client feedback for SEO and Digital Marketing partnerships will be published here once approved by the client.",
+    authorPlaceholder: "Client Name (Pending Publication)",
+    rolePlaceholder: "Title & Organization",
     projectType: "SEO & Digital Marketing",
   },
 ];

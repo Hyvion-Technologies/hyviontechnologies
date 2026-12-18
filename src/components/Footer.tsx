@@ -46,15 +46,10 @@ export function Footer() {
   }
 
   return (
-    <footer className="relative overflow-hidden bg-[#06162D] text-white border-t border-[#8EDBFF]/15">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[42rem] -translate-x-1/2 rounded-full bg-[#168BFF]/15 blur-3xl"
-      />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+    <footer className="bg-[#06162D] text-white border-t border-[#8EDBFF]/15">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-10">
         {/* Top Row: Newsletter Bar */}
-        <div className="mb-14 grid gap-6 rounded-3xl border border-[#8EDBFF]/20 bg-[#0B2242]/65 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+        <div className="mb-14 grid gap-6 rounded-xl border border-[#8EDBFF]/15 bg-[#081C38] p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00D9FF]">
               Insights &amp; Updates
@@ -83,7 +78,7 @@ export function Footer() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#168BFF] to-[#00D9FF] px-6 py-3 text-sm font-semibold text-[#06162D] transition hover:brightness-105 disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#168BFF] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#00D9FF] hover:text-[#06162D] disabled:opacity-60"
               >
                 {status === "loading" ? "Sending..." : "Subscribe"}
                 <ArrowRight className="h-4 w-4" />

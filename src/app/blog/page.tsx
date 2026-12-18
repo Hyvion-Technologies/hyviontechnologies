@@ -7,24 +7,23 @@ export const metadata: Metadata = {
   title: "Blog & Insights",
   description:
     "Read technical insights and practical guides from Hyvion Technologies on custom web engineering, Shopify, WordPress, technical SEO, and digital marketing.",
+  alternates: { canonical: "/blog" },
 };
 
 export default function BlogPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-navy-mesh pt-32 pb-20 sm:pt-40 sm:pb-24 text-white">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-70" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-3xl space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#00D9FF]/35 bg-[#0B2242]/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#8EDBFF]">
+      <section className="bg-navy-mesh pt-32 pb-20 sm:pt-40 sm:pb-24 text-white border-b border-[#8EDBFF]/15">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal className="max-w-3xl space-y-5">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8EDBFF]">
               Blog &amp; Insights
-            </span>
-            <h1 className="text-4xl font-bold sm:text-5xl lg:text-6xl leading-[1.08]">
-              Ideas on Engineering,{" "}
-              <span className="text-gradient-light">Commerce &amp; Growth</span>
+            </p>
+            <h1 className="text-3xl font-semibold sm:text-5xl leading-[1.12]">
+              Notes on Web Engineering, Commerce &amp; Search
             </h1>
             <p className="text-base sm:text-lg leading-relaxed text-[#8EDBFF]/85">
-              Practical perspectives from the Hyvion Technologies team on building faster websites, cleaner storefronts, and sustainable organic discovery.
+              Practical articles from the Hyvion Technologies team on website architecture, Shopify and WordPress maintenance, and technical SEO.
             </p>
           </Reveal>
         </div>

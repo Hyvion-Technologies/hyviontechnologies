@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/data/site";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description: `Terms and Conditions for ${SITE_CONFIG.name}.`,
+  alternates: { canonical: "/terms-and-conditions" },
 };
 
 export default function TermsPage() {

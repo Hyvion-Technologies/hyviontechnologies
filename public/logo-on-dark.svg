@@ -1,0 +1,17 @@
+<svg width="248" height="48" viewBox="0 0 248 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hyvion Technologies">
+  <defs>
+    <linearGradient id="hyvionDarkSwoosh" x1="8" y1="6" x2="62" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8EDBFF" />
+      <stop offset="50%" stop-color="#168BFF" />
+      <stop offset="100%" stop-color="#00D9FF" />
+    </linearGradient>
+  </defs>
+  <!-- Placeholder dark-background brand mark: replace /public/logo-on-dark.svg with final asset -->
+  <path d="M10 34C10 20 26 9 48 11" stroke="url(#hyvionDarkSwoosh)" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M52 14C52 28 36 39 14 37" stroke="#8EDBFF" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" />
+  <rect x="20" y="14" width="3.8" height="20" rx="1.9" fill="#FFFFFF" />
+  <rect x="34.2" y="14" width="3.8" height="20" rx="1.9" fill="#00D9FF" />
+  <rect x="20" y="22.1" width="18" height="3.8" rx="1.9" fill="#8EDBFF" />
+  <text x="64" y="26" fill="#FFFFFF" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" letter-spacing="0.04em">Hyvion</text>
+  <text x="65" y="40" fill="#8EDBFF" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="600" letter-spacing="0.2em">TECHNOLOGIES</text>
+</svg>

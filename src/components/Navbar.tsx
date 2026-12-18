@@ -82,22 +82,33 @@ export function Navbar() {
               return (
                 <div
                   key={item.href}
-                  className="relative"
+                  className="relative flex items-center"
                   onMouseEnter={openMega}
                   onMouseLeave={scheduleCloseMega}
                 >
-                  <button
-                    type="button"
-                    aria-expanded={megaOpen}
-                    onClick={() => setMegaOpen((prev) => !prev)}
+                  <Link
+                    href={item.href}
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                      "inline-flex items-center rounded-l-full pl-4 pr-1.5 py-2 text-sm font-medium transition-colors",
                       isActive || megaOpen
                         ? "text-[#00D9FF] bg-[#168BFF]/15"
                         : "text-white/85 hover:text-white hover:bg-white/5"
                     )}
                   >
                     {item.label}
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label="Toggle services menu"
+                    aria-expanded={megaOpen}
+                    onClick={() => setMegaOpen((prev) => !prev)}
+                    className={cn(
+                      "inline-flex items-center rounded-r-full pl-1 pr-3 py-2 text-sm font-medium transition-colors",
+                      isActive || megaOpen
+                        ? "text-[#00D9FF] bg-[#168BFF]/15"
+                        : "text-white/85 hover:text-white hover:bg-white/5"
+                    )}
+                  >
                     <ChevronDown
                       className={cn(
                         "h-4 w-4 transition-transform duration-200",
@@ -130,7 +141,7 @@ export function Navbar() {
         <div className="hidden lg:flex items-center gap-3">
           <Link
             href="/contact#project-inquiry"
-            className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#168BFF] to-[#00D9FF] px-5 py-2.5 text-sm font-semibold text-[#06162D] shadow-[0_0_24px_-4px_rgba(0,217,255,0.55)] transition-all duration-300 hover:shadow-[0_0_32px_0px_rgba(0,217,255,0.75)] hover:brightness-105"
+            className="group inline-flex items-center gap-2 rounded-lg bg-[#168BFF] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#00D9FF] hover:text-[#06162D]"
           >
             Get a Quote
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -283,7 +294,7 @@ export function Navbar() {
               <div className="pt-4">
                 <Link
                   href="/contact#project-inquiry"
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#168BFF] to-[#00D9FF] px-6 py-3.5 text-sm font-semibold text-[#06162D]"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#168BFF] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#00D9FF] hover:text-[#06162D] transition-colors"
                 >
                   Get a Quote
                   <ArrowRight className="h-4 w-4" />

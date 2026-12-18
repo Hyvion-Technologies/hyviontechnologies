@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2, HelpCircle, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { SERVICES, getServiceBySlug } from "@/data/services";
 import { SITE_CONFIG } from "@/data/site";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/MotionPrimitives";
 import { ServiceIconBadge, ServiceIllustration } from "@/components/ServiceVisual";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { CTASection } from "@/components/CTASection";
 
 export function generateStaticParams() {
@@ -24,6 +25,9 @@ export async function generateMetadata({
   return {
     title: service.title,
     description: service.heroDescription,
+    alternates: {
+      canonical: `/services/${service.slug}`,
+    },
     openGraph: {
       title: `${service.title} | ${SITE_CONFIG.name}`,
       description: service.heroDescription,
@@ -92,34 +96,34 @@ export default async function ServiceDetailPage({
               <p className="text-base sm:text-lg leading-relaxed text-[#8EDBFF]/85 max-w-2xl">
                 {service.heroDescription}
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 pt-2">
+              <div className="flex flex-col sm:flex-row gap-3.5 pt-2">
                 <Link
                   href={`/contact?service=${encodeURIComponent(service.title)}#project-inquiry`}
-                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#168BFF] to-[#00D9FF] px-7 py-3.5 text-sm font-semibold text-[#06162D] shadow-[0_0_28px_-6px_rgba(0,217,255,0.75)] transition hover:brightness-105"
+                  className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#168BFF] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#00D9FF] hover:text-[#06162D]"
                 >
                   Start a {service.shortTitle} Project
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="/portfolio"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#8EDBFF]/35 bg-[#0B2242]/60 px-7 py-3.5 text-sm font-semibold text-white transition hover:border-[#00D9FF]"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#8EDBFF]/30 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#8EDBFF]"
                 >
                   View Related Showcases
                 </Link>
               </div>
             </Reveal>
 
-            <Reveal delay={0.12} className="lg:col-span-5">
-              <div className="rounded-3xl border border-[#00D9FF]/25 bg-[#0B2242]/70 p-6 backdrop-blur-xl space-y-5">
-                <ServiceIllustration variant={service.visualVariant} className="p-5" />
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8EDBFF]/75 mb-3">
+            <Reveal delay={0.08} className="lg:col-span-5">
+              <div className="space-y-4">
+                <ServiceIllustration variant={service.visualVariant} />
+                <div className="rounded-xl border border-[#8EDBFF]/18 bg-[#081C38] p-5">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8EDBFF]/70 mb-3">
                     Core Focus Areas
                   </p>
                   <ul className="space-y-2 text-sm text-white">
                     {service.highlights.map((h) => (
                       <li key={h} className="flex items-center gap-2.5">
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#00D9FF]" />
+                        <Check className="h-4 w-4 shrink-0 text-[#00D9FF]" />
                         <span>{h}</span>
                       </li>
                     ))}
@@ -162,13 +166,15 @@ export default async function ServiceDetailPage({
               </div>
             </Reveal>
 
-            <StaggerContainer className="lg:col-span-7 grid gap-5 sm:grid-cols-2">
-              {service.features.map((feat) => (
+            <StaggerContainer className="lg:col-span-7 grid gap-x-8 gap-y-8 sm:grid-cols-2">
+              {service.features.map((feat, idx) => (
                 <StaggerItem key={feat.title}>
-                  <div className="h-full rounded-3xl border border-[#168BFF]/15 bg-[#F3FBFF]/75 p-6 glow-border-hover">
-                    <Sparkles className="h-5 w-5 text-[#168BFF]" />
-                    <h3 className="mt-4 text-lg font-bold text-[#06162D]">{feat.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#06162D]/75">
+                  <div className="border-t border-[#06162D]/15 pt-5 space-y-2">
+                    <span className="font-mono text-xs font-semibold text-[#168BFF]">
+                      0{idx + 1}
+                    </span>
+                    <h3 className="text-lg font-semibold text-[#06162D]">{feat.title}</h3>
+                    <p className="text-sm leading-relaxed text-[#06162D]/75">
                       {feat.description}
                     </p>
                   </div>
@@ -250,27 +256,7 @@ export default async function ServiceDetailPage({
             </h2>
           </Reveal>
 
-          <div className="space-y-4">
-            {service.faqs.map((faq) => (
-              <details
-                key={faq.question}
-                className="group rounded-2xl border border-[#168BFF]/20 bg-[#F3FBFF]/70 p-6 open:bg-white open:shadow-sm transition-all"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base sm:text-lg font-semibold text-[#06162D]">
-                  <span className="flex items-center gap-3">
-                    <HelpCircle className="h-5 w-5 shrink-0 text-[#168BFF]" />
-                    {faq.question}
-                  </span>
-                  <span className="text-xl text-[#168BFF] transition-transform group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-4 pl-8 text-sm sm:text-base leading-relaxed text-[#06162D]/78">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
+          <FaqAccordion faqs={service.faqs} />
         </div>
       </section>
 

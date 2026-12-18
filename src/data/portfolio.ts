@@ -11,6 +11,11 @@ export interface PortfolioProject {
   title: string;
   isDemo: boolean;
   demoLabel: string;
+  result?: string;
+  image?: string;
+  gallery?: { src: string; caption: string }[];
+  url?: string;
+  repoUrl?: string;
   category: Exclude<PortfolioCategory, "All">;
   shortDescription: string;
   summary: string;
@@ -33,7 +38,227 @@ export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
   "Digital Solutions",
 ];
 
+/*
+// REAL CLIENT CASE STUDY TEMPLATE — Uncomment, fill in real values, and move into PORTFOLIO_PROJECTS below
+{
+  slug: "client-project-slug",
+  title: "[PROJECT NAME]",
+  isDemo: false,
+  demoLabel: "",
+  // Category options: "Websites" | "E-commerce" | "Shopify" | "WordPress" | "Digital Solutions"
+  category: "Websites",
+  shortDescription: "[1–2 sentences: what the client needed and what we built]",
+  summary: "[1–2 sentences: what the client needed and what we built]",
+  result: "[e.g. +60% organic traffic in 4 months]",
+  image: "/portfolio/[project-slug].jpg",
+  url: "[live site URL or case study page]",
+  clientPlaceholder: "[CLIENT NAME]",
+  timelinePlaceholder: "[TIMELINE]",
+  technologies: ["[tech 1]", "[tech 2]", "[tech 3]"],
+  objectives: ["[Primary client objective]"],
+  challenges: ["[Key challenge solved]"],
+  solutions: ["[How Hyvion Technologies built the solution]"],
+  outcomesPlaceholder: ["[e.g. +60% organic traffic in 4 months]"],
+  visualTheme: "saas-platform",
+},
+*/
+
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    slug: "zcom-networks",
+    title: "Z COM Networks",
+    isDemo: false,
+    demoLabel: "",
+    category: "Websites",
+    shortDescription:
+      "Corporate website for Z COM Networks Private Limited, an Internet Service Provider delivering high-speed fiber internet for corporate and residential clients.",
+    summary:
+      "Designed and engineered a modern ISP corporate website for Z COM Networks Private Limited, presenting fiber internet plans, business connectivity, uptime reliability, and 24/7 local support with clear navigation across desktop and mobile.",
+    url: "https://zcomnetworks.com.pk/",
+    repoUrl: "https://github.com/zainshabbir04/zcom-networks",
+    image: "/portfolio/zcom-networks/04_fiber.jpg",
+    gallery: [
+      { src: "/portfolio/zcom-networks/04_fiber.jpg", caption: "Metro Optical Fiber Backbone" },
+      { src: "/portfolio/zcom-networks/02_about.jpg", caption: "Corporate Connectivity Solutions" },
+      { src: "/portfolio/zcom-networks/03_infrastructure.jpg", caption: "Network Infrastructure & Switching" },
+      { src: "/portfolio/zcom-networks.png", caption: "Live Website — zcomnetworks.com.pk" },
+    ],
+    clientPlaceholder: "Z COM Networks Private Limited",
+    timelinePlaceholder: "Delivered — Live at zcomnetworks.com.pk",
+    technologies: ["TypeScript", "Next.js", "Tailwind CSS", "Responsive UI"],
+    objectives: [
+      "Present corporate and residential high-speed fiber internet offerings clearly.",
+      "Communicate 99.9% uptime SLA and 24/7 local support credibility.",
+      "Provide a fast, mobile-friendly experience for prospective broadband customers.",
+    ],
+    challenges: [
+      "Structuring both residential packages and corporate connectivity solutions without visual clutter.",
+      "Keeping pages fast and readable across mobile devices.",
+    ],
+    solutions: [
+      "Built a structured, responsive TypeScript web application with clear service tiers and inquiry paths.",
+      "Organized technical capabilities and support highlights into scannable sections.",
+    ],
+    outcomesPlaceholder: [
+      "Live production web presence deployed at zcomnetworks.com.pk.",
+    ],
+    visualTheme: "saas-platform",
+  },
+  {
+    slug: "earthlink-broadband",
+    title: "Earthlink Broadband",
+    isDemo: false,
+    demoLabel: "",
+    category: "Websites",
+    shortDescription:
+      "Enterprise telecom website for Earthlink Broadband (Pvt.) Ltd., showcasing Dedicated Internet Access (DIA), optical fiber, MPLS VPNs, and Managed IT services.",
+    summary:
+      "Built an enterprise-focused digital presence for Earthlink Broadband (Pvt.) Ltd. to communicate its carrier-grade optical fiber network, 1:1 symmetrical Dedicated Internet Access (DIA), Point-to-Point connectivity, MPLS VPNs, and Cloud & Managed IT solutions.",
+    url: "https://earthlink-psi.vercel.app",
+    repoUrl: "https://github.com/zainshabbir04/Earthlink",
+    image: "/portfolio/earthlink-broadband.png",
+    gallery: [
+      { src: "/portfolio/earthlink-broadband.png", caption: "Live Homepage — Enterprise Fiber" },
+      { src: "/portfolio/earthlink-broadband/02_about.jpg", caption: "Carrier-Grade Network Overview" },
+      { src: "/portfolio/earthlink-broadband/03_services.jpg", caption: "Dedicated Internet Access (DIA)" },
+      { src: "/portfolio/earthlink-broadband/04_cloud.jpg", caption: "Cloud & Managed IT Solutions" },
+    ],
+    clientPlaceholder: "Earthlink Broadband (Pvt.) Ltd.",
+    timelinePlaceholder: "Delivered — Live on Vercel",
+    technologies: ["Next.js", "TypeScript", "Three.js", "GSAP", "Tailwind CSS"],
+    objectives: [
+      "Showcase carrier-grade optical fiber and enterprise connectivity infrastructure.",
+      "Clarify complex B2B services including DIA, Point-to-Point fiber, MPLS VPNs, and Managed IT.",
+      "Deliver an authoritative, responsive B2B experience for enterprise decision-makers.",
+    ],
+    challenges: [
+      "Communicating deep telecom infrastructure details in a clean, executive-ready layout.",
+      "Ensuring consistent visual hierarchy across desktop and mobile viewports.",
+    ],
+    solutions: [
+      "Engineered a high-contrast TypeScript corporate site with structured service breakdowns and direct inquiry flows.",
+      "Optimized layout responsiveness and page speed for enterprise visitors.",
+    ],
+    outcomesPlaceholder: [
+      "Live production web presence deployed at earthlink-psi.vercel.app.",
+    ],
+    visualTheme: "b2b-portal",
+  },
+  {
+    slug: "asghar-engineering-works",
+    title: "Asghar Engineering Works",
+    isDemo: false,
+    demoLabel: "",
+    category: "Websites",
+    shortDescription:
+      "Industrial business website for Asghar Engineering Works, highlighting precision engineering components, manufacturing capabilities, quality inspection, and direct inquiry support.",
+    summary:
+      "Developed a clean industrial corporate website for Asghar Engineering Works to present precision engineering components, manufacturing capabilities, quality inspection standards, and direct B2B inquiry support.",
+    url: "https://asgharengineeringworks.vercel.app",
+    repoUrl: "https://github.com/zainshabbir04/asgharengineeringworks",
+    image: "/portfolio/asghar-engineering-works.png",
+    gallery: [
+      { src: "/portfolio/asghar-engineering-works.png", caption: "Live Homepage — Industrial Engineering" },
+      { src: "/portfolio/asghar-engineering-works/02_manufacturing.png", caption: "Precision Manufacturing Floor" },
+      { src: "/portfolio/asghar-engineering-works/03_products.jpg", caption: "Engineered Components Catalog" },
+    ],
+    clientPlaceholder: "Asghar Engineering Works",
+    timelinePlaceholder: "Delivered — Live on Vercel",
+    technologies: ["React", "Vite", "React Router", "Tailwind CSS"],
+    objectives: [
+      "Establish a trustworthy online presence for industrial precision engineering and manufacturing.",
+      "Highlight product capabilities, quality inspection processes, and direct client inquiry channels.",
+      "Ensure fast, reliable access for industrial buyers on both desktop and mobile.",
+    ],
+    challenges: [
+      "Presenting technical manufacturing and engineering services in a clear, approachable format.",
+      "Streamlining direct quotation and inquiry pathways for B2B buyers.",
+    ],
+    solutions: [
+      "Designed and built a structured business website focused on manufacturing capabilities and quality assurance.",
+      "Added clear call-to-action sections for direct engineering inquiries.",
+    ],
+    outcomesPlaceholder: [
+      "Live production web presence deployed at asgharengineeringworks.vercel.app.",
+    ],
+    visualTheme: "editorial-wp",
+  },
+  {
+    slug: "rang-e-rosh-ecommerce",
+    title: "Rang e Rosh — Custom E-commerce & Admin Platform",
+    isDemo: false,
+    demoLabel: "",
+    category: "E-commerce",
+    shortDescription:
+      "Full-stack custom e-commerce store and admin console for Rang e Rosh featuring Pret catalog browsing, per-size inventory control, WhatsApp order confirmation, and Meta/TikTok conversion tracking.",
+    summary:
+      "A custom-coded online store and operations console for Rang e Rosh, a Pakistani ladies' stitched-suit (Pret) brand. Built with a luxury storefront, per-size stock limits, WhatsApp order confirmation workflow, JWT-secured admin console (orders, products, per-size inventory, analytics), and Meta Pixel + server-side Conversions API & TikTok Pixel tracking.",
+    url: "https://rangeroshecommercestore.vercel.app",
+    repoUrl: "https://github.com/zainshabbir04/rangeroshecommercestore",
+    image: "/portfolio/rang-e-rosh-ecommerce.png",
+    gallery: [
+      { src: "/portfolio/rang-e-rosh/01_home.png", caption: "Luxury Storefront Homepage" },
+      { src: "/portfolio/rang-e-rosh/02_shop.png", caption: "Pret Collection Catalog & Filters" },
+      { src: "/portfolio/rang-e-rosh/03_product.png", caption: "Product Page with Per-Size Stock & Craft Details" },
+      { src: "/portfolio/rang-e-rosh/04_cart_drawer.png", caption: "Slide-Out Cart Drawer with Stock Limits" },
+      { src: "/portfolio/rang-e-rosh/05_checkout.png", caption: "COD & Bank Transfer Checkout Flow" },
+      { src: "/portfolio/rang-e-rosh/06_admin_dashboard.png", caption: "Admin Console — Sales & Stock Analytics" },
+      { src: "/portfolio/rang-e-rosh/07_admin_orders.png", caption: "Order Status Workflow & WhatsApp Confirmation" },
+      { src: "/portfolio/rang-e-rosh/09_admin_inventory.png", caption: "Per-Size Inventory Management & History" },
+    ],
+    clientPlaceholder: "Rang e Rosh (rangerosh.com)",
+    timelinePlaceholder: "Full-Stack Storefront + Admin Console",
+    technologies: ["React 19", "TypeScript", "Vite", "Tailwind CSS 4", "Node.js / Express", "SQLite / Cloudflare Workers", "Meta CAPI & TikTok Pixel"],
+    objectives: [
+      "Build a custom-coded luxury storefront for Rang e Rosh's stitched-suit Pret collection without platform limitations.",
+      "Engineer a complete JWT-secured admin console for orders, products, per-size inventory, and store settings.",
+      "Integrate WhatsApp order confirmation, Meta Pixel + server-side Conversions API, and TikTok Pixel tracking.",
+    ],
+    challenges: [
+      "Preventing per-size overselling during concurrent orders while keeping checkout simple for COD and bank transfer buyers.",
+      "Ensuring reliable API routing and awaited database writes across Cloudflare Workers and serverless deployments.",
+    ],
+    solutions: [
+      "Implemented server-side stock validation with automatic reserve, deduct, and restore on order status changes plus an E2E test suite.",
+      "Added a dedicated Worker backend with structured error logging, SHA-256 hashed PII for Meta CAPI deduplication, and automated catalog CSV feeds.",
+    ],
+    outcomesPlaceholder: [
+      "Full-stack production platform (~19.5k lines across 51 source files) with end-to-end automated tests and live ad-campaign pixel integrations.",
+    ],
+    visualTheme: "commerce-grid",
+  },
+  /*
+  // REAL PROJECT TEMPLATE 02 — Uncomment and fill in for an e-commerce/Shopify build
+  {
+    slug: "client-storefront-slug",
+    title: "Custom E-commerce Storefront",
+    isDemo: false,
+    demoLabel: "",
+    result: "+28% mobile checkout conversion",
+    category: "E-commerce",
+    shortDescription:
+      "Bespoke online store with custom variant filtering, inventory sync, and streamlined checkout.",
+    summary:
+      "End-to-end e-commerce engineering built for speed and straightforward catalog management.",
+    clientPlaceholder: "Retail Brand Name",
+    timelinePlaceholder: "8 Weeks",
+    technologies: ["Next.js", "TypeScript", "Stripe", "Custom Inventory API"],
+    objectives: [
+      "Streamline mobile product discovery and cart review",
+      "Eliminate recurring third-party plugin overhead",
+    ],
+    challenges: [
+      "Complex multi-variant SKU catalog with live stock rules",
+    ],
+    solutions: [
+      "Engineered a custom storefront with instant filtering and direct payment integration",
+    ],
+    outcomesPlaceholder: [
+      "+28% mobile checkout conversion after launch",
+    ],
+    visualTheme: "commerce-grid",
+  },
+  */
   {
     slug: "enterprise-cloud-platform-demo",
     title: "Enterprise Cloud Architecture Platform",
@@ -228,6 +453,25 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
 ];
 
+const PLACEHOLDER_BRACKET_RE = /\[[^\]]+\]/;
+
+/**
+ * Guards against accidentally publishing unfilled template entries containing
+ * bracketed placeholder strings (e.g. "[PROJECT NAME]") in title, description, or result.
+ */
+export function isPublishableProject(project: PortfolioProject): boolean {
+  const fieldsToCheck = [
+    project.title,
+    project.shortDescription,
+    project.result ?? "",
+  ];
+  return !fieldsToCheck.some((value) => PLACEHOLDER_BRACKET_RE.test(value));
+}
+
+export function getPublishableProjects(): PortfolioProject[] {
+  return PORTFOLIO_PROJECTS.filter(isPublishableProject);
+}
+
 export function getProjectBySlug(slug: string): PortfolioProject | undefined {
-  return PORTFOLIO_PROJECTS.find((p) => p.slug === slug);
+  return getPublishableProjects().find((p) => p.slug === slug);
 }

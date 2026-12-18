@@ -1,6 +1,6 @@
 import type { PortfolioProject } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
-import { ArrowUpRight, Globe, Layers, ShoppingCart, Sparkles, Terminal } from "lucide-react";
+import { ArrowUpRight, Globe, Layers, ShoppingCart, Terminal } from "lucide-react";
 
 export function ProjectMockup({
   project,
@@ -37,9 +37,11 @@ export function ProjectMockup({
           <span className="h-2.5 w-2.5 rounded-full bg-[#168BFF]/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#00D9FF]" />
         </div>
-        <span className="rounded-full border border-[#00D9FF]/30 bg-[#0B2242]/90 px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-[#8EDBFF]">
-          {project.demoLabel}
-        </span>
+        {project.isDemo && project.demoLabel && (
+          <span className="rounded-full border border-[#00D9FF]/30 bg-[#0B2242]/90 px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-[#8EDBFF]">
+            {project.demoLabel}
+          </span>
+        )}
       </div>
 
       {/* Bespoke UI Wireframe Preview per theme */}
@@ -131,7 +133,7 @@ export function ProjectMockup({
               <span className="inline-flex items-center gap-1">
                 <Globe className="h-3 w-3 text-[#00D9FF]" /> SEO &amp; GROWTH HUB
               </span>
-              <Sparkles className="h-3 w-3 text-[#00D9FF]" />
+              <span className="font-mono text-[#00D9FF]">LIVE METRICS</span>
             </div>
             <div className="flex items-end gap-2 h-16">
               {[32, 48, 44, 62, 74, 68, 86, 94].map((v, i) => (

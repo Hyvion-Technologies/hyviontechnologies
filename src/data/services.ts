@@ -137,21 +137,21 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "ecommerce-development",
-    title: "E-commerce Development",
-    shortTitle: "E-commerce",
-    category: "Digital Commerce",
-    tagline: "Frictionless storefronts engineered for merchandising clarity and conversion.",
+    title: "Custom E-commerce Development",
+    shortTitle: "Custom E-commerce",
+    category: "Custom Commerce",
+    tagline: "Fully custom-built online stores engineered from scratch—no platform limitations.",
     shortDescription:
-      "Custom e-commerce stores, inventory workflows, and conversion-focused shopping experiences built to scale with your catalog.",
+      "Bespoke e-commerce stores built from scratch with custom storefronts, tailored cart and checkout flows, product & inventory dashboards, and payment integrations.",
     heroDescription:
-      "From bespoke direct-to-consumer storefronts to complex B2B ordering platforms, we engineer online stores designed for effortless discovery and confident checkout.",
+      "Beyond Shopify and WordPress, we engineer fully custom e-commerce stores from the ground up—giving you complete ownership over design, checkout logic, inventory management, and performance.",
     introduction:
-      "Modern online shoppers expect instant page transitions, transparent product information, and seamless checkout across every device. We design and build e-commerce experiences that unify merchandising, inventory management, payment gateways, and conversion optimization into one cohesive system.",
+      "When off-the-shelf store builders limit your pricing rules, catalog structure, or customer experience, a custom-built e-commerce store gives you full control. We design and engineer bespoke B2C and B2B online stores from scratch—combining custom storefronts, tailored admin and inventory workflows, direct payment gateway integrations, and conversion-focused UX without recurring platform restrictions.",
     highlights: [
-      "Custom e-commerce stores",
-      "E-commerce functionality",
-      "Product and inventory management",
-      "Shopping experiences and conversion optimization",
+      "100% custom-coded e-commerce stores",
+      "Custom cart, checkout & payment APIs",
+      "Product, order & inventory management",
+      "B2C, B2B & multi-vendor ready architecture",
     ],
     features: [
       {
@@ -214,22 +214,22 @@ export const SERVICES: ServiceItem[] = [
         detail: "Run end-to-end order simulations, speed audits, and live monitoring prior to public launch.",
       },
     ],
-    technologies: ["Headless Commerce", "Next.js", "Stripe / Payment APIs", "Shopify Storefront API", "WooCommerce"],
+    technologies: ["Next.js", "TypeScript", "Node.js", "PostgreSQL / Custom APIs", "Stripe & Payment Gateways", "Headless Commerce"],
     faqs: [
+      {
+        question: "Do you build custom e-commerce stores without Shopify or WordPress?",
+        answer:
+          "Yes. In addition to Shopify and WordPress/WooCommerce, we build 100% custom e-commerce stores from scratch using Next.js, React, Node.js, custom databases, and direct payment gateway APIs—giving you complete ownership with zero platform lock-in.",
+      },
       {
         question: "Can you build a custom storefront for both B2C and B2B catalogs?",
         answer:
-          "Yes. We architect storefronts ranging from focused direct-to-consumer product lines to tiered B2B catalogs with quote workflows and custom pricing structures.",
+          "Yes. We architect storefronts ranging from focused direct-to-consumer product lines to tiered B2B catalogs with custom pricing rules, bulk ordering, and quote workflows.",
       },
       {
-        question: "How do you approach payment and shipping integrations?",
+        question: "How do you approach payment, shipping, and inventory integrations?",
         answer:
-          "We integrate established, PCI-compliant payment providers and configure shipping zones, rates, and carrier integrations according to your operational requirements.",
-      },
-      {
-        question: "Can you optimize an existing online store?",
-        answer:
-          "Absolutely. We audit UX friction points, page speed bottlenecks, and product discovery flows, then implement targeted upgrades without disrupting live orders.",
+          "We integrate established, PCI-compliant payment providers (such as Stripe and regional gateways) and build tailored product, order, tax, shipping, and inventory management workflows around your operations.",
       },
     ],
     relatedSlugs: ["shopify-development", "custom-website-development", "digital-marketing"],

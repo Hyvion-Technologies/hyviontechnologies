@@ -2,14 +2,14 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 interface BrandLogoProps {
-  variant?: "dark" | "light";
+  variant?: "light" | "dark";
   className?: string;
   priority?: boolean;
 }
 
 /**
- * Displays the official Hyvion Technologies brand logo while strictly preserving
- * its original design, aspect ratio (898x496), and proportions.
+ * Displays the official uploaded Hyvion Technologies logo (/brand/hyvion-logo.png)
+ * while strictly preserving its original design and proportions (898x496).
  */
 export function BrandLogo({
   variant = "dark",
@@ -19,9 +19,8 @@ export function BrandLogo({
   return (
     <span
       className={cn(
-        "inline-flex items-center shrink-0 select-none transition-transform duration-200 hover:scale-[1.02]",
-        variant === "dark" &&
-          "rounded-xl bg-white px-3 py-1.5 shadow-[0_6px_24px_-6px_rgba(0,217,255,0.38)] ring-1 ring-[#8EDBFF]/45",
+        "inline-flex items-center shrink-0 select-none",
+        variant === "dark" && "rounded-lg bg-white px-3 py-1.5",
         className
       )}
     >
@@ -31,7 +30,7 @@ export function BrandLogo({
         width={898}
         height={496}
         priority={priority}
-        className="h-8 w-auto sm:h-9 object-contain"
+        className="h-9 min-h-[36px] w-auto sm:h-10 sm:min-h-[40px] object-contain"
       />
     </span>
   );

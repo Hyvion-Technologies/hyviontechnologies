@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2, Info, Layers, Lightbulb, Target, Wrench } from "lucide-react";
-import { PORTFOLIO_PROJECTS, getProjectBySlug } from "@/data/portfolio";
+import { getPublishableProjects, getProjectBySlug } from "@/data/portfolio";
 import { ProjectMockup } from "@/components/ProjectMockup";
 import { Reveal } from "@/components/MotionPrimitives";
 import { CTASection } from "@/components/CTASection";
 
 export function generateStaticParams() {
-  return PORTFOLIO_PROJECTS.map((project) => ({ slug: project.slug }));
+  return getPublishableProjects().map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
@@ -23,6 +24,7 @@ export async function generateMetadata({
   return {
     title: `${project.title} — Case Study`,
     description: project.shortDescription,
+    alternates: { canonical: `/portfolio/${project.slug}` },
   };
 }
 
@@ -38,7 +40,9 @@ export default async function CaseStudyDetailPage({
     notFound();
   }
 
-  const related = PORTFOLIO_PROJECTS.filter((p) => p.slug !== project.slug).slice(0, 2);
+  const related = getPublishableProjects()
+    .filter((p) => p.slug !== project.slug)
+    .slice(0, 2);
 
   return (
     <>
@@ -59,9 +63,11 @@ export default async function CaseStudyDetailPage({
                 <span className="rounded-full bg-[#168BFF]/25 border border-[#00D9FF]/35 px-3.5 py-1 text-xs font-semibold text-[#00D9FF]">
                   {project.category}
                 </span>
-                <span className="rounded-full border border-[#8EDBFF]/30 bg-[#0B2242] px-3.5 py-1 text-xs font-medium text-[#8EDBFF]">
-                  {project.demoLabel}
-                </span>
+                {project.isDemo && project.demoLabel && (
+                  <span className="rounded-full border border-[#8EDBFF]/30 bg-[#0B2242] px-3.5 py-1 text-xs font-medium text-[#8EDBFF]">
+                    {project.demoLabel}
+                  </span>
+                )}
               </div>
               <h1 className="text-3xl font-bold sm:text-4xl lg:text-5xl leading-[1.1]">
                 {project.title}
@@ -80,10 +86,49 @@ export default async function CaseStudyDetailPage({
                   <p className="mt-1 font-medium text-white">{project.timelinePlaceholder}</p>
                 </div>
               </div>
+
+              {(project.url || project.repoUrl) && (
+                <div className="flex flex-wrap gap-3 pt-2">
+                  {project.url && !project.url.includes("[") && (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#168BFF] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#00D9FF] hover:text-[#06162D]"
+                    >
+                      Visit Live Site
+                      <ArrowRight className="h-4 w-4 -rotate-45" />
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-lg border border-[#8EDBFF]/30 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#8EDBFF]"
+                    >
+                      View on GitHub
+                    </a>
+                  )}
+                </div>
+              )}
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-6">
-              <ProjectMockup project={project} className="shadow-[0_24px_70px_-20px_rgba(0,217,255,0.28)]" />
+              {project.image && !project.image.includes("[") ? (
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#8EDBFF]/25 bg-[#06162D] shadow-[0_24px_70px_-20px_rgba(0,217,255,0.22)]">
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} live website preview`}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+              ) : (
+                <ProjectMockup project={project} className="shadow-[0_24px_70px_-20px_rgba(0,217,255,0.28)]" />
+              )}
             </Reveal>
           </div>
         </div>
@@ -158,12 +203,49 @@ export default async function CaseStudyDetailPage({
             </div>
           </div>
 
-          {/* Honest Outcomes Placeholder Box */}
-          <div className="rounded-3xl border border-dashed border-[#168BFF]/40 bg-[#E6F7FF]/55 p-7 sm:p-8 space-y-3">
+          {/* Multi-Screen Gallery (when available) */}
+          {project.gallery && project.gallery.length > 0 && (
+            <div className="space-y-6">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#168BFF]">
+                  Interface Gallery
+                </p>
+                <h2 className="mt-2 text-2xl font-semibold text-[#06162D]">
+                  Storefront &amp; Platform Screens
+                </h2>
+              </div>
+              <div className="grid gap-6 md:grid-cols-2">
+                {project.gallery.map((shot) => (
+                  <figure
+                    key={shot.src}
+                    className="overflow-hidden rounded-2xl border border-[#06162D]/12 bg-white"
+                  >
+                    <div className="relative aspect-[16/10] w-full bg-[#06162D]">
+                      <Image
+                        src={shot.src}
+                        alt={`${project.title} — ${shot.caption}`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                    <figcaption className="px-4 py-3 text-xs font-medium text-[#06162D]/80 border-t border-[#06162D]/10">
+                      {shot.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Project Outcomes */}
+          <div className="rounded-2xl border border-[#06162D]/12 bg-[#F3FBFF] p-7 sm:p-8 space-y-3">
             <div className="flex items-center gap-2.5 text-[#168BFF]">
               <Info className="h-5 w-5" />
               <h2 className="text-lg font-bold text-[#06162D]">
-                Project Outcomes (Placeholder — No Fabricated Results)
+                {project.isDemo
+                  ? "Project Outcomes (Placeholder — No Fabricated Results)"
+                  : "Deployment & Delivery"}
               </h2>
             </div>
             <ul className="space-y-2 text-sm text-[#06162D]/78">
@@ -183,7 +265,19 @@ export default async function CaseStudyDetailPage({
                   href={`/portfolio/${rel.slug}`}
                   className="group rounded-3xl border border-[#168BFF]/15 bg-white p-5 glow-border-hover flex flex-col justify-between gap-4"
                 >
-                  <ProjectMockup project={rel} />
+                  {rel.image && !rel.image.includes("[") ? (
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#06162D]/10 bg-[#06162D]">
+                      <Image
+                        src={rel.image}
+                        alt={`${rel.title} preview`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                      />
+                    </div>
+                  ) : (
+                    <ProjectMockup project={rel} />
+                  )}
                   <div className="flex items-center justify-between gap-4">
                     <div>
                       <p className="text-xs font-semibold text-[#168BFF]">{rel.category}</p>

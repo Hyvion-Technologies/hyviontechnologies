@@ -25,6 +25,7 @@ export function ContactForm() {
   const [service, setService] = useState(initialService || SERVICES[0].title);
   const [budget, setBudget] = useState(BUDGET_OPTIONS[1]);
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState(""); // Honeypot spam field
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "loading" | "sent" | "unconfigured" | "error">("idle");
   const [feedback, setFeedback] = useState("");
@@ -40,6 +41,13 @@ export function ContactForm() {
     if (fullName.trim().length < 2) nextErrors.fullName = "Please enter your full name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       nextErrors.email = "Please enter a valid email address.";
+    }
+    const trimmedPhone = phone.trim();
+    if (trimmedPhone) {
+      const digitsOnly = trimmedPhone.replace(/\D/g, "");
+      if (!/^[+\d()\s.-]{7,25}$/.test(trimmedPhone) || digitsOnly.length < 7 || digitsOnly.length > 15) {
+        nextErrors.phone = "Please enter a valid phone number (digits, spaces, +, -, or parentheses).";
+      }
     }
     if (message.trim().length < 15) {
       nextErrors.message = "Please share at least a brief overview (15+ characters) of your project.";
@@ -67,6 +75,7 @@ export function ContactForm() {
           service,
           budget,
           message: message.trim(),
+          website,
         }),
       });
       const data = await res.json();
@@ -162,6 +171,9 @@ export function ContactForm() {
             placeholder="+1 (555) 000-0000"
             className="w-full rounded-xl border border-[#168BFF]/25 bg-[#F3FBFF]/75 px-4 py-3 text-sm text-[#06162D] focus:border-[#168BFF] focus:bg-white focus:outline-none"
           />
+          {errors.phone && (
+            <p className="mt-1.5 text-xs text-[#168BFF] font-medium">{errors.phone}</p>
+          )}
         </div>
 
         <div>
@@ -256,10 +268,23 @@ export function ContactForm() {
         </div>
       )}
 
+      {/* Honeypot anti-spam field */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
+
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#168BFF] to-[#00D9FF] px-8 py-4 text-sm font-semibold text-[#06162D] shadow-[0_14px_32px_-8px_rgba(22,139,255,0.6)] transition hover:brightness-105 disabled:opacity-60"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#168BFF] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#06162D] disabled:opacity-60"
       >
         {status === "loading" ? "Sending Inquiry..." : "Send Project Inquiry"}
         <ArrowRight className="h-4 w-4" />

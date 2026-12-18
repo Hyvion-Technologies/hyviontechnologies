@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Calendar, Clock, Search, Sparkles } from "lucide-react";
+import { ArrowRight, Calendar, Clock, Search } from "lucide-react";
 import { BLOG_ARTICLES, BLOG_CATEGORIES } from "@/data/blog";
 import { cn } from "@/lib/utils";
 
@@ -29,22 +29,15 @@ export function BlogExplorer() {
     <div className="space-y-14">
       {/* Featured Article */}
       {category === "All" && !query.trim() && (
-        <article className="group relative overflow-hidden rounded-[2rem] bg-[#06162D] p-7 sm:p-10 text-white border border-[#00D9FF]/25 shadow-[0_24px_70px_-20px_rgba(6,22,45,0.45)]">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-60" />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[#168BFF]/30 blur-3xl"
-          />
-          <div className="relative grid gap-8 lg:grid-cols-12 items-center">
+        <article className="rounded-2xl bg-[#06162D] p-7 sm:p-10 text-white border border-[#8EDBFF]/15">
+          <div className="grid gap-8 lg:grid-cols-12 items-center">
             <div className="lg:col-span-8 space-y-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#168BFF] to-[#00D9FF] px-3.5 py-1 text-xs font-semibold text-[#06162D]">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Featured Insight
+              <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
+                <span className="text-[#00D9FF] uppercase tracking-[0.16em]">
+                  Featured Article
                 </span>
-                <span className="rounded-full border border-[#8EDBFF]/30 bg-[#0B2242] px-3 py-1 text-xs text-[#8EDBFF]">
-                  {featuredArticle.category}
-                </span>
+                <span className="text-[#8EDBFF]/50">/</span>
+                <span className="text-[#8EDBFF]">{featuredArticle.category}</span>
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">
                 <Link
