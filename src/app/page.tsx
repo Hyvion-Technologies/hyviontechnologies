@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { HeroVisualStage } from "@/components/HeroVisualStage";
+import { HeroBannerSlider } from "@/components/HeroBannerSlider";
 import {
-  HeroSlideIn,
   Reveal,
   StaggerContainer,
   StaggerItem,
@@ -63,54 +62,8 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-navy-mesh pt-28 pb-20 sm:pt-36 sm:pb-28 text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-70"
-        />
-
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
-            {/* Left Editorial Copy */}
-            <HeroSlideIn className="lg:col-span-7 min-w-0 space-y-6">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8EDBFF]">
-                Hyvion Technologies — {SITE_CONFIG.tagline}
-              </p>
-
-              <h1 className="text-[clamp(2.15rem,3.3vw+0.6rem,3.85rem)] font-semibold tracking-tight text-white leading-[1.06] break-words">
-                Websites &amp; Online Stores{" "}
-                <span className="text-[#8EDBFF]">Built to Load Fast and Sell</span>
-              </h1>
-
-              <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[#E6F7FF]/85">
-                We design and code custom websites, e-commerce stores, Shopify and WordPress sites, and handle SEO so your business gets real inquiries.
-              </p>
-
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-                <Link
-                  href="/pricing"
-                  className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#168BFF] px-7 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#00D9FF] hover:text-[#06162D] hover:-translate-y-0.5 active:scale-[0.98]"
-                >
-                  Start Your Project
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
-                <Link
-                  href="/contact#project-inquiry"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#8EDBFF]/35 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:border-[#8EDBFF] hover:bg-white/5 hover:-translate-y-0.5 active:scale-[0.98]"
-                >
-                  Get a Quote
-                </Link>
-              </div>
-            </HeroSlideIn>
-
-            {/* Right Interactive 3D Globe Frame (with WebGL check + ErrorBoundary) */}
-            <div className="lg:col-span-5 min-w-0">
-              <HeroVisualStage />
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* HERO BANNER SLIDER */}
+      <HeroBannerSlider />
 
       {/* HONEST GUARANTEES STRIP */}
       <section
