@@ -1,5 +1,6 @@
 "use client";
 
+import { type ReactNode } from "react";
 import {
   motion,
   useReducedMotion,
@@ -7,12 +8,23 @@ import {
   useSpring,
   type HTMLMotionProps,
 } from "framer-motion";
-import type { ReactNode } from "react";
+import { useIsClient } from "@/lib/useClientPreferences";
 
 const EDITORIAL_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
+/**
+ * Hydration-safe reduced-motion hook: returns false on SSR/first render
+ * so the server and client DOM structures always match.
+ */
+function useSafeReducedMotion(): boolean {
+  const prefersReduced = useReducedMotion();
+  const isClient = useIsClient();
+
+  return isClient ? Boolean(prefersReduced) : false;
+}
+
 export function ScrollProgressBar() {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useSafeReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -43,17 +55,13 @@ export function HeroSlideIn({
   delay?: number;
   className?: string;
 }) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const shouldReduceMotion = useSafeReducedMotion();
 
   return (
     <motion.div
-      initial={{ y: 12 }}
+      initial={shouldReduceMotion ? false : { y: 12 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.28, delay, ease: EDITORIAL_EASE }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.28, delay, ease: EDITORIAL_EASE }}
       className={className}
     >
       {children}
@@ -67,27 +75,20 @@ interface TextRevealProps {
   className?: string;
 }
 
-/**
- * Masked editorial text entrance — glides typography up cleanly from a clip boundary.
- */
 export function TextReveal({
   children,
   delay = 0,
   className,
 }: TextRevealProps) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const shouldReduceMotion = useSafeReducedMotion();
 
   return (
     <div className="overflow-hidden">
       <motion.div
-        initial={{ y: "100%", opacity: 0 }}
+        initial={shouldReduceMotion ? false : { y: "100%", opacity: 0 }}
         whileInView={{ y: "0%", opacity: 1 }}
         viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.7, delay, ease: EDITORIAL_EASE }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.65, delay, ease: EDITORIAL_EASE }}
         className={className}
       >
         {children}
@@ -102,26 +103,19 @@ interface ImageRevealProps {
   className?: string;
 }
 
-/**
- * Smooth scale-and-fade entrance for portraits, mockups, and architectural frames.
- */
 export function ImageReveal({
   children,
   delay = 0.08,
   className,
 }: ImageRevealProps) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const shouldReduceMotion = useSafeReducedMotion();
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.94, y: 24 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96, y: 20 }}
       whileInView={{ opacity: 1, scale: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.7, delay, ease: EDITORIAL_EASE }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.65, delay, ease: EDITORIAL_EASE }}
       className={className}
     >
       {children}
@@ -139,23 +133,19 @@ interface RevealProps extends HTMLMotionProps<"div"> {
 export function Reveal({
   children,
   delay = 0,
-  y = 24,
+  y = 20,
   once = true,
   className,
   ...rest
 }: RevealProps) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const shouldReduceMotion = useSafeReducedMotion();
 
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, amount: 0.15 }}
-      transition={{ duration: 0.65, delay, ease: EDITORIAL_EASE }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay, ease: EDITORIAL_EASE }}
       className={className}
       {...rest}
     >
@@ -167,28 +157,24 @@ export function Reveal({
 export function StaggerContainer({
   children,
   className,
-  staggerDelay = 0.09,
+  staggerDelay = 0.08,
 }: {
   children: ReactNode;
   className?: string;
   staggerDelay?: number;
 }) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const shouldReduceMotion = useSafeReducedMotion();
 
   return (
     <motion.div
-      initial="hidden"
+      initial={shouldReduceMotion ? false : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.12 }}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: staggerDelay,
+            staggerChildren: shouldReduceMotion ? 0 : staggerDelay,
           },
         },
       }}
@@ -206,20 +192,16 @@ export function StaggerItem({
   children: ReactNode;
   className?: string;
 }) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const shouldReduceMotion = useSafeReducedMotion();
 
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 22 },
+        hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.6, ease: EDITORIAL_EASE },
+          transition: { duration: shouldReduceMotion ? 0 : 0.55, ease: EDITORIAL_EASE },
         },
       }}
       className={className}

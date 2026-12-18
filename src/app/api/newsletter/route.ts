@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { newsletterSchema } from "@/lib/validation";
+import { deliverSubmission } from "@/lib/email";
 
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_REQUESTS = 10;
@@ -17,58 +19,71 @@ function isRateLimited(ip: string): boolean {
 
 export async function POST(request: Request) {
   try {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
     if (isRateLimited(ip)) {
       return NextResponse.json(
-        { delivered: false, message: "Too many requests. Please try again in a minute." },
+        {
+          delivered: false,
+          message: "Too many requests. Please try again in a minute.",
+        },
         { status: 429 }
       );
     }
 
-    const body = (await request.json()) as { email?: string; website?: string };
-    if (body.website && body.website.trim().length > 0) {
+    const rawBody = await request.json();
+    const parsed = newsletterSchema.safeParse(rawBody);
+    if (!parsed.success) {
       return NextResponse.json(
-        { delivered: false, message: "Spam submission detected." },
+        {
+          delivered: false,
+          message:
+            parsed.error.issues[0]?.message ||
+            "Please provide a valid email address.",
+        },
         { status: 400 }
       );
     }
 
-    const email = body.email?.trim() || "";
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 180) {
+    const { email, website } = parsed.data;
+    if (website && website.trim().length > 0) {
       return NextResponse.json(
-        { delivered: false, message: "Please provide a valid email address." },
+        { delivered: false, message: "Submission rejected." },
         { status: 400 }
       );
     }
 
-    const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
-    if (!webhookUrl) {
+    const submittedAt = new Date().toISOString();
+    const result = await deliverSubmission({
+      subject: `Newsletter Subscription: ${email}`,
+      replyTo: email,
+      text: `New newsletter subscriber on Hyvion Technologies:\n\nEmail: ${email}\nSubscribed At: ${submittedAt}`,
+      payload: {
+        source: "Hyvion Technologies Newsletter",
+        type: "newsletter-subscription",
+        email,
+        submittedAt,
+      },
+    });
+
+    if (!result.configured) {
       return NextResponse.json(
         {
           delivered: false,
           configured: false,
-          message:
-            "Email validated, but live newsletter delivery is not configured yet. Add CONTACT_WEBHOOK_URL in .env.local to enable subscriptions.",
+          message: result.error,
         },
         { status: 503 }
       );
     }
 
-    const forwardRes = await fetch(webhookUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        source: "Hyvion Technologies Newsletter",
-        type: "newsletter-subscription",
-        email,
-        submittedAt: new Date().toISOString(),
-      }),
-    });
-
-    if (!forwardRes.ok) {
+    if (!result.delivered) {
       return NextResponse.json(
-        { delivered: false, configured: true, message: "Subscription delivery failed. Please try again." },
+        {
+          delivered: false,
+          configured: true,
+          message: result.error,
+        },
         { status: 502 }
       );
     }

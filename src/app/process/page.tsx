@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { PROCESS_STEPS } from "@/data/site";
+import { PROCESS_STEPS, SITE_CONFIG } from "@/data/site";
 import { HomeProcessTimeline } from "@/components/HomeProcessTimeline";
-import { Reveal, StaggerContainer, StaggerItem, TextReveal } from "@/components/MotionPrimitives";
+import { HeroSlideIn, Reveal, StaggerContainer, StaggerItem } from "@/components/MotionPrimitives";
 import { CTASection } from "@/components/CTASection";
 
 export const metadata: Metadata = {
@@ -11,102 +11,54 @@ export const metadata: Metadata = {
   description:
     "How Hyvion Technologies takes websites, custom e-commerce stores, Shopify & WordPress builds, and SEO projects from discovery to launch and ongoing growth.",
   alternates: { canonical: "/process" },
+  openGraph: {
+    title: `Our Process | ${SITE_CONFIG.name}`,
+    description:
+      "How Hyvion Technologies takes websites, custom e-commerce stores, Shopify & WordPress builds, and SEO projects from discovery to launch and ongoing growth.",
+  },
+  twitter: {
+    title: `Our Process | ${SITE_CONFIG.name}`,
+    description:
+      "How Hyvion Technologies takes websites, custom e-commerce stores, Shopify & WordPress builds, and SEO projects from discovery to launch and ongoing growth.",
+  },
 };
 
-const PHASE_DETAILS = [
-  {
-    number: "01",
-    title: "Discover",
-    summary:
-      "We start by understanding your business model, audience, competitors, existing site or store, and practical goals before proposing a single solution.",
-    activities: [
-      "Stakeholder kickoff & requirement gathering",
-      "Audit of existing website, store, or analytics",
-      "Clear definition of success criteria and scope",
-    ],
-    deliverable: "Project Brief & Scope Outline",
-  },
-  {
-    number: "02",
-    title: "Strategize",
-    summary:
-      "We turn requirements into an actionable blueprint covering sitemap hierarchy, technical architecture, platform choice, and delivery milestones.",
-    activities: [
-      "Sitemap & user-journey mapping",
-      "Tech stack selection (Next.js, Custom E-commerce, Shopify, or WordPress)",
-      "SEO URL structure & milestone schedule",
-    ],
-    deliverable: "Architecture Plan & Timeline",
-  },
-  {
-    number: "03",
-    title: "Design",
-    summary:
-      "We craft clean, responsive page layouts and interface systems tailored to your brand identity so visitors can navigate and convert effortlessly.",
-    activities: [
-      "Typography, spacing, and brand component system",
-      "Desktop, tablet, and mobile layout design",
-      "Interactive review and feedback iterations",
-    ],
-    deliverable: "Interactive Design Prototype",
-  },
-  {
-    number: "04",
-    title: "Develop",
-    summary:
-      "Our engineers build the frontend, backend integrations, custom checkout or CMS templates, and performance foundations with clean, maintainable code.",
-    activities: [
-      "Modular, type-safe frontend & API engineering",
-      "Payment, inventory, CMS, or third-party integrations",
-      "Semantic HTML, accessibility, and speed optimization",
-    ],
-    deliverable: "Staging Build & Codebase",
-  },
-  {
-    number: "05",
-    title: "Launch",
-    summary:
-      "Before going live, we verify every page, form, link, and responsive breakpoint across devices so deployment is smooth and predictable.",
-    activities: [
-      "Cross-browser & mobile breakpoint QA (320px–1920px)",
-      "Technical SEO check: canonicals, sitemap, schema, redirects",
-      "Production deployment, HTTPS & security headers check",
-    ],
-    deliverable: "QA Sign-Off & Production Release",
-  },
-  {
-    number: "06",
-    title: "Grow",
-    summary:
-      "Launch is the starting line. We stay available for ongoing maintenance, technical SEO improvements, conversion refinements, and digital marketing.",
-    activities: [
-      "Post-launch monitoring & priority support",
-      "Ongoing SEO, content, and campaign alignment",
-      "Iterative feature additions as your business scales",
-    ],
-    deliverable: "Ongoing Support & Optimization",
-  },
-] as const;
-
 export default function ProcessPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Process",
+        item: `${SITE_CONFIG.url}/process`,
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+
       {/* Hero Banner */}
       <section className="bg-navy-mesh pt-32 pb-20 sm:pt-40 sm:pb-24 text-white border-b border-[#8EDBFF]/15">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-5">
+          <HeroSlideIn className="max-w-3xl space-y-5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8EDBFF]">
               How We Work
             </p>
-            <TextReveal>
-              <h1 className="text-3xl font-semibold sm:text-5xl leading-[1.12]">
-                From Vision to Reality — A Clear Six-Stage Process
-              </h1>
-            </TextReveal>
+            <h1 className="text-3xl font-semibold sm:text-5xl leading-[1.12]">
+              How We Take a Project From Kickoff to Launch
+            </h1>
             <p className="text-base sm:text-lg leading-relaxed text-[#8EDBFF]/85">
-              Every project at Hyvion Technologies follows a structured, transparent workflow so you always know what is being built, why it matters, and what ships next.
+              Six straightforward stages with weekly preview links so you always know what is done and what comes next.
             </p>
-          </div>
+          </HeroSlideIn>
         </div>
       </section>
 
@@ -130,7 +82,7 @@ export default function ProcessPage() {
           </Reveal>
 
           <StaggerContainer className="divide-y divide-[#06162D]/12 border-t border-[#06162D]/15">
-            {PHASE_DETAILS.map((phase) => (
+            {PROCESS_STEPS.map((phase) => (
               <StaggerItem
                 key={phase.number}
                 className="py-10 sm:py-12 grid gap-8 lg:grid-cols-12 items-start"
@@ -142,14 +94,17 @@ export default function ProcessPage() {
                   <h3 className="text-2xl font-semibold text-[#06162D]">
                     {phase.title}
                   </h3>
-                  <p className="pt-1 font-mono text-xs text-[#06162D]/60">
-                    Deliverable: <span className="text-[#06162D] font-medium">{phase.deliverable}</span>
+                  <p className="pt-1 font-mono text-xs text-[#06162D]/65">
+                    Deliverable:{" "}
+                    <span className="text-[#06162D] font-medium">
+                      {phase.deliverable}
+                    </span>
                   </p>
                 </div>
 
                 <div className="lg:col-span-4">
                   <p className="text-sm sm:text-base leading-relaxed text-[#06162D]/78">
-                    {phase.summary}
+                    {phase.description}
                   </p>
                 </div>
 
@@ -198,13 +153,13 @@ export default function ProcessPage() {
 
           <div className="mt-10 pt-6 border-t border-[#06162D]/10 flex flex-wrap items-center justify-between gap-4">
             <p className="text-sm text-[#06162D]/75">
-              Want to see how this process applies to {PROCESS_STEPS.length} stages on your project?
+              Ready to plan your timeline and package?
             </p>
             <Link
-              href="/contact#project-inquiry"
+              href="/pricing"
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#168BFF] hover:text-[#06162D] transition-colors"
             >
-              Discuss your timeline
+              View transparent pricing
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

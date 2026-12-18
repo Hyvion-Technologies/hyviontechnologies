@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
@@ -22,13 +23,11 @@ function ProjectCardVisual({ project }: { project: PortfolioProject }) {
   const rawSlides =
     project.gallery && project.gallery.length > 0
       ? project.gallery
-      : project.image && !project.image.includes("[")
+      : project.image
         ? [{ src: project.image, caption: project.title }]
         : [];
 
-  const slides = rawSlides.filter(
-    (s) => s.src && !s.src.includes("[") && !failedSrcs[s.src]
-  );
+  const slides = rawSlides.filter((s) => s.src && !failedSrcs[s.src]);
 
   const slideCount = slides.length;
   const safeIndex = slideCount > 0 ? activeSlide % slideCount : 0;
@@ -71,22 +70,17 @@ function ProjectCardVisual({ project }: { project: PortfolioProject }) {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.img
-          key={current.src}
-          src={current.src}
-          alt={`${project.title} — ${current.caption}`}
-          loading="lazy"
-          onError={() =>
-            setFailedSrcs((prev) => ({ ...prev, [current.src]: true }))
-          }
-          initial={prefersReducedMotion ? false : { opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={prefersReducedMotion ? undefined : { opacity: 0, x: -20 }}
-          transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
-          className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-        />
-      </AnimatePresence>
+      <Image
+        key={current.src}
+        src={current.src}
+        alt={`${project.title} — ${current.caption}`}
+        fill
+        sizes="(max-width: 768px) 100vw, 50vw"
+        onError={() =>
+          setFailedSrcs((prev) => ({ ...prev, [current.src]: true }))
+        }
+        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+      />
 
       {/* Top slide counter badge */}
       {slideCount > 1 && (
@@ -106,7 +100,7 @@ function ProjectCardVisual({ project }: { project: PortfolioProject }) {
             type="button"
             onClick={goPrev}
             aria-label={`Previous screenshot for ${project.title}`}
-            className="absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-[#06162D]/80 text-white border border-[#8EDBFF]/30 backdrop-blur-md opacity-95 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-all hover:bg-[#168BFF] hover:border-[#00D9FF]"
+            className="absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-[#06162D]/85 text-white border border-[#8EDBFF]/30 backdrop-blur-md opacity-95 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-all hover:bg-[#168BFF] hover:border-[#00D9FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -114,13 +108,13 @@ function ProjectCardVisual({ project }: { project: PortfolioProject }) {
             type="button"
             onClick={goNext}
             aria-label={`Next screenshot for ${project.title}`}
-            className="absolute right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-[#06162D]/80 text-white border border-[#8EDBFF]/30 backdrop-blur-md opacity-95 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-all hover:bg-[#168BFF] hover:border-[#00D9FF]"
+            className="absolute right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-[#06162D]/85 text-white border border-[#8EDBFF]/30 backdrop-blur-md opacity-95 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-all hover:bg-[#168BFF] hover:border-[#00D9FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
 
           <div className="absolute inset-x-4 bottom-3 flex items-center justify-between gap-3">
-            <span className="truncate rounded-md bg-[#06162D]/75 px-2.5 py-1 font-mono text-[10px] text-[#E6F7FF] backdrop-blur-md">
+            <span className="truncate rounded-md bg-[#06162D]/80 px-2.5 py-1 font-mono text-[10px] text-[#E6F7FF] backdrop-blur-md">
               {current.caption}
             </span>
             <div className="flex items-center gap-1.5 shrink-0">
@@ -135,7 +129,7 @@ function ProjectCardVisual({ project }: { project: PortfolioProject }) {
                     setActiveSlide(idx);
                   }}
                   className={cn(
-                    "h-1.5 rounded-full transition-all",
+                    "h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]",
                     idx === safeIndex
                       ? "w-5 bg-[#00D9FF]"
                       : "w-1.5 bg-white/55 hover:bg-white"
@@ -156,7 +150,7 @@ function getProjectHref(project: PortfolioProject): {
   hostLabel?: string;
 } {
   const raw = project.url?.trim() || "";
-  if (raw && !raw.includes("[")) {
+  if (raw) {
     if (raw.startsWith("http://") || raw.startsWith("https://")) {
       try {
         const host = new URL(raw).hostname.replace(/^www\./, "");
@@ -190,25 +184,26 @@ export function HomePortfolioShowcase({ limit }: { limit?: number }) {
   return (
     <div className="space-y-8">
       {/* Category Filter Pills */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
         {PORTFOLIO_CATEGORIES.map((category) => {
           const active = selected === category;
           return (
             <button
               key={category}
               type="button"
+              aria-pressed={active}
               onClick={() => setSelected(category)}
               className={cn(
-                "relative rounded-lg px-4 py-2 text-sm font-medium transition-colors",
+                "relative rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168BFF]",
                 active
                   ? "text-white"
-                  : "bg-[#F3FBFF] text-[#06162D]/80 hover:bg-[#E6F7FF] hover:text-[#06162D]"
+                  : "bg-[#F3FBFF] text-[#06162D]/85 hover:bg-[#E6F7FF] hover:text-[#06162D]"
               )}
             >
               {active && (
                 <motion.span
                   layoutId={prefersReducedMotion ? undefined : "portfolio-filter-active"}
-                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                   className="absolute inset-0 rounded-lg bg-[#06162D]"
                 />
               )}
@@ -227,10 +222,10 @@ export function HomePortfolioShowcase({ limit }: { limit?: number }) {
               <motion.article
                 key={project.slug}
                 layout={!prefersReducedMotion}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#06162D]/12 bg-white shadow-[0_8px_30px_-20px_rgba(6,22,45,0.22)] transition-all duration-300 hover:border-[#168BFF]/50 hover:-translate-y-1 hover:shadow-[0_24px_54px_-24px_rgba(6,22,45,0.28)]"
               >
                 <ProjectCardVisual project={project} />
@@ -239,17 +234,17 @@ export function HomePortfolioShowcase({ limit }: { limit?: number }) {
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-md bg-[#E6F7FF] px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#168BFF]">
+                        <span className="rounded-md bg-[#E6F7FF] px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0B5FC7]">
                           {project.category}
                         </span>
                         {project.isDemo && (
-                          <span className="font-mono text-[11px] text-[#06162D]/55">
-                            {project.demoLabel}
+                          <span className="rounded border border-[#06162D]/15 bg-[#F3FBFF] px-2 py-0.5 font-mono text-[10px] font-medium text-[#06162D]/65">
+                            {project.demoLabel || "Demo Concept"}
                           </span>
                         )}
                       </div>
                       {!project.isDemo && target.hostLabel && (
-                        <span className="font-mono text-[11px] text-[#06162D]/55 truncate max-w-[190px]">
+                        <span className="font-mono text-[11px] text-[#06162D]/60 truncate max-w-[190px]">
                           {target.hostLabel}
                         </span>
                       )}
@@ -260,12 +255,12 @@ export function HomePortfolioShowcase({ limit }: { limit?: number }) {
                     </h3>
 
                     {project.result && (
-                      <p className="mt-2.5 inline-flex items-center rounded-md bg-[#E6F7FF] px-2.5 py-1 font-mono text-xs font-semibold text-[#168BFF]">
+                      <p className="mt-2.5 inline-flex items-center rounded-md bg-[#E6F7FF] px-2.5 py-1 font-mono text-xs font-semibold text-[#0B5FC7]">
                         {project.result}
                       </p>
                     )}
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#06162D]/75">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#06162D]/78">
                       {project.shortDescription}
                     </p>
                   </div>
@@ -282,7 +277,7 @@ export function HomePortfolioShowcase({ limit }: { limit?: number }) {
                       ))}
                     </div>
 
-                    <div className="flex items-center justify-between gap-3 border-t border-[#06162D]/10 pt-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#06162D]/10 pt-4">
                       <Link
                         href={`/portfolio/${project.slug}`}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#06162D] hover:text-[#168BFF] transition-colors"

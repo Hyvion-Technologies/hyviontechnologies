@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, Info, Mail, Star } from "lucide-react";
 import { getPublishableProjects } from "@/data/portfolio";
 import { SERVICES } from "@/data/services";
 import { SITE_CONFIG } from "@/data/site";
+import { reviewSchema } from "@/lib/validation";
 import { cn } from "@/lib/utils";
 
 const PROJECT_OPTIONS = [
@@ -29,17 +30,26 @@ export function ClientReviewSection() {
   const [statusMessage, setStatusMessage] = useState("");
 
   function validate() {
-    const next: Record<string, string> = {};
-    if (clientName.trim().length < 2) next.clientName = "Please enter your full name.";
-    if (roleCompany.trim().length < 2) next.roleCompany = "Please enter your role and company.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      next.email = "Please enter a valid email address.";
+    const parsed = reviewSchema.safeParse({
+      clientName,
+      roleCompany,
+      email,
+      project,
+      rating,
+      feedback,
+      website,
+    });
+    if (parsed.success) {
+      setErrors({});
+      return true;
     }
-    if (feedback.trim().length < 20) {
-      next.feedback = "Please share at least 20 characters about your project experience.";
+    const next: Record<string, string> = {};
+    for (const issue of parsed.error.issues) {
+      const key = String(issue.path[0] || "form");
+      if (!next[key]) next[key] = issue.message;
     }
     setErrors(next);
-    return Object.keys(next).length === 0;
+    return false;
   }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -88,7 +98,7 @@ export function ClientReviewSection() {
     }
   }
 
-  const mailtoHref = `mailto:${SITE_CONFIG.contact.emailPlaceholder}?subject=${encodeURIComponent(
+  const mailtoHref = `mailto:${SITE_CONFIG.contact.email}?subject=${encodeURIComponent(
     `Client Project Review: ${project} (${rating}/5)`
   )}&body=${encodeURIComponent(
     `Client Name: ${clientName}\nRole & Company: ${roleCompany}\nEmail: ${email}\nProject: ${project}\nRating: ${rating}/5\n\nReview:\n${feedback}`
@@ -111,11 +121,11 @@ export function ClientReviewSection() {
             <h2 className="text-3xl font-semibold text-[#06162D] sm:text-4xl leading-[1.15]">
               Worked With Hyvion? Share Your Project Review
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-[#06162D]/78">
+            <p className="text-sm sm:text-base leading-relaxed text-[#06162D]/80">
               We publish only genuine feedback from real clients. If our team built your website, e-commerce store, or digital growth program, share your honest experience below.
             </p>
 
-            <div className="border-t border-[#06162D]/12 pt-5 space-y-3 text-sm text-[#06162D]/75">
+            <div className="border-t border-[#06162D]/12 pt-5 space-y-3 text-sm text-[#06162D]/78">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#168BFF]">
                 How Reviews Are Published
               </p>
@@ -141,7 +151,7 @@ export function ClientReviewSection() {
             >
               {/* Interactive Star Rating */}
               <div>
-                <span className="block text-xs font-semibold uppercase tracking-wider text-[#06162D]/75 mb-2">
+                <span className="block text-xs font-semibold uppercase tracking-wider text-[#06162D]/80 mb-2">
                   Overall Rating *
                 </span>
                 <div
@@ -168,7 +178,7 @@ export function ClientReviewSection() {
                       />
                     </button>
                   ))}
-                  <span className="ml-2 font-mono text-xs font-semibold text-[#06162D]/70">
+                  <span className="ml-2 font-mono text-xs font-semibold text-[#06162D]/75">
                     {activeStars} / 5
                   </span>
                 </div>
@@ -178,7 +188,7 @@ export function ClientReviewSection() {
                 <div>
                   <label
                     htmlFor="review-name"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#06162D]/75 mb-2"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[#06162D]/80 mb-2"
                   >
                     Your Name *
                   </label>
@@ -192,14 +202,14 @@ export function ClientReviewSection() {
                     className="w-full rounded-xl border border-[#168BFF]/25 bg-[#F3FBFF]/75 px-4 py-3 text-sm text-[#06162D] focus:border-[#168BFF] focus:bg-white focus:outline-none"
                   />
                   {errors.clientName && (
-                    <p className="mt-1.5 text-xs font-medium text-[#168BFF]">{errors.clientName}</p>
+                    <p className="mt-1.5 text-xs font-medium text-red-700">{errors.clientName}</p>
                   )}
                 </div>
 
                 <div>
                   <label
                     htmlFor="review-role"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#06162D]/75 mb-2"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[#06162D]/80 mb-2"
                   >
                     Role &amp; Company *
                   </label>
@@ -213,7 +223,7 @@ export function ClientReviewSection() {
                     className="w-full rounded-xl border border-[#168BFF]/25 bg-[#F3FBFF]/75 px-4 py-3 text-sm text-[#06162D] focus:border-[#168BFF] focus:bg-white focus:outline-none"
                   />
                   {errors.roleCompany && (
-                    <p className="mt-1.5 text-xs font-medium text-[#168BFF]">{errors.roleCompany}</p>
+                    <p className="mt-1.5 text-xs font-medium text-red-700">{errors.roleCompany}</p>
                   )}
                 </div>
               </div>
@@ -222,7 +232,7 @@ export function ClientReviewSection() {
                 <div>
                   <label
                     htmlFor="review-email"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#06162D]/75 mb-2"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[#06162D]/80 mb-2"
                   >
                     Business Email (Verification Only) *
                   </label>
@@ -236,14 +246,14 @@ export function ClientReviewSection() {
                     className="w-full rounded-xl border border-[#168BFF]/25 bg-[#F3FBFF]/75 px-4 py-3 text-sm text-[#06162D] focus:border-[#168BFF] focus:bg-white focus:outline-none"
                   />
                   {errors.email && (
-                    <p className="mt-1.5 text-xs font-medium text-[#168BFF]">{errors.email}</p>
+                    <p className="mt-1.5 text-xs font-medium text-red-700">{errors.email}</p>
                   )}
                 </div>
 
                 <div>
                   <label
                     htmlFor="review-project"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#06162D]/75 mb-2"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[#06162D]/80 mb-2"
                   >
                     Project / Service *
                   </label>
@@ -265,7 +275,7 @@ export function ClientReviewSection() {
               <div>
                 <label
                   htmlFor="review-feedback"
-                  className="block text-xs font-semibold uppercase tracking-wider text-[#06162D]/75 mb-2"
+                  className="block text-xs font-semibold uppercase tracking-wider text-[#06162D]/80 mb-2"
                 >
                   Your Project Review &amp; Feedback *
                 </label>
@@ -279,7 +289,7 @@ export function ClientReviewSection() {
                   className="w-full rounded-xl border border-[#168BFF]/25 bg-[#F3FBFF]/75 px-4 py-3 text-sm text-[#06162D] focus:border-[#168BFF] focus:bg-white focus:outline-none"
                 />
                 {errors.feedback && (
-                  <p className="mt-1.5 text-xs font-medium text-[#168BFF]">{errors.feedback}</p>
+                  <p className="mt-1.5 text-xs font-medium text-red-700">{errors.feedback}</p>
                 )}
               </div>
 
@@ -302,16 +312,16 @@ export function ClientReviewSection() {
                   className="rounded-xl border border-[#168BFF]/30 bg-[#E6F7FF] p-4 text-sm text-[#06162D] flex items-start gap-3"
                 >
                   {status === "sent" ? (
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-[#168BFF] mt-0.5" />
+                    <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700 mt-0.5" />
                   ) : (
-                    <Info className="h-5 w-5 shrink-0 text-[#168BFF] mt-0.5" />
+                    <Info className="h-5 w-5 shrink-0 text-[#0B5FC7] mt-0.5" />
                   )}
                   <div className="space-y-2">
                     <p>{statusMessage}</p>
-                    {status === "unconfigured" && (
+                    {(status === "unconfigured" || status === "error") && (
                       <a
                         href={mailtoHref}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#168BFF] hover:underline"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B5FC7] hover:underline"
                       >
                         <Mail className="h-3.5 w-3.5" />
                         Send review directly via email app
@@ -324,7 +334,7 @@ export function ClientReviewSection() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#168BFF] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#06162D] disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#168BFF] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#06162D] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168BFF]"
               >
                 {status === "loading" ? "Submitting Review..." : "Submit Project Review"}
                 <ArrowRight className="h-4 w-4" />

@@ -3,184 +3,225 @@ export const SITE_CONFIG = {
   tagline: "Innovate. Connect. Grow.",
   founder: {
     name: "Muhammad Zain Shabbir",
-    role: "CEO & Founder",
+    role: "Founder",
     image: "/team/muhammad-zain-shabbir-v2.jpg",
     quote:
-      "Good software and web design come down to clarity: listening carefully to how a business actually works, building clean systems that hold up over time, and staying accountable after launch.",
-    bio: "As CEO & Founder of Hyvion Technologies, Muhammad Zain Shabbir oversees client partnerships, technical direction, and delivery standards across custom websites, custom-built e-commerce stores, Shopify, WordPress, SEO, and digital marketing.",
+      "Most clients don't want jargon. They want a site that loads fast, looks credible, brings in leads, and doesn't break three months after launch.",
+    bio: "Muhammad Zain Shabbir founded Hyvion Technologies in Lahore to help businesses build custom websites, online stores, Shopify and WordPress sites, and practical SEO without dealing with three separate agencies.",
   },
   description:
-    "Hyvion Technologies is a software development and digital agency building custom websites, bespoke e-commerce stores from scratch, Shopify and WordPress platforms, technical SEO, and digital marketing programs.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://hyviontechnologies.example",
+    "Hyvion Technologies is a Lahore-based remote web agency building custom Next.js websites, online stores, Shopify and WordPress sites, and technical SEO.",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://hyviontechnologies.vercel.app",
   contact: {
-    emailPlaceholder: "hello@hyviontechnologies.example",
-    phonePlaceholder: "+1 (000) 000-0000 [Placeholder]",
-    locationPlaceholder: "Global Remote & Regional Office [Address Placeholder]",
-    hoursPlaceholder: "Monday – Friday, 9:00 AM – 6:00 PM [Timezone Placeholder]",
+    email: "hyviontechnologies@gmail.com",
+    phoneDisplay: "+92 315 4909015",
+    phoneRaw: "+923154909015",
+    whatsappNumber: "923154909015",
+    whatsappPrefill: "Hi Hyvion, I'd like a quote for a website.",
+    location: "Lahore, Pakistan (Remote)",
+    city: "Lahore",
+    country: "PK",
+    hours: "Monday – Saturday, 10:00 AM – 7:00 PM PKT (UTC+5)",
   },
   social: [
-    { name: "LinkedIn", href: "https://linkedin.com", placeholder: true },
-    { name: "GitHub", href: "https://github.com", placeholder: true },
-    { name: "X / Twitter", href: "https://x.com", placeholder: true },
-    { name: "Instagram", href: "https://instagram.com", placeholder: true },
+    {
+      name: "LinkedIn",
+      href: "https://www.linkedin.com/company/hyvion-technologies/",
+    },
+    {
+      name: "GitHub",
+      href: "https://github.com/Hyvion-Technologies",
+    },
+    {
+      name: "Facebook",
+      href: "https://www.facebook.com/share/1KgMDzFwby/",
+    },
   ],
   navigation: [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Services", href: "/services", hasMegaMenu: true },
     { label: "Portfolio", href: "/portfolio" },
-    { label: "Process", href: "/process" },
+    { label: "Pricing", href: "/pricing" },
     { label: "Blog", href: "/blog" },
+    { label: "Contact", href: "/contact" },
+  ],
+  footerCompanyLinks: [
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
+    { label: "Portfolio", href: "/portfolio" },
+    { label: "Pricing", href: "/pricing" },
+    { label: "Our Process", href: "/process" },
+    { label: "Blog", href: "/blog" },
+    { label: "Careers", href: "/careers" },
     { label: "Contact", href: "/contact" },
   ],
 } as const;
 
-export const PROCESS_STEPS = [
+export const WHATSAPP_URL = `https://wa.me/${SITE_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(
+  SITE_CONFIG.contact.whatsappPrefill
+)}`;
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  description: string;
+  deliverable: string;
+  activities: string[];
+}
+
+export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: "01",
     title: "Discover",
     description:
-      "We review your business model, customers, existing site or store, and practical goals before writing a single line of code.",
-    deliverable: "Project Brief & Scope Outline",
+      "We talk through your business, customers, current website or store, and what you actually need the new site to do.",
+    deliverable: "Discovery Brief & Requirement Map",
+    activities: [
+      "Kickoff call to clarify goals and pages needed",
+      "Review of your existing site, store, or competitors",
+      "Written scope list so nothing is ambiguous",
+    ],
   },
   {
     number: "02",
     title: "Strategize",
     description:
-      "We map out the sitemap, technical stack, content structure, and delivery milestones so expectations are clear from the start.",
-    deliverable: "Architecture Plan & Timeline",
+      "We map out the pages, pick the right platform (Next.js, Shopify, or WordPress), plan URLs for SEO, and set weekly milestones.",
+    deliverable: "Sitemap, Tech Stack & Project Roadmap",
+    activities: [
+      "Page sitemap and user navigation flow",
+      "Platform and tech stack choice based on budget and editing needs",
+      "URL plan and delivery schedule",
+    ],
   },
   {
     number: "03",
     title: "Design",
     description:
-      "We design clean, responsive page layouts and interface components tailored to your brand and easy for visitors to navigate.",
-    deliverable: "Interactive Design Prototype",
+      "We design clean mobile and desktop layouts around your brand and real copy so visitors can find what they need quickly.",
+    deliverable: "Wireframes & High-Fidelity UI Designs",
+    activities: [
+      "Page wireframes for desktop and mobile",
+      "Typography, colors, and component styling",
+      "Revision rounds before development begins",
+    ],
   },
   {
     number: "04",
     title: "Develop",
     description:
-      "We engineer the frontend, integrations, and CMS or storefront templates with clean, maintainable code.",
-    deliverable: "Staging Build & Codebase",
+      "We write the code, connect forms, payments, or CMS fields, and share staging links every week so you see real progress.",
+    deliverable: "Staging Build with Weekly Progress Updates",
+    activities: [
+      "Clean frontend and backend build",
+      "Payment gateways, WhatsApp, CMS, or Shopify/WordPress setup",
+      "Weekly staging preview links for feedback",
+    ],
   },
   {
     number: "05",
     title: "Launch",
     description:
-      "We test across desktop and mobile devices, verify forms, redirects, and SEO metadata, and deploy smoothly to production.",
-    deliverable: "QA Sign-Off & Production Release",
+      "We test every form, button, link, and phone screen size, verify SEO tags and speed, connect your domain, and hand over full access.",
+    deliverable: "QA Checklist, Deployment & Handover",
+    activities: [
+      "Desktop, tablet, and phone QA across real screen widths",
+      "Meta tags, sitemap, canonical URLs, and analytics check",
+      "Domain connection, SSL check, and admin walkthrough",
+    ],
   },
   {
     number: "06",
     title: "Grow",
     description:
-      "After launch, we support updates, technical maintenance, SEO improvements, and marketing campaigns as your needs evolve.",
-    deliverable: "Ongoing Support & Optimization",
+      "After launch, we stay available for bug fixes, updates, monthly SEO work, and campaign landing pages as your business grows.",
+    deliverable: "SEO, Analytics Reports & Ongoing Support",
+    activities: [
+      "Post-launch bug fixes and routine maintenance",
+      "Search Console tracking and monthly SEO updates",
+      "New pages or features whenever you expand",
+    ],
   },
-] as const;
+];
 
 export const WHY_CHOOSE_ITEMS = [
   {
-    id: "client-focused",
-    title: "Client-Focused Approach",
+    id: "direct-communication",
+    title: "Direct communication",
     description:
-      "We start by understanding how your business operates and how customers buy from you—then tailor the scope to what actually matters.",
-    tag: "Partnership",
+      "You talk directly with the people designing and coding your project over WhatsApp, email, or calls, not a middleman account manager.",
+    tag: "Direct",
   },
   {
-    id: "modern-tech",
-    title: "Modern Technology",
+    id: "right-platform",
+    title: "Right tool for the job",
     description:
-      "We use proven, maintainable tools—TypeScript, React, Next.js, custom full-stack commerce architectures, Shopify 2.0, and clean WordPress setups—without unnecessary bloat.",
-    tag: "Engineering",
+      "We recommend Next.js for custom speed and web apps, Shopify for quick retail ops, and WordPress when your team publishes frequently.",
+    tag: "Practical",
   },
   {
-    id: "creative-solutions",
-    title: "Creative Solutions",
+    id: "no-bloated-themes",
+    title: "No bloated themes",
     description:
-      "Every layout is designed around your brand and content rather than forcing your company into a recycled theme.",
-    tag: "Design",
+      "Layouts are built around your actual services and products instead of cramming your business into a slow recycled template.",
+    tag: "Custom",
   },
   {
-    id: "quality-development",
-    title: "Quality Development",
+    id: "tested-before-handover",
+    title: "Tested on real screen sizes",
     description:
-      "Responsive testing, accessibility checks, clean code structure, and fast page loads are part of standard delivery.",
-    tag: "Standards",
+      "Every page, form, and checkout flow is checked on mobile and desktop widths before we push anything live.",
+    tag: "QA",
   },
   {
-    id: "scalable-experiences",
-    title: "Scalable Digital Experiences",
+    id: "you-own-everything",
+    title: "Full ownership",
     description:
-      "We structure pages, catalogs, and CMS templates so your team can add new products, articles, and services without rebuilding.",
-    tag: "Longevity",
+      "Once the final invoice is paid, you own the code repository, domain, hosting accounts, and content with zero lock-in.",
+    tag: "Ownership",
   },
   {
-    id: "reliable-support",
-    title: "Reliable Support",
+    id: "after-launch-support",
+    title: "Support after launch",
     description:
-      "You get direct communication and dependable post-launch maintenance whenever updates, fixes, or new features are needed.",
+      "We don't disappear after deployment. Included support windows and optional monthly maintenance keep your site running smoothly.",
     tag: "Support",
   },
 ] as const;
 
-export const SHOW_TESTIMONIALS = false;
-
 export const PROOF_STRIP_ITEMS = [
   {
-    value: "Custom-coded",
-    label: "No recycled themes",
-  },
-  {
-    value: "Next.js · Shopify · WordPress",
-    label: "One coordinated team",
-  },
-  {
     value: "Mobile-first",
-    label: "Tested on every breakpoint",
+    label: "Tested on every screen size",
   },
   {
-    value: "< 24h",
-    label: "Response time",
+    value: "SEO-ready",
+    label: "Clean metadata & schema",
+  },
+  {
+    value: "Weekly previews",
+    label: "See real progress live",
+  },
+  {
+    value: "Post-launch support",
+    label: "Direct help when needed",
   },
 ] as const;
 
-export interface TestimonialPlaceholder {
+/**
+ * Toggle to true once verified client testimonials are added to CLIENT_TESTIMONIALS.
+ */
+export const SHOW_TESTIMONIALS = false;
+
+export interface ClientTestimonial {
   id: string;
-  label: string;
   quote: string;
-  authorPlaceholder: string;
-  rolePlaceholder: string;
+  author: string;
+  role: string;
   projectType: string;
 }
 
-export const TESTIMONIAL_PLACEHOLDERS: TestimonialPlaceholder[] = [
-  {
-    id: "testimonial-slot-1",
-    label: "Client Review Slot 01",
-    quote:
-      "Verified client feedback for Custom Website Development engagements will be published here once approved by the client.",
-    authorPlaceholder: "Client Name (Pending Publication)",
-    rolePlaceholder: "Title & Organization",
-    projectType: "Custom Website Development",
-  },
-  {
-    id: "testimonial-slot-2",
-    label: "Client Review Slot 02",
-    quote:
-      "Verified client feedback for E-commerce and Shopify Development projects will be published here once approved by the client.",
-    authorPlaceholder: "Client Name (Pending Publication)",
-    rolePlaceholder: "Title & Organization",
-    projectType: "E-commerce & Shopify",
-  },
-  {
-    id: "testimonial-slot-3",
-    label: "Client Review Slot 03",
-    quote:
-      "Verified client feedback for SEO and Digital Marketing partnerships will be published here once approved by the client.",
-    authorPlaceholder: "Client Name (Pending Publication)",
-    rolePlaceholder: "Title & Organization",
-    projectType: "SEO & Digital Marketing",
-  },
-];
+export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [];

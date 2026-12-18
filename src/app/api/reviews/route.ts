@@ -1,14 +1,6 @@
 import { NextResponse } from "next/server";
-
-interface ReviewPayload {
-  clientName?: string;
-  roleCompany?: string;
-  email?: string;
-  project?: string;
-  rating?: number;
-  feedback?: string;
-  website?: string; // Honeypot field
-}
+import { reviewSchema } from "@/lib/validation";
+import { deliverSubmission } from "@/lib/email";
 
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_REQUESTS = 8;
@@ -27,100 +19,80 @@ function isRateLimited(ip: string): boolean {
 
 export async function POST(request: Request) {
   try {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
     if (isRateLimited(ip)) {
       return NextResponse.json(
-        { delivered: false, message: "Too many submissions. Please wait a minute and try again." },
+        {
+          delivered: false,
+          message: "Too many submissions. Please wait a minute and try again.",
+        },
         { status: 429 }
       );
     }
 
-    const body = (await request.json()) as ReviewPayload;
-
-    if (body.website && body.website.trim().length > 0) {
+    const rawBody = await request.json();
+    const parsed = reviewSchema.safeParse(rawBody);
+    if (!parsed.success) {
       return NextResponse.json(
-        { delivered: false, message: "Spam submission detected." },
+        {
+          delivered: false,
+          message:
+            parsed.error.issues[0]?.message ||
+            "Please check all required review fields.",
+        },
         { status: 400 }
       );
     }
 
-    const clientName = body.clientName?.trim() || "";
-    const roleCompany = body.roleCompany?.trim() || "";
-    const email = body.email?.trim() || "";
-    const project = body.project?.trim() || "";
-    const rating = Number(body.rating);
-    const feedback = body.feedback?.trim() || "";
-
-    if (clientName.length < 2 || clientName.length > 120) {
+    const data = parsed.data;
+    if (data.website && data.website.trim().length > 0) {
       return NextResponse.json(
-        { delivered: false, message: "Please enter your full name." },
+        { delivered: false, message: "Submission rejected." },
         { status: 400 }
       );
     }
 
-    if (roleCompany.length < 2 || roleCompany.length > 140) {
-      return NextResponse.json(
-        { delivered: false, message: "Please include your role and company name." },
-        { status: 400 }
-      );
-    }
+    const submittedAt = new Date().toISOString();
+    const result = await deliverSubmission({
+      subject: `Client Review (${data.rating}/5): ${data.project} — ${data.clientName}`,
+      replyTo: data.email,
+      text: [
+        `Client Name: ${data.clientName}`,
+        `Role & Company: ${data.roleCompany}`,
+        `Email (Verification): ${data.email}`,
+        `Project: ${data.project}`,
+        `Rating: ${data.rating} / 5`,
+        `Submitted At: ${submittedAt}`,
+        ``,
+        `Feedback:`,
+        data.feedback,
+      ].join("\n"),
+      payload: {
+        source: "Hyvion Technologies Client Review",
+        type: "client-review",
+        ...data,
+        submittedAt,
+      },
+    });
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 180) {
-      return NextResponse.json(
-        { delivered: false, message: "Please provide a valid email address for review verification." },
-        { status: 400 }
-      );
-    }
-
-    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
-      return NextResponse.json(
-        { delivered: false, message: "Please select a rating between 1 and 5 stars." },
-        { status: 400 }
-      );
-    }
-
-    if (feedback.length < 20 || feedback.length > 3000) {
-      return NextResponse.json(
-        { delivered: false, message: "Please write at least 20 characters of project feedback." },
-        { status: 400 }
-      );
-    }
-
-    const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
-    if (!webhookUrl) {
+    if (!result.configured) {
       return NextResponse.json(
         {
           delivered: false,
           configured: false,
-          message:
-            "Your review passed validation, but automated delivery is not configured in this environment yet. Set CONTACT_WEBHOOK_URL in .env.local to receive client reviews automatically, or send it directly via email below.",
+          message: result.error,
         },
         { status: 503 }
       );
     }
 
-    const forwardRes = await fetch(webhookUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        source: "Hyvion Technologies Client Review",
-        type: "client-review",
-        clientName,
-        roleCompany,
-        email,
-        project,
-        rating,
-        feedback,
-        submittedAt: new Date().toISOString(),
-      }),
-    });
-
-    if (!forwardRes.ok) {
+    if (!result.delivered) {
       return NextResponse.json(
         {
           delivered: false,
           configured: true,
-          message: "Unable to forward your review right now. Please try again or email us directly.",
+          message: result.error,
         },
         { status: 502 }
       );

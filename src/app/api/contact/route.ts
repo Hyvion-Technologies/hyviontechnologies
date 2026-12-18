@@ -1,15 +1,6 @@
 import { NextResponse } from "next/server";
-
-interface ContactPayload {
-  type?: string;
-  fullName?: string;
-  email?: string;
-  phone?: string;
-  service?: string;
-  budget?: string;
-  message?: string;
-  website?: string; // Honeypot field
-}
+import { contactSchema } from "@/lib/validation";
+import { deliverSubmission } from "@/lib/email";
 
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_REQUESTS = 10;
@@ -28,97 +19,91 @@ function isRateLimited(ip: string): boolean {
 
 export async function POST(request: Request) {
   try {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
     if (isRateLimited(ip)) {
       return NextResponse.json(
-        { delivered: false, message: "Too many requests. Please wait a minute before trying again." },
+        {
+          delivered: false,
+          message: "Too many requests. Please wait a minute before trying again.",
+        },
         { status: 429 }
       );
     }
 
-    const body = (await request.json()) as ContactPayload;
+    const rawBody = await request.json();
+    const parsed = contactSchema.safeParse(rawBody);
 
-    // Honeypot check: silently reject automated bots without forwarding
-    if (body.website && body.website.trim().length > 0) {
+    if (!parsed.success) {
+      const firstIssue = parsed.error.issues[0];
       return NextResponse.json(
-        { delivered: false, message: "Spam submission detected." },
+        {
+          delivered: false,
+          message: firstIssue?.message || "Please check all required fields.",
+          fieldErrors: parsed.error.flatten().fieldErrors,
+        },
         { status: 400 }
       );
     }
 
-    const fullName = body.fullName?.trim() || "";
-    const email = body.email?.trim() || "";
-    const phone = body.phone?.trim() || "";
-    const message = body.message?.trim() || "";
-    const isCareer = body.type === "career-application";
+    const data = parsed.data;
 
-    if (fullName.length < 2 || fullName.length > 120) {
+    // Honeypot check: reject automated bots cleanly
+    if (data.website && data.website.trim().length > 0) {
       return NextResponse.json(
-        { delivered: false, message: "Please provide a valid full name (2–120 characters)." },
+        { delivered: false, message: "Submission rejected." },
         { status: 400 }
       );
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 180) {
-      return NextResponse.json(
-        { delivered: false, message: "A valid email address is required." },
-        { status: 400 }
-      );
-    }
+    const submittedAt = new Date().toISOString();
+    const result = await deliverSubmission({
+      subject: `New Project Inquiry: ${data.service} — ${data.fullName}`,
+      replyTo: data.email,
+      text: [
+        `Source: Hyvion Technologies Website`,
+        `Full Name: ${data.fullName}`,
+        `Email: ${data.email}`,
+        `Phone / WhatsApp: ${data.phone || "Not provided"}`,
+        `Service: ${data.service}`,
+        `Budget Range: ${data.budget}`,
+        `Timeline: ${data.timeline}`,
+        `Submitted At: ${submittedAt}`,
+        ``,
+        `Project Details:`,
+        data.message,
+      ].join("\n"),
+      payload: {
+        source: "Hyvion Technologies Website",
+        type: "project-inquiry",
+        fullName: data.fullName,
+        email: data.email,
+        phone: data.phone || "Not provided",
+        service: data.service,
+        budget: data.budget,
+        timeline: data.timeline,
+        message: data.message,
+        submittedAt,
+      },
+    });
 
-    if (phone && phone !== "Not provided") {
-      const digitsOnly = phone.replace(/\D/g, "");
-      if (!/^[+\d()\s.-]{7,25}$/.test(phone) || digitsOnly.length < 7 || digitsOnly.length > 15) {
-        return NextResponse.json(
-          { delivered: false, message: "Please provide a valid phone number." },
-          { status: 400 }
-        );
-      }
-    }
-
-    if (message.length < 10 || message.length > 5000) {
-      return NextResponse.json(
-        { delivered: false, message: "Please include a message between 10 and 5,000 characters." },
-        { status: 400 }
-      );
-    }
-
-    const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
-    if (!webhookUrl) {
+    if (!result.configured) {
       return NextResponse.json(
         {
           delivered: false,
           configured: false,
-          message: isCareer
-            ? "Your application passed validation, but live email delivery is not configured yet. Configure CONTACT_WEBHOOK_URL in .env.local to activate automated forwarding."
-            : "Your inquiry passed validation, but live email delivery is not configured yet. Configure CONTACT_WEBHOOK_URL in .env.local to activate automated forwarding.",
+          message: result.error,
         },
         { status: 503 }
       );
     }
 
-    const forwardRes = await fetch(webhookUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        source: "Hyvion Technologies Website",
-        type: body.type || "project-inquiry",
-        fullName,
-        email,
-        phone,
-        service: body.service?.trim() || "",
-        budget: body.budget?.trim() || "",
-        message,
-        submittedAt: new Date().toISOString(),
-      }),
-    });
-
-    if (!forwardRes.ok) {
+    if (!result.delivered) {
       return NextResponse.json(
         {
           delivered: false,
           configured: true,
-          message: "The email delivery webhook returned an error. Please try again or email us directly.",
+          message: result.error,
         },
         { status: 502 }
       );
@@ -127,9 +112,8 @@ export async function POST(request: Request) {
     return NextResponse.json({
       delivered: true,
       configured: true,
-      message: isCareer
-        ? "Thank you. Your application has been delivered to Hyvion Technologies."
-        : "Thank you. Your inquiry has been delivered to Hyvion Technologies.",
+      message:
+        "Thank you! Your project inquiry has been sent to Hyvion Technologies. We'll respond within 24 hours.",
     });
   } catch {
     return NextResponse.json(

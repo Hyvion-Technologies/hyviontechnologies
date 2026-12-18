@@ -2,8 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2, Info, Layers, Lightbulb, Target, Wrench } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Info,
+  Layers,
+  Lightbulb,
+  Target,
+  Wrench,
+} from "lucide-react";
 import { getPublishableProjects, getProjectBySlug } from "@/data/portfolio";
+import { SITE_CONFIG } from "@/data/site";
 import { ProjectMockup } from "@/components/ProjectMockup";
 import { Reveal } from "@/components/MotionPrimitives";
 import { CTASection } from "@/components/CTASection";
@@ -21,10 +31,19 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Case Study Not Found" };
 
+  const title = `${project.title} — Case Study`;
   return {
-    title: `${project.title} — Case Study`,
+    title,
     description: project.shortDescription,
     alternates: { canonical: `/portfolio/${project.slug}` },
+    openGraph: {
+      title: `${title} | ${SITE_CONFIG.name}`,
+      description: project.shortDescription,
+    },
+    twitter: {
+      title: `${title} | ${SITE_CONFIG.name}`,
+      description: project.shortDescription,
+    },
   };
 }
 
@@ -44,10 +63,38 @@ export default async function CaseStudyDetailPage({
     .filter((p) => p.slug !== project.slug)
     .slice(0, 2);
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Portfolio",
+        item: `${SITE_CONFIG.url}/portfolio`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: project.title,
+        item: `${SITE_CONFIG.url}/portfolio/${project.slug}`,
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+
       <section className="relative overflow-hidden bg-navy-mesh pt-32 pb-20 sm:pt-40 sm:pb-24 text-white">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-70" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-70"
+        />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/portfolio"
@@ -63,9 +110,9 @@ export default async function CaseStudyDetailPage({
                 <span className="rounded-full bg-[#168BFF]/25 border border-[#00D9FF]/35 px-3.5 py-1 text-xs font-semibold text-[#00D9FF]">
                   {project.category}
                 </span>
-                {project.isDemo && project.demoLabel && (
-                  <span className="rounded-full border border-[#8EDBFF]/30 bg-[#0B2242] px-3.5 py-1 text-xs font-medium text-[#8EDBFF]">
-                    {project.demoLabel}
+                {project.isDemo && (
+                  <span className="rounded-full border border-[#8EDBFF]/30 bg-[#0B2242] px-3 py-1 text-xs font-medium text-[#8EDBFF]">
+                    {project.demoLabel || "Demo Concept"}
                   </span>
                 )}
               </div>
@@ -78,18 +125,18 @@ export default async function CaseStudyDetailPage({
 
               <div className="grid gap-3 sm:grid-cols-2 pt-2 text-xs">
                 <div className="rounded-2xl border border-[#8EDBFF]/20 bg-[#0B2242]/70 p-4">
-                  <p className="uppercase tracking-wider text-[#8EDBFF]/65">Client</p>
-                  <p className="mt-1 font-medium text-white">{project.clientPlaceholder}</p>
+                  <p className="uppercase tracking-wider text-[#8EDBFF]/70">Client</p>
+                  <p className="mt-1 font-medium text-white">{project.client}</p>
                 </div>
                 <div className="rounded-2xl border border-[#8EDBFF]/20 bg-[#0B2242]/70 p-4">
-                  <p className="uppercase tracking-wider text-[#8EDBFF]/65">Engagement</p>
-                  <p className="mt-1 font-medium text-white">{project.timelinePlaceholder}</p>
+                  <p className="uppercase tracking-wider text-[#8EDBFF]/70">Engagement</p>
+                  <p className="mt-1 font-medium text-white">{project.timeline}</p>
                 </div>
               </div>
 
               {(project.url || project.repoUrl) && (
                 <div className="flex flex-wrap gap-3 pt-2">
-                  {project.url && !project.url.includes("[") && (
+                  {project.url && (
                     <a
                       href={project.url}
                       target="_blank"
@@ -115,7 +162,7 @@ export default async function CaseStudyDetailPage({
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-6">
-              {project.image && !project.image.includes("[") ? (
+              {project.image ? (
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#8EDBFF]/25 bg-[#06162D] shadow-[0_24px_70px_-20px_rgba(0,217,255,0.22)]">
                   <Image
                     src={project.image}
@@ -127,7 +174,10 @@ export default async function CaseStudyDetailPage({
                   />
                 </div>
               ) : (
-                <ProjectMockup project={project} className="shadow-[0_24px_70px_-20px_rgba(0,217,255,0.28)]" />
+                <ProjectMockup
+                  project={project}
+                  className="shadow-[0_24px_70px_-20px_rgba(0,217,255,0.28)]"
+                />
               )}
             </Reveal>
           </div>
@@ -203,7 +253,7 @@ export default async function CaseStudyDetailPage({
             </div>
           </div>
 
-          {/* Multi-Screen Gallery (when available) */}
+          {/* Multi-Screen Gallery */}
           {project.gallery && project.gallery.length > 0 && (
             <div className="space-y-6">
               <div>
@@ -243,13 +293,11 @@ export default async function CaseStudyDetailPage({
             <div className="flex items-center gap-2.5 text-[#168BFF]">
               <Info className="h-5 w-5" />
               <h2 className="text-lg font-bold text-[#06162D]">
-                {project.isDemo
-                  ? "Project Outcomes (Placeholder — No Fabricated Results)"
-                  : "Deployment & Delivery"}
+                {project.isDemo ? "Blueprint Scope" : "Deployment & Delivery"}
               </h2>
             </div>
-            <ul className="space-y-2 text-sm text-[#06162D]/78">
-              {project.outcomesPlaceholder.map((line) => (
+            <ul className="space-y-2 text-sm text-[#06162D]/80">
+              {project.outcomes.map((line) => (
                 <li key={line}>{line}</li>
               ))}
             </ul>
@@ -257,7 +305,7 @@ export default async function CaseStudyDetailPage({
 
           {/* More Showcases */}
           <div className="pt-8 border-t border-[#E6F7FF]">
-            <h2 className="text-2xl font-bold text-[#06162D] mb-6">More Showcases</h2>
+            <h2 className="text-2xl font-bold text-[#06162D] mb-6">More Work</h2>
             <div className="grid gap-6 md:grid-cols-2">
               {related.map((rel) => (
                 <Link
@@ -265,7 +313,7 @@ export default async function CaseStudyDetailPage({
                   href={`/portfolio/${rel.slug}`}
                   className="group rounded-3xl border border-[#168BFF]/15 bg-white p-5 glow-border-hover flex flex-col justify-between gap-4"
                 >
-                  {rel.image && !rel.image.includes("[") ? (
+                  {rel.image ? (
                     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#06162D]/10 bg-[#06162D]">
                       <Image
                         src={rel.image}
@@ -296,7 +344,7 @@ export default async function CaseStudyDetailPage({
 
       <CTASection
         headline="Have a Similar Digital Project in Mind?"
-        description="Let's discuss your requirements and plan a tailored architecture built for your business."
+        description="Compare transparent packages or request a custom quote tailored to your business."
       />
     </>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -145,12 +145,49 @@ function DigitalGlobeMesh() {
   );
 }
 
-export default function HeroGlobe3D() {
+interface HeroGlobe3DProps {
+  onContextLost?: () => void;
+}
+
+export default function HeroGlobe3D({ onContextLost }: HeroGlobe3DProps) {
+  const canvasElRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    const el = canvasElRef.current;
+    if (!el || !onContextLost) return;
+    const handleLost = (e: Event) => {
+      e.preventDefault();
+      onContextLost();
+    };
+    el.addEventListener("webglcontextlost", handleLost);
+    return () => {
+      el.removeEventListener("webglcontextlost", handleLost);
+    };
+  }, [onContextLost]);
+
   return (
     <Canvas
-      dpr={[1, 1.75]}
+      dpr={[1, 1.5]}
       camera={{ position: [0, 0, 5.4], fov: 44 }}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      gl={{
+        antialias: true,
+        alpha: true,
+        powerPreference: "default",
+        failIfMajorPerformanceCaveat: false,
+      }}
+      onCreated={({ gl }) => {
+        canvasElRef.current = gl.domElement;
+        if (onContextLost) {
+          gl.domElement.addEventListener(
+            "webglcontextlost",
+            (e) => {
+              e.preventDefault();
+              onContextLost();
+            },
+            { once: true }
+          );
+        }
+      }}
       className="h-full w-full"
     >
       <ambientLight intensity={0.75} color="#8EDBFF" />

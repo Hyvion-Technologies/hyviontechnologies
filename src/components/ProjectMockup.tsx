@@ -31,7 +31,7 @@ export function ProjectMockup({
       />
 
       {/* Browser Chrome */}
-      <div className="relative z-10 flex items-center justify-between border-b border-[#8EDBFF]/15 pb-3">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-[#8EDBFF]/15 pb-3">
         <div className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#8EDBFF]/70" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#168BFF]/80" />
@@ -49,8 +49,9 @@ export function ProjectMockup({
         {project.visualTheme === "saas-platform" && (
           <div className="grid grid-cols-12 gap-3">
             <div className="col-span-7 space-y-2.5">
-              <span className="inline-flex items-center gap-1 text-[10px] font-mono text-[#00D9FF]">
-                <Terminal className="h-3 w-3" /> ENTERPRISE UI BLUEPRINT
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-[#00D9FF]">
+                <Terminal className="h-3 w-3 shrink-0" />
+                <span>ENTERPRISE UI BLUEPRINT</span>
               </span>
               <div className="h-3 w-5/6 rounded-full bg-white/90" />
               <div className="h-2.5 w-2/3 rounded-full bg-[#8EDBFF]/60" />
@@ -90,17 +91,17 @@ export function ProjectMockup({
               <div className="mt-1.5 h-1.5 w-1/2 rounded-full bg-[#00D9FF]" />
             </div>
             <div className="col-span-7 space-y-2">
-              <div className="h-12 rounded-xl border border-[#8EDBFF]/20 bg-[#0B2242]/85 p-2.5 flex items-center justify-between">
+              <div className="h-12 rounded-xl border border-[#8EDBFF]/20 bg-[#0B2242]/85 p-2.5 flex items-center justify-between gap-2">
                 <div className="space-y-1.5 w-2/3">
                   <div className="h-2 w-3/4 rounded-full bg-[#8EDBFF]" />
                   <div className="h-1.5 w-1/2 rounded-full bg-white/40" />
                 </div>
-                <span className="h-6 w-6 rounded-lg bg-[#168BFF]/40 flex items-center justify-center">
+                <span className="h-6 w-6 rounded-lg bg-[#168BFF]/40 flex items-center justify-center shrink-0">
                   <ArrowUpRight className="h-3.5 w-3.5 text-[#00D9FF]" />
                 </span>
               </div>
               <div className="h-14 rounded-xl border border-[#8EDBFF]/20 bg-[#0B2242]/85 p-2.5 flex items-center gap-2">
-                <div className="h-8 w-8 rounded-lg bg-[#00D9FF]/25" />
+                <div className="h-8 w-8 rounded-lg bg-[#00D9FF]/25 shrink-0" />
                 <div className="space-y-1.5 flex-1">
                   <div className="h-2 w-2/3 rounded-full bg-white/80" />
                   <div className="h-1.5 w-1/2 rounded-full bg-[#8EDBFF]/50" />
@@ -113,7 +114,7 @@ export function ProjectMockup({
         {project.visualTheme === "editorial-wp" && (
           <div className="space-y-2.5 rounded-xl border border-[#8EDBFF]/20 bg-[#0B2242]/85 p-3.5">
             <div className="flex items-center gap-2 text-[10px] text-[#8EDBFF]">
-              <Layers className="h-3.5 w-3.5 text-[#00D9FF]" />
+              <Layers className="h-3.5 w-3.5 text-[#00D9FF] shrink-0" />
               <span>CMS &amp; ELEMENTOR SYSTEM</span>
             </div>
             <div className="grid grid-cols-12 gap-2.5">
@@ -129,9 +130,10 @@ export function ProjectMockup({
 
         {project.visualTheme === "analytics-hub" && (
           <div className="rounded-xl border border-[#8EDBFF]/20 bg-[#0B2242]/85 p-3.5 space-y-3">
-            <div className="flex items-center justify-between text-[10px] text-[#8EDBFF]">
-              <span className="inline-flex items-center gap-1">
-                <Globe className="h-3 w-3 text-[#00D9FF]" /> SEO &amp; GROWTH HUB
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#8EDBFF]">
+              <span className="inline-flex items-center gap-1.5">
+                <Globe className="h-3 w-3 text-[#00D9FF] shrink-0" />
+                <span>SEO &amp; GROWTH HUB</span>
               </span>
               <span className="font-mono text-[#00D9FF]">LIVE METRICS</span>
             </div>
@@ -159,10 +161,10 @@ export function ProjectMockup({
               {[1, 2, 3].map((row) => (
                 <div
                   key={row}
-                  className="flex items-center justify-between rounded-lg bg-[#06162D]/80 px-2.5 py-2 border border-[#8EDBFF]/10"
+                  className="flex items-center justify-between gap-2 rounded-lg bg-[#06162D]/80 px-2.5 py-2 border border-[#8EDBFF]/10"
                 >
                   <div className="h-1.5 w-1/2 rounded-full bg-white/80" />
-                  <span className="h-2 w-10 rounded-full bg-[#168BFF]" />
+                  <span className="h-2 w-10 rounded-full bg-[#168BFF] shrink-0" />
                 </div>
               ))}
             </div>
@@ -170,9 +172,9 @@ export function ProjectMockup({
         )}
       </div>
 
-      {/* Bottom Tag Strip */}
-      <div className="relative z-10 flex items-center justify-between text-[11px] text-[#8EDBFF]/80">
-        <span>{project.category}</span>
+      {/* Bottom Tag Strip — explicit gap to prevent run-together labels */}
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-2 text-[11px] text-[#8EDBFF]/85">
+        <span className="rounded bg-white/5 px-2 py-0.5">{project.category}</span>
         <span className="font-mono text-[#00D9FF]">{project.technologies[0]}</span>
       </div>
     </div>

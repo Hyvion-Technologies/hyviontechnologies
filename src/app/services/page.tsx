@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { SERVICES } from "@/data/services";
-import { Reveal, TextReveal } from "@/components/MotionPrimitives";
+import { SITE_CONFIG } from "@/data/site";
+import { HeroSlideIn } from "@/components/MotionPrimitives";
 import { ServiceIconBadge, ServiceIllustration } from "@/components/ServiceVisual";
 import { CTASection } from "@/components/CTASection";
 
@@ -11,27 +12,48 @@ export const metadata: Metadata = {
   description:
     "Explore Hyvion Technologies services: Custom Website Development, E-commerce Development, Shopify Development, WordPress Development, SEO, and Digital Marketing.",
   alternates: { canonical: "/services" },
+  openGraph: {
+    title: `Services | ${SITE_CONFIG.name}`,
+    description:
+      "Explore Hyvion Technologies services: Custom Website Development, E-commerce, Shopify, WordPress, SEO, and Digital Marketing.",
+  },
+  twitter: {
+    title: `Services | ${SITE_CONFIG.name}`,
+    description:
+      "Explore Hyvion Technologies services: Custom Website Development, E-commerce, Shopify, WordPress, SEO, and Digital Marketing.",
+  },
 };
 
 export default function ServicesPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_CONFIG.url}/services` },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Hero Banner */}
       <section className="bg-navy-mesh pt-32 pb-20 sm:pt-40 sm:pb-24 text-white border-b border-[#8EDBFF]/15">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-3xl space-y-5">
+          <HeroSlideIn className="max-w-3xl space-y-5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8EDBFF]">
               Capabilities
             </p>
-            <TextReveal delay={0.05}>
-              <h1 className="text-3xl font-semibold sm:text-5xl leading-[1.12]">
-                Digital Solutions That Move Businesses Forward
-              </h1>
-            </TextReveal>
+            <h1 className="text-3xl font-semibold sm:text-5xl leading-[1.12]">
+              What We Build &amp; Manage
+            </h1>
             <p className="text-base sm:text-lg leading-relaxed text-[#8EDBFF]/85">
-              Six core practices covering custom web engineering, online commerce, CMS publishing, technical SEO, and digital marketing.
+              Six focused services covering custom Next.js sites, online stores, Shopify, WordPress, technical SEO, and paid/social marketing.
             </p>
-          </Reveal>
+          </HeroSlideIn>
         </div>
       </section>
 

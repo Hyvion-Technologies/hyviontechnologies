@@ -25,9 +25,13 @@ export async function generateMetadata({
     alternates: { canonical: `/blog/${article.slug}` },
     openGraph: {
       type: "article",
-      title: article.title,
+      title: `${article.title} | ${SITE_CONFIG.name}`,
       description: article.excerpt,
       publishedTime: article.publishedAt,
+    },
+    twitter: {
+      title: `${article.title} | ${SITE_CONFIG.name}`,
+      description: article.excerpt,
     },
   };
 }
@@ -62,11 +66,30 @@ export default async function BlogDetailPage({
     },
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_CONFIG.url}/blog` },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: article.title,
+        item: `${SITE_CONFIG.url}/blog/${article.slug}`,
+      },
+    ],
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <article>

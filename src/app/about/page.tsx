@@ -2,15 +2,25 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { ImageReveal, Reveal, TextReveal } from "@/components/MotionPrimitives";
+import { HeroSlideIn, ImageReveal, Reveal } from "@/components/MotionPrimitives";
 import { CTASection } from "@/components/CTASection";
 import { SITE_CONFIG, WHY_CHOOSE_ITEMS } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Hyvion Technologies—our story, leadership, mission, vision, values, and technology approach.",
+    "Learn about Hyvion Technologies—our Lahore-based remote team, founder Muhammad Zain Shabbir, mission, values, and technology approach.",
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: `About Us | ${SITE_CONFIG.name}`,
+    description:
+      "Learn about Hyvion Technologies—our story, leadership, mission, values, and technology approach.",
+  },
+  twitter: {
+    title: `About Us | ${SITE_CONFIG.name}`,
+    description:
+      "Learn about Hyvion Technologies—our story, leadership, mission, values, and technology approach.",
+  },
 };
 
 const VALUES = [
@@ -56,24 +66,35 @@ const TECH_PILLARS = [
 ];
 
 export default function AboutPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+      { "@type": "ListItem", position: 2, name: "About", item: `${SITE_CONFIG.url}/about` },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Hero Banner */}
       <section className="relative bg-navy-mesh pt-32 pb-20 sm:pt-40 sm:pb-24 text-white border-b border-[#8EDBFF]/15">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-3xl space-y-5">
+          <HeroSlideIn className="max-w-3xl space-y-5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8EDBFF]">
               About Hyvion Technologies
             </p>
-            <TextReveal delay={0.05}>
-              <h1 className="text-3xl font-semibold sm:text-5xl leading-[1.12]">
-                A Focused Agency Built Around Clear Design and Dependable Code
-              </h1>
-            </TextReveal>
+            <h1 className="text-3xl font-semibold sm:text-5xl leading-[1.12]">
+              A Small, Focused Team Building Fast Websites and Online Stores
+            </h1>
             <p className="text-base sm:text-lg leading-relaxed text-[#8EDBFF]/85">
-              Hyvion Technologies is a software development and digital agency helping businesses build reliable websites, online stores, and practical growth channels under one roof.
+              We operate remotely from Lahore, Pakistan, helping local and international businesses launch clean websites, stores, and practical SEO without bloated agency overhead.
             </p>
-          </Reveal>
+          </HeroSlideIn>
         </div>
       </section>
 
@@ -92,10 +113,10 @@ export default function AboutPage() {
 
             <div className="lg:col-span-7 space-y-5 text-base leading-relaxed text-[#06162D]/80">
               <p>
-                Many businesses end up splitting their digital work across separate vendors—one team to design pages, another to build or maintain the website, and a third to manage SEO or campaigns. That handoff creates friction, inconsistent quality, and slow turnaround.
+                Many businesses split their website work across separate freelancers: one person designs mockups, another builds the site, and someone else tries to fix SEO months later. Things slip through the cracks and every change takes weeks.
               </p>
               <p>
-                Hyvion Technologies was founded to keep those disciplines connected. Guided by our motto—<strong className="font-semibold text-[#06162D]">Innovate. Connect. Grow.</strong>—we align interface design, clean development, and search visibility from the first planning call through long-term support.
+                We started Hyvion Technologies to keep design, code, and search under one roof. You deal directly with the team building your site from kickoff to launch and ongoing support.
               </p>
               <div className="grid gap-6 sm:grid-cols-3 border-t border-[#06162D]/12 pt-6 mt-6">
                 <div>
@@ -132,9 +153,8 @@ export default function AboutPage() {
                 <div className="relative overflow-hidden rounded-2xl border border-[#8EDBFF]/25 bg-[#0B2242] aspect-[4/5]">
                   <Image
                     src={SITE_CONFIG.founder.image}
-                    alt={`${SITE_CONFIG.founder.name} — ${SITE_CONFIG.founder.role} of ${SITE_CONFIG.name}`}
+                    alt={`${SITE_CONFIG.founder.name}, ${SITE_CONFIG.founder.role} of ${SITE_CONFIG.name}`}
                     fill
-                    loading="eager"
                     sizes="(max-width: 1024px) 340px, 380px"
                     className="object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                   />

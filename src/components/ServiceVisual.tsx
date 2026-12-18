@@ -46,57 +46,57 @@ const SPEC_BLOCKS: Record<
   }
 > = {
   code: {
-    header: "WEB ARCHITECTURE",
-    meta: "Next.js / TypeScript",
+    header: "CUSTOM WEBSITES",
+    meta: "Next.js & TypeScript",
     rows: [
-      { label: "Rendering", value: "SSR, SSG & App Router" },
-      { label: "Responsive", value: "Mobile, Tablet & Desktop" },
-      { label: "Codebase", value: "Modular & Type-Safe" },
+      { label: "Stack", value: "Next.js, React & Tailwind" },
+      { label: "Screens", value: "Phone, Tablet & Desktop" },
+      { label: "Codebase", value: "Clean & Easy to Maintain" },
     ],
   },
   commerce: {
     header: "CUSTOM E-COMMERCE",
-    meta: "Bespoke Full-Stack",
+    meta: "Storefront + Admin",
     rows: [
-      { label: "Storefront", value: "Custom-Coded From Scratch" },
-      { label: "Operations", value: "Products, Orders & Inventory" },
-      { label: "Checkout", value: "Direct Payment & Shipping APIs" },
+      { label: "Storefront", value: "Built From Scratch" },
+      { label: "Admin", value: "Orders & Per-Size Stock" },
+      { label: "Checkout", value: "COD, JazzCash & Stripe" },
     ],
   },
   shopify: {
     header: "SHOPIFY OS 2.0",
     meta: "Liquid & Metafields",
     rows: [
-      { label: "Themes", value: "Custom Sections & Blocks" },
-      { label: "Speed", value: "Minimal Third-Party Bloat" },
-      { label: "Handover", value: "Editor-Friendly Admin" },
+      { label: "Sections", value: "Editable Custom Blocks" },
+      { label: "Speed", value: "No Heavy App Bloat" },
+      { label: "Handover", value: "Easy Theme Editor" },
     ],
   },
   wordpress: {
     header: "WORDPRESS & ELEMENTOR",
-    meta: "Editorial CMS",
+    meta: "Clean CMS Setup",
     rows: [
-      { label: "Templates", value: "Global Design Tokens" },
-      { label: "Structure", value: "Custom Post Types & ACF" },
-      { label: "Care", value: "Updates, Backups & Hardening" },
+      { label: "Styling", value: "Global Colors & Fonts" },
+      { label: "Editing", value: "ACF & Reusable Templates" },
+      { label: "Care", value: "Updates & Backups" },
     ],
   },
   seo: {
     header: "TECHNICAL & ON-PAGE SEO",
-    meta: "Organic Visibility",
+    meta: "Search Visibility",
     rows: [
-      { label: "Crawlability", value: "Sitemaps, Canonicals & Schema" },
-      { label: "Content", value: "Intent-Mapped Keywords" },
-      { label: "Authority", value: "Ethical Off-Page Strategy" },
+      { label: "Technical", value: "Sitemaps, Canonicals & Schema" },
+      { label: "Pages", value: "Real Buyer Keywords" },
+      { label: "Tracking", value: "Search Console Reports" },
     ],
   },
   marketing: {
     header: "DIGITAL MARKETING",
-    meta: "Acquisition & Brand",
+    meta: "Ads & Social Media",
     rows: [
-      { label: "Channels", value: "Search, Social & Paid Media" },
-      { label: "Landing Pages", value: "Message-Matched Funnels" },
-      { label: "Measurement", value: "GA4 & Conversion Attribution" },
+      { label: "Channels", value: "Meta, Google & Social" },
+      { label: "Landing Pages", value: "Built for Conversions" },
+      { label: "Tracking", value: "GA4, Pixel & CAPI" },
     ],
   },
 };
