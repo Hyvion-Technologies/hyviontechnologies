@@ -11,7 +11,7 @@ import {
   type PortfolioCategory,
   type PortfolioProject,
 } from "@/data/portfolio";
-import { ProjectMockup } from "./ProjectMockup";
+import { TechLogoBadge } from "./BrandIcons";
 import { cn } from "@/lib/utils";
 
 function ProjectCardVisual({ project }: { project: PortfolioProject }) {
@@ -42,10 +42,8 @@ function ProjectCardVisual({ project }: { project: PortfolioProject }) {
 
   if (slideCount === 0) {
     return (
-      <div className="overflow-hidden border-b border-[#06162D]/10">
-        <div className="transition-transform duration-500 ease-out group-hover:scale-[1.02]">
-          <ProjectMockup project={project} className="rounded-none border-0" />
-        </div>
+      <div className="aspect-[16/10] w-full bg-[#06162D] border-b border-[#06162D]/10 flex items-center justify-center text-sm font-medium text-[#8EDBFF]">
+        {project.title}
       </div>
     );
   }
@@ -268,12 +266,11 @@ export function HomePortfolioShowcase({ limit }: { limit?: number }) {
                   <div className="mt-6 space-y-4">
                     <div className="flex flex-wrap gap-1.5">
                       {project.technologies.slice(0, 4).map((tech) => (
-                        <span
+                        <TechLogoBadge
                           key={tech}
-                          className="rounded-md border border-[#06162D]/10 bg-[#F3FBFF] px-2.5 py-1 text-[11px] font-medium text-[#06162D]/80"
-                        >
-                          {tech}
-                        </span>
+                          name={tech}
+                          className="bg-[#F3FBFF] border-[#06162D]/10 text-[11px]"
+                        />
                       ))}
                     </div>
 

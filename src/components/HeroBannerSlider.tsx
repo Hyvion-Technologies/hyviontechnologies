@@ -9,17 +9,20 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  Code2,
   Pause,
   Play,
+  SearchCheck,
+  ShoppingBag,
 } from "lucide-react";
-import { HeroVisualStage } from "./HeroVisualStage";
+import { TechLogoBadge } from "./BrandIcons";
 import { SITE_CONFIG } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 interface HeroBannerSlide {
   id: string;
-  tabNumber: string;
   tabLabel: string;
+  tabIcon: "web" | "store" | "seo";
   eyebrow: string;
   headlinePrimary: string;
   headlineAccent: string;
@@ -27,18 +30,15 @@ interface HeroBannerSlide {
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
   accentGlow: string;
-  visual:
-    | { kind: "globe" }
-    | {
-        kind: "showcase";
-        topLeftLabel: string;
-        topRightLabel: string;
-        image: string;
-        imageAlt: string;
-        projectHref: string;
-        projectTitle: string;
-        metrics: { label: string; value: string }[];
-      };
+  visual: {
+    siteLabel: string;
+    domainLabel: string;
+    image: string;
+    imageAlt: string;
+    projectHref: string;
+    projectTitle: string;
+    techStack: string[];
+  };
 }
 
 const SLIDE_INTERVAL_MS = 6500;
@@ -46,23 +46,31 @@ const SLIDE_INTERVAL_MS = 6500;
 const HERO_SLIDES: HeroBannerSlide[] = [
   {
     id: "custom-web",
-    tabNumber: "01",
     tabLabel: "Custom Websites",
+    tabIcon: "web",
     eyebrow: `Hyvion Technologies — ${SITE_CONFIG.tagline}`,
     headlinePrimary: "Websites & Online Stores",
     headlineAccent: "Built to Load Fast and Sell",
     description:
-      "We design and code custom websites, e-commerce stores, Shopify and WordPress sites, and handle SEO so your business gets real inquiries.",
+      "We design and code custom websites, online stores, Shopify and WordPress sites, and handle technical SEO so your business gets real inquiries.",
     primaryCta: { label: "Start Your Project", href: "/pricing" },
     secondaryCta: { label: "Get a Quote", href: "/contact#project-inquiry" },
     accentGlow:
-      "radial-gradient(ellipse 65% 55% at 85% 0%, rgba(22, 139, 255, 0.18), transparent 65%)",
-    visual: { kind: "globe" },
+      "radial-gradient(ellipse 60% 50% at 85% 0%, rgba(22, 139, 255, 0.16), transparent 65%)",
+    visual: {
+      siteLabel: "Live Client Website",
+      domainLabel: "zcomnetworks.com.pk",
+      image: "/portfolio/zcom-networks.png",
+      imageAlt: "Z COM Networks fiber internet corporate website built by Hyvion Technologies",
+      projectHref: "/portfolio/zcom-networks",
+      projectTitle: "Z COM Networks — Fiber ISP Website",
+      techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    },
   },
   {
     id: "ecommerce-stores",
-    tabNumber: "02",
     tabLabel: "Online Stores",
+    tabIcon: "store",
     eyebrow: "E-commerce · Shopify · Custom Stores",
     headlinePrimary: "Online Stores Ready for",
     headlineAccent: "COD, Local Payments & Scale",
@@ -77,26 +85,21 @@ const HERO_SLIDES: HeroBannerSlide[] = [
       href: "/portfolio/rang-e-rosh-ecommerce",
     },
     accentGlow:
-      "radial-gradient(ellipse 65% 55% at 80% 10%, rgba(0, 217, 255, 0.16), transparent 65%)",
+      "radial-gradient(ellipse 60% 50% at 80% 10%, rgba(0, 217, 255, 0.14), transparent 65%)",
     visual: {
-      kind: "showcase",
-      topLeftLabel: "LIVE CLIENT STORE",
-      topRightLabel: "RANG E ROSH",
+      siteLabel: "Live Client Store",
+      domainLabel: "rangerosh.com",
       image: "/portfolio/rang-e-rosh/01_home.png",
       imageAlt: "Rang e Rosh custom online clothing storefront built by Hyvion Technologies",
       projectHref: "/portfolio/rang-e-rosh-ecommerce",
       projectTitle: "Rang e Rosh — Storefront & Admin Panel",
-      metrics: [
-        { label: "Inventory", value: "Per-Size Stock" },
-        { label: "Checkout", value: "COD & WhatsApp" },
-        { label: "Tracking", value: "Meta CAPI & Pixel" },
-      ],
+      techStack: ["React", "Node.js", "Cloudflare", "Meta Ads"],
     },
   },
   {
     id: "seo-pricing",
-    tabNumber: "03",
     tabLabel: "Pricing & SEO",
+    tabIcon: "seo",
     eyebrow: "Technical SEO · WordPress · Transparent Pricing",
     headlinePrimary: "Clear PKR & USD Pricing",
     headlineAccent: "With SEO Built From Day One",
@@ -105,84 +108,23 @@ const HERO_SLIDES: HeroBannerSlide[] = [
     primaryCta: { label: "Compare Packages", href: "/pricing" },
     secondaryCta: { label: "View Recent Work", href: "/portfolio" },
     accentGlow:
-      "radial-gradient(ellipse 65% 55% at 20% 0%, rgba(22, 139, 255, 0.2), transparent 65%)",
+      "radial-gradient(ellipse 60% 50% at 20% 0%, rgba(22, 139, 255, 0.16), transparent 65%)",
     visual: {
-      kind: "showcase",
-      topLeftLabel: "LIVE CORPORATE BUILD",
-      topRightLabel: "EARTHLINK BROADBAND",
+      siteLabel: "Live Corporate Build",
+      domainLabel: "earthlink-psi.vercel.app",
       image: "/portfolio/earthlink-broadband.png",
       imageAlt: "Earthlink Broadband enterprise telecom website built by Hyvion Technologies",
       projectHref: "/portfolio/earthlink-broadband",
       projectTitle: "Earthlink Broadband — Enterprise Fiber",
-      metrics: [
-        { label: "Starting From", value: "PKR 25,000" },
-        { label: "Delivery", value: "Weekly Previews" },
-        { label: "SEO", value: "Schema & Sitemap" },
-      ],
+      techStack: ["Next.js", "Google Search Console", "GA4"],
     },
   },
 ];
 
-function ShowcaseVisualCard({
-  visual,
-}: {
-  visual: Extract<HeroBannerSlide["visual"], { kind: "showcase" }>;
-}) {
-  return (
-    <div className="relative mx-auto w-full max-w-[520px]">
-      <div className="relative overflow-hidden rounded-2xl border border-[#8EDBFF]/20 bg-[#081C38]/90 transition-colors duration-300 hover:border-[#00D9FF]/45">
-        {/* Top bar matching HeroVisualStage frame */}
-        <div className="flex items-center justify-between gap-2 border-b border-[#8EDBFF]/12 px-4 py-2.5 text-[11px] font-mono text-[#8EDBFF]/75">
-          <span>{visual.topLeftLabel}</span>
-          <span className="inline-flex items-center gap-1.5 text-[#00D9FF] shrink-0">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#00D9FF]" />
-            {visual.topRightLabel}
-          </span>
-        </div>
-
-        {/* Real client screenshot frame */}
-        <Link
-          href={visual.projectHref}
-          className="group relative block h-[300px] sm:h-[370px] lg:h-[410px] w-full overflow-hidden bg-[#06162D]"
-        >
-          <Image
-            src={visual.image}
-            alt={visual.imageAlt}
-            fill
-            sizes="(max-width: 1024px) 100vw, 520px"
-            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#06162D]/90 via-[#06162D]/40 to-transparent"
-          />
-          <div className="absolute inset-x-4 bottom-3.5 flex items-center justify-between gap-3">
-            <span className="truncate rounded-md bg-[#06162D]/85 border border-[#8EDBFF]/20 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
-              {visual.projectTitle}
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-md bg-[#168BFF] px-2.5 py-1.5 text-[11px] font-semibold text-white shrink-0 group-hover:bg-[#00D9FF] group-hover:text-[#06162D] transition-colors">
-              Case Study
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </span>
-          </div>
-        </Link>
-
-        {/* Bottom 3-column metrics strip matching HeroVisualStage */}
-        <div className="grid grid-cols-3 divide-x divide-[#8EDBFF]/12 border-t border-[#8EDBFF]/12 bg-[#06162D]/80 text-left">
-          {visual.metrics.map((m) => (
-            <div key={m.label} className="px-3.5 py-3">
-              <p className="text-[10px] font-mono uppercase tracking-wider text-[#8EDBFF]/70">
-                {m.label}
-              </p>
-              <p className="mt-0.5 text-xs font-medium text-white truncate">
-                {m.value}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+function SlideTabIcon({ kind }: { kind: HeroBannerSlide["tabIcon"] }) {
+  if (kind === "store") return <ShoppingBag className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+  if (kind === "seo") return <SearchCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+  return <Code2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
 }
 
 export function HeroBannerSlider() {
@@ -260,11 +202,6 @@ export function HeroBannerSlider() {
         backgroundImage: `${activeSlide.accentGlow}, linear-gradient(180deg, #06162D 0%, #081C38 100%)`,
       }}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-70"
-      />
-
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Main Hero Slide Content */}
         <AnimatePresence mode="wait" initial={false}>
@@ -273,16 +210,16 @@ export function HeroBannerSlider() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12 lg:min-h-[505px]"
+            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12 lg:min-h-[470px]"
           >
             {/* Left Copy Column */}
-            <div className="lg:col-span-7 min-w-0 space-y-6">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8EDBFF]">
+            <div className="lg:col-span-6 min-w-0 space-y-6">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#8EDBFF]">
                 {activeSlide.eyebrow}
               </p>
 
-              <h1 className="text-[clamp(2.15rem,3.3vw+0.6rem,3.85rem)] font-semibold tracking-tight text-white leading-[1.06] break-words">
+              <h1 className="text-[clamp(2.15rem,3.3vw+0.6rem,3.65rem)] font-semibold tracking-tight text-white leading-[1.08] break-words">
                 {activeSlide.headlinePrimary}{" "}
                 <span className="text-[#8EDBFF]">
                   {activeSlide.headlineAccent}
@@ -310,20 +247,68 @@ export function HeroBannerSlider() {
               </div>
             </div>
 
-            {/* Right Visual Frame */}
-            <div className="lg:col-span-5 min-w-0">
-              {activeSlide.visual.kind === "globe" ? (
-                <HeroVisualStage />
-              ) : (
-                <ShowcaseVisualCard visual={activeSlide.visual} />
-              )}
+            {/* Right Real Client Project Banner Frame */}
+            <div className="lg:col-span-6 min-w-0">
+              <div className="relative mx-auto w-full max-w-[580px] overflow-hidden rounded-2xl border border-[#8EDBFF]/20 bg-[#081C38] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)]">
+                {/* Clean browser window bar */}
+                <div className="flex items-center justify-between gap-2 border-b border-[#8EDBFF]/12 px-4 py-2.5 text-xs text-[#8EDBFF]/80">
+                  <div className="flex items-center gap-2">
+                    <span className="flex items-center gap-1.5" aria-hidden="true">
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                    </span>
+                    <span className="ml-1 font-medium text-white/90">
+                      {activeSlide.visual.siteLabel}
+                    </span>
+                  </div>
+                  <span className="font-mono text-[11px] text-[#00D9FF] truncate">
+                    {activeSlide.visual.domainLabel}
+                  </span>
+                </div>
+
+                {/* Live website screenshot */}
+                <Link
+                  href={activeSlide.visual.projectHref}
+                  className="group relative block aspect-[16/10] w-full overflow-hidden bg-[#06162D]"
+                >
+                  <Image
+                    src={activeSlide.visual.image}
+                    alt={activeSlide.visual.imageAlt}
+                    fill
+                    priority={activeIndex === 0}
+                    sizes="(max-width: 1024px) 100vw, 580px"
+                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#06162D]/90 via-[#06162D]/35 to-transparent"
+                  />
+                  <div className="absolute inset-x-4 bottom-3.5 flex items-center justify-between gap-3">
+                    <span className="truncate rounded-md bg-[#06162D]/85 border border-[#8EDBFF]/20 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                      {activeSlide.visual.projectTitle}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-md bg-[#168BFF] px-2.5 py-1.5 text-[11px] font-semibold text-white shrink-0 group-hover:bg-[#00D9FF] group-hover:text-[#06162D] transition-colors">
+                      Case Study
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </Link>
+
+                {/* Real Tech Brand Logo Badges */}
+                <div className="flex flex-wrap items-center gap-2 border-t border-[#8EDBFF]/12 bg-[#06162D]/85 px-4 py-3">
+                  {activeSlide.visual.techStack.map((tech) => (
+                    <TechLogoBadge key={tech} name={tech} tone="dark" />
+                  ))}
+                </div>
+              </div>
             </div>
           </motion.div>
         </AnimatePresence>
 
         {/* Bottom Slider Navigation Bar */}
         <div className="mt-10 sm:mt-12 border-t border-[#8EDBFF]/15 pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          {/* Slide selector tabs with live progress underline */}
+          {/* Slide selector tabs with icons + live progress underline */}
           <div
             role="tablist"
             aria-label="Choose hero banner slide"
@@ -346,13 +331,8 @@ export function HeroBannerSlider() {
                   )}
                 >
                   <span className="flex items-center gap-2">
-                    <span
-                      className={cn(
-                        "font-mono text-[11px] font-semibold",
-                        isActive ? "text-[#00D9FF]" : "text-[#8EDBFF]/60"
-                      )}
-                    >
-                      {slide.tabNumber}
+                    <span className={isActive ? "text-[#00D9FF]" : "text-[#8EDBFF]/70"}>
+                      <SlideTabIcon kind={slide.tabIcon} />
                     </span>
                     <span className="text-xs font-medium truncate">
                       {slide.tabLabel}
@@ -396,11 +376,17 @@ export function HeroBannerSlider() {
             <button
               type="button"
               onClick={() => setIsPaused((p) => !p)}
-              aria-label={isPaused ? "Resume banner auto-rotation" : "Pause banner auto-rotation"}
+              aria-label={
+                isPaused ? "Resume banner auto-rotation" : "Pause banner auto-rotation"
+              }
               aria-pressed={isPaused}
               className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#8EDBFF]/20 bg-[#0B2242]/75 text-[#8EDBFF] transition-colors hover:border-[#00D9FF] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
             >
-              {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+              {isPaused ? (
+                <Play className="h-3.5 w-3.5" />
+              ) : (
+                <Pause className="h-3.5 w-3.5" />
+              )}
             </button>
 
             <button

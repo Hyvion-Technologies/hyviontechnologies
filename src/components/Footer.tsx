@@ -4,8 +4,9 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Info, Mail, MapPin, Phone } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
+import { SocialIcon } from "./BrandIcons";
 import { SERVICES } from "@/data/services";
-import { SITE_CONFIG } from "@/data/site";
+import { SITE_CONFIG, WHATSAPP_URL } from "@/data/site";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -131,11 +132,21 @@ export function Footer() {
                   href={soc.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-[#8EDBFF]/25 bg-[#0B2242]/75 px-3.5 py-1.5 text-xs font-medium text-[#8EDBFF] transition hover:border-[#00D9FF] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#8EDBFF]/25 bg-[#0B2242]/75 px-3.5 py-2 text-xs font-medium text-[#8EDBFF] transition hover:border-[#00D9FF] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
                 >
-                  {soc.name}
+                  <SocialIcon name={soc.name} className="h-3.5 w-3.5" />
+                  <span>{soc.name}</span>
                 </a>
               ))}
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#8EDBFF]/25 bg-[#0B2242]/75 px-3.5 py-2 text-xs font-medium text-[#8EDBFF] transition hover:border-[#00D9FF] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
+              >
+                <SocialIcon name="whatsapp" className="h-3.5 w-3.5 text-[#00D9FF]" />
+                <span>WhatsApp</span>
+              </a>
             </div>
           </div>
 

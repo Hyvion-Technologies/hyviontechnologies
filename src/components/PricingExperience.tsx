@@ -1,7 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Check, CreditCard, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  Briefcase,
+  Check,
+  Code2,
+  CreditCard,
+  FilePlus2,
+  Layers,
+  Megaphone,
+  Palette,
+  PenLine,
+  Search,
+  ShieldCheck,
+  ShoppingBag,
+  Store,
+  Wrench,
+  Zap,
+} from "lucide-react";
 import {
   EXCHANGE_RATE_NOTE,
   INCLUDED_IN_EVERY_PROJECT,
@@ -72,7 +89,10 @@ export function PricingExperience() {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-3 items-stretch">
-          {WEBSITE_PACKAGES.map((pkg) => (
+          {WEBSITE_PACKAGES.map((pkg) => {
+            const PkgIcon =
+              pkg.id === "starter" ? Zap : pkg.id === "business" ? Briefcase : Layers;
+            return (
             <article
               key={pkg.id}
               className={cn(
@@ -86,10 +106,11 @@ export function PricingExperience() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span
                     className={cn(
-                      "font-mono text-xs uppercase tracking-[0.16em]",
-                      pkg.featured ? "text-[#8EDBFF]" : "text-[#168BFF]"
+                      "inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em]",
+                      pkg.featured ? "text-[#8EDBFF]" : "text-[#0B5FC7]"
                     )}
                   >
+                    <PkgIcon className="h-4 w-4" aria-hidden="true" />
                     {pkg.name}
                   </span>
                   {pkg.badge && (
@@ -178,7 +199,8 @@ export function PricingExperience() {
                 </Link>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -216,16 +238,38 @@ export function PricingExperience() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#06162D]/10 text-sm">
-                {SERVICE_PRICING_TABLE.map((row) => (
+                {SERVICE_PRICING_TABLE.map((row) => {
+                  const RowIcon =
+                    row.slug === "custom-website-development"
+                      ? Code2
+                      : row.slug === "ecommerce-development"
+                        ? ShoppingBag
+                        : row.slug === "shopify-development"
+                          ? Store
+                          : row.slug === "wordpress-development"
+                            ? Layers
+                            : row.slug === "seo"
+                              ? Search
+                              : row.slug === "digital-marketing"
+                                ? Megaphone
+                                : Wrench;
+                  return (
                   <tr
                     key={row.name}
                     className="hover:bg-[#F3FBFF]/75 transition-colors"
                   >
                     <td className="px-6 py-4">
-                      <p className="font-semibold text-[#06162D]">{row.name}</p>
-                      {row.note && (
-                        <p className="mt-0.5 text-xs text-[#06162D]/65">{row.note}</p>
-                      )}
+                      <div className="flex items-start gap-3">
+                        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E6F7FF] text-[#0B5FC7] mt-0.5">
+                          <RowIcon className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <div>
+                          <p className="font-semibold text-[#06162D]">{row.name}</p>
+                          {row.note && (
+                            <p className="mt-0.5 text-xs text-[#06162D]/65">{row.note}</p>
+                          )}
+                        </div>
+                      </div>
                     </td>
                     <td className="px-6 py-4">
                       <span className="inline-flex rounded-md bg-[#E6F7FF] px-2.5 py-1 font-mono text-[11px] font-semibold uppercase text-[#0B5FC7]">
@@ -255,7 +299,8 @@ export function PricingExperience() {
                       )}
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -265,14 +310,19 @@ export function PricingExperience() {
         <div className="space-y-4 pt-4">
           <h3 className="text-xl font-semibold text-[#06162D]">Optional Add-ons</h3>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {PRICING_ADDONS.map((addon) => (
+            {PRICING_ADDONS.map((addon, idx) => {
+              const AddonIcon = [Palette, FilePlus2, CreditCard, PenLine][idx] ?? Palette;
+              return (
               <div
                 key={addon.name}
                 className="rounded-xl border border-[#06162D]/12 bg-[#F3FBFF]/70 p-5 flex flex-col justify-between gap-3"
               >
-                <div>
+                <div className="space-y-2">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white border border-[#168BFF]/20 text-[#0B5FC7]">
+                    <AddonIcon className="h-4 w-4" aria-hidden="true" />
+                  </span>
                   <p className="font-semibold text-sm text-[#06162D]">{addon.name}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#06162D]/70">
+                  <p className="text-xs leading-relaxed text-[#06162D]/70">
                     {addon.detail}
                   </p>
                 </div>
@@ -280,7 +330,8 @@ export function PricingExperience() {
                   Starting from {addon.price[currency]}
                 </p>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

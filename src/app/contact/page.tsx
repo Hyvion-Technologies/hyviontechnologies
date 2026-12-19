@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { SITE_CONFIG, WHATSAPP_URL } from "@/data/site";
 import { Reveal } from "@/components/MotionPrimitives";
 import { ContactForm } from "@/components/ContactForm";
+import { SocialIcon } from "@/components/BrandIcons";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -145,7 +146,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 rounded-lg bg-[#06162D] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#168BFF]"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#00D9FF]" />
+                  <SocialIcon name="whatsapp" className="h-4 w-4 text-[#00D9FF]" />
                   Chat on WhatsApp
                 </a>
               </div>
@@ -162,9 +163,10 @@ export default function ContactPage() {
                       href={soc.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-md border border-[#06162D]/15 bg-[#F3FBFF] px-3.5 py-1.5 text-xs font-medium text-[#06162D] transition-colors hover:border-[#168BFF] hover:text-[#168BFF]"
+                      className="inline-flex items-center gap-2 rounded-lg border border-[#06162D]/15 bg-[#F3FBFF] px-3.5 py-2 text-xs font-medium text-[#06162D] transition-colors hover:border-[#168BFF] hover:text-[#168BFF]"
                     >
-                      {soc.name}
+                      <SocialIcon name={soc.name} className="h-3.5 w-3.5" />
+                      <span>{soc.name}</span>
                     </a>
                   ))}
                 </div>

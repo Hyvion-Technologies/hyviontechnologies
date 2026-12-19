@@ -5,6 +5,7 @@ import { SERVICES } from "@/data/services";
 import { SITE_CONFIG } from "@/data/site";
 import { HeroSlideIn } from "@/components/MotionPrimitives";
 import { ServiceIconBadge, ServiceIllustration } from "@/components/ServiceVisual";
+import { TechLogoBadge } from "@/components/BrandIcons";
 import { CTASection } from "@/components/CTASection";
 
 export const metadata: Metadata = {
@@ -133,12 +134,7 @@ export default function ServicesPage() {
                     <ServiceIllustration variant={service.visualVariant} />
                     <div className="flex flex-wrap gap-1.5">
                       {service.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-md bg-[#F3FBFF] border border-[#06162D]/10 px-2.5 py-1 text-xs font-medium text-[#06162D]/80"
-                        >
-                          {tech}
-                        </span>
+                        <TechLogoBadge key={tech} name={tech} className="bg-[#F3FBFF]" />
                       ))}
                     </div>
                   </div>

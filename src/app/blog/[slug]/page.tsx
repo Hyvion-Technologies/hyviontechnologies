@@ -95,7 +95,6 @@ export default async function BlogDetailPage({
       <article>
         {/* Header */}
         <header className="relative overflow-hidden bg-navy-mesh pt-32 pb-16 sm:pt-40 sm:pb-24 text-white">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-70" />
           <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-6">
             <Link
               href="/blog"

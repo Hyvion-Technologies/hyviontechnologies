@@ -2,14 +2,25 @@
 
 import { useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Check } from "lucide-react";
+import {
+  Check,
+  Code2,
+  Compass,
+  Map,
+  PenTool,
+  Rocket,
+  TrendingUp,
+} from "lucide-react";
 import { PROCESS_STEPS } from "@/data/site";
 import { cn } from "@/lib/utils";
+
+const STEP_ICONS = [Compass, Map, PenTool, Code2, Rocket, TrendingUp] as const;
 
 export function HomeProcessTimeline() {
   const [activeIndex, setActiveIndex] = useState(0);
   const prefersReducedMotion = useReducedMotion();
   const activeStep = PROCESS_STEPS[activeIndex];
+  const ActiveIcon = STEP_ICONS[activeIndex] ?? Compass;
 
   const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, idx: number) => {
     if (e.key === "ArrowRight") {
@@ -23,7 +34,7 @@ export function HomeProcessTimeline() {
 
   return (
     <div className="space-y-6">
-      {/* Interactive 6-step tab bar */}
+      {/* Interactive 6-step tab bar with step icons */}
       <div
         role="tablist"
         aria-label="Hyvion six-step delivery process"
@@ -31,6 +42,7 @@ export function HomeProcessTimeline() {
       >
         {PROCESS_STEPS.map((step, idx) => {
           const isActive = idx === activeIndex;
+          const Icon = STEP_ICONS[idx] ?? Compass;
           return (
             <button
               key={step.number}
@@ -46,17 +58,26 @@ export function HomeProcessTimeline() {
                 isActive ? "bg-[#168BFF]/18" : "hover:bg-white/[0.04]"
               )}
             >
-              <span
-                className={cn(
-                  "font-mono text-xs font-semibold transition-colors",
-                  isActive ? "text-[#00D9FF]" : "text-[#8EDBFF]/65"
-                )}
-              >
-                {step.number}
+              <span className="flex items-center gap-2">
+                <Icon
+                  className={cn(
+                    "h-4 w-4 transition-colors",
+                    isActive ? "text-[#00D9FF]" : "text-[#8EDBFF]/65"
+                  )}
+                  aria-hidden="true"
+                />
+                <span
+                  className={cn(
+                    "font-mono text-xs font-semibold transition-colors",
+                    isActive ? "text-[#00D9FF]" : "text-[#8EDBFF]/65"
+                  )}
+                >
+                  {step.number}
+                </span>
               </span>
               <span
                 className={cn(
-                  "mt-1.5 font-display text-base font-semibold transition-colors",
+                  "mt-2 font-display text-base font-semibold transition-colors",
                   isActive ? "text-white" : "text-[#8EDBFF]/85"
                 )}
               >
@@ -74,7 +95,7 @@ export function HomeProcessTimeline() {
         })}
       </div>
 
-      {/* Active Stage Detail Panel (avoids repeating the step title twice) */}
+      {/* Active Stage Detail Panel */}
       <AnimatePresence mode="wait">
         <motion.div
           key={activeStep.number}
@@ -87,13 +108,18 @@ export function HomeProcessTimeline() {
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           className="grid gap-6 rounded-xl border border-[#8EDBFF]/18 bg-[#081C38] p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
         >
-          <div className="lg:col-span-2 flex items-baseline gap-3 lg:block">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#00D9FF]">
-              Stage
+          <div className="lg:col-span-2 flex items-center gap-3">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#00D9FF]/30 bg-[#0B2242] text-[#00D9FF]">
+              <ActiveIcon className="h-5 w-5" aria-hidden="true" />
             </span>
-            <p className="font-mono text-3xl sm:text-4xl font-semibold text-[#8EDBFF] lg:mt-1">
-              {activeStep.number}
-            </p>
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8EDBFF]/70">
+                Stage
+              </span>
+              <p className="font-mono text-2xl font-semibold text-white leading-none mt-0.5">
+                {activeStep.number}
+              </p>
+            </div>
           </div>
           <div className="lg:col-span-6 space-y-2.5">
             <p className="text-sm sm:text-base leading-relaxed text-white/95">

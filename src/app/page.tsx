@@ -1,7 +1,22 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarCheck,
+  Check,
+  Code2,
+  Headphones,
+  KeyRound,
+  LifeBuoy,
+  MessageSquare,
+  Palette,
+  Search,
+  SearchCheck,
+  ShoppingBag,
+  Smartphone,
+  Wrench,
+} from "lucide-react";
 import { HeroBannerSlider } from "@/components/HeroBannerSlider";
 import {
   Reveal,
@@ -75,21 +90,29 @@ export default function HomePage() {
             staggerDelay={0.07}
             className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#8EDBFF]/12"
           >
-            {PROOF_STRIP_ITEMS.map((item, idx) => (
-              <StaggerItem
-                key={item.value}
-                className={`py-5 sm:py-6 ${
-                  idx % 2 === 0 ? "pr-4 lg:pr-6" : "pl-4 lg:pl-6"
-                } ${idx > 0 ? "lg:px-6" : "lg:pl-0"}`}
-              >
-                <p className="font-display text-sm sm:text-base font-semibold text-white">
-                  {item.value}
-                </p>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#8EDBFF]/75">
-                  {item.label}
-                </p>
-              </StaggerItem>
-            ))}
+            {PROOF_STRIP_ITEMS.map((item, idx) => {
+              const Icon = [Smartphone, SearchCheck, CalendarCheck, Headphones][idx] ?? Smartphone;
+              return (
+                <StaggerItem
+                  key={item.value}
+                  className={`py-5 sm:py-6 flex items-start gap-3 ${
+                    idx % 2 === 0 ? "pr-4 lg:pr-6" : "pl-4 lg:pl-6"
+                  } ${idx > 0 ? "lg:px-6" : "lg:pl-0"}`}
+                >
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#8EDBFF]/20 bg-[#0B2242] text-[#00D9FF]">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-display text-sm sm:text-base font-semibold text-white">
+                      {item.value}
+                    </p>
+                    <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#8EDBFF]/75">
+                      {item.label}
+                    </p>
+                  </div>
+                </StaggerItem>
+              );
+            })}
           </StaggerContainer>
         </div>
       </section>
@@ -143,43 +166,46 @@ export default function HomePage() {
               </div>
             </Reveal>
 
-            {/* Hairline-ruled Core Disciplines Index */}
+            {/* Core Disciplines Index with icons */}
             <StaggerContainer className="lg:col-span-6 lg:pl-8 border-t border-[#06162D]/15 divide-y divide-[#06162D]/12">
               {[
                 {
-                  num: "01",
+                  icon: Code2,
                   title: "Custom Websites & Web Applications",
                   detail:
-                    "Business websites, corporate platforms, and bespoke web tools built with clean, responsive code.",
+                    "Company websites, landing pages, and custom web tools built with Next.js, React, and TypeScript.",
                 },
                 {
-                  num: "02",
-                  title: "Custom E-commerce Stores, Shopify & WordPress",
+                  icon: ShoppingBag,
+                  title: "Online Stores, Shopify & WordPress",
                   detail:
-                    "Bespoke e-commerce stores engineered from scratch with custom checkout and inventory workflows, alongside Shopify 2.0 themes and WordPress builds.",
+                    "Custom e-commerce stores with inventory and COD/card checkout, plus clean Shopify 2.0 and WordPress builds.",
                 },
                 {
-                  num: "03",
-                  title: "Search Engine Optimization & Digital Marketing",
+                  icon: Search,
+                  title: "Search Engine Optimization & Paid Ads",
                   detail:
-                    "Technical SEO foundations, on-page structure, social media, and targeted paid acquisition.",
+                    "Technical SEO fixes, on-page structure, Search Console reporting, social media, and paid campaigns.",
                 },
-              ].map((row) => (
-                <StaggerItem
-                  key={row.num}
-                  className="py-6 flex items-start gap-5 transition-transform duration-200 hover:translate-x-1"
-                >
-                  <span className="font-mono text-xs font-semibold text-[#0B5FC7] pt-1">
-                    {row.num}
-                  </span>
-                  <div>
-                    <h3 className="text-lg font-semibold text-[#06162D]">{row.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#06162D]/78">
-                      {row.detail}
-                    </p>
-                  </div>
-                </StaggerItem>
-              ))}
+              ].map((row) => {
+                const Icon = row.icon;
+                return (
+                  <StaggerItem
+                    key={row.title}
+                    className="py-6 flex items-start gap-4 transition-transform duration-200 hover:translate-x-1"
+                  >
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#168BFF]/25 bg-[#E6F7FF] text-[#0B5FC7]">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-semibold text-[#06162D]">{row.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#06162D]/78">
+                        {row.detail}
+                      </p>
+                    </div>
+                  </StaggerItem>
+                );
+              })}
             </StaggerContainer>
           </div>
         </div>
@@ -351,19 +377,26 @@ export default function HomePage() {
             </div>
 
             <StaggerContainer className="lg:col-span-8 grid gap-x-10 gap-y-10 sm:grid-cols-2">
-              {WHY_CHOOSE_ITEMS.map((item, idx) => (
-                <StaggerItem key={item.id}>
-                  <div className="border-t border-[#06162D]/15 pt-5 space-y-2.5 transition-colors hover:border-[#168BFF]/55">
-                    <span className="font-mono text-xs font-semibold text-[#0B5FC7]">
-                      0{idx + 1} / {item.tag}
-                    </span>
-                    <h3 className="text-lg font-semibold text-[#06162D]">{item.title}</h3>
-                    <p className="text-sm leading-relaxed text-[#06162D]/78">
-                      {item.description}
-                    </p>
-                  </div>
-                </StaggerItem>
-              ))}
+              {WHY_CHOOSE_ITEMS.map((item, idx) => {
+                const Icon =
+                  [MessageSquare, Wrench, Palette, Smartphone, KeyRound, LifeBuoy][idx] ??
+                  MessageSquare;
+                return (
+                  <StaggerItem key={item.id}>
+                    <div className="border-t border-[#06162D]/15 pt-5 space-y-2.5 transition-colors hover:border-[#168BFF]/55">
+                      <div className="flex items-center gap-2.5">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#E6F7FF] text-[#0B5FC7]">
+                          <Icon className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <h3 className="text-lg font-semibold text-[#06162D]">{item.title}</h3>
+                      </div>
+                      <p className="text-sm leading-relaxed text-[#06162D]/78">
+                        {item.description}
+                      </p>
+                    </div>
+                  </StaggerItem>
+                );
+              })}
             </StaggerContainer>
           </div>
         </div>

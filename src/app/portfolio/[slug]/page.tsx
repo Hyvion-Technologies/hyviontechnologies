@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { getPublishableProjects, getProjectBySlug } from "@/data/portfolio";
 import { SITE_CONFIG } from "@/data/site";
-import { ProjectMockup } from "@/components/ProjectMockup";
+import { TechLogoBadge } from "@/components/BrandIcons";
 import { Reveal } from "@/components/MotionPrimitives";
 import { CTASection } from "@/components/CTASection";
 
@@ -91,10 +91,6 @@ export default async function CaseStudyDetailPage({
       />
 
       <section className="relative overflow-hidden bg-navy-mesh pt-32 pb-20 sm:pt-40 sm:pb-24 text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-70"
-        />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/portfolio"
@@ -162,7 +158,7 @@ export default async function CaseStudyDetailPage({
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-6">
-              {project.image ? (
+              {project.image && (
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#8EDBFF]/25 bg-[#06162D] shadow-[0_24px_70px_-20px_rgba(0,217,255,0.22)]">
                   <Image
                     src={project.image}
@@ -173,11 +169,6 @@ export default async function CaseStudyDetailPage({
                     className="object-cover object-top"
                   />
                 </div>
-              ) : (
-                <ProjectMockup
-                  project={project}
-                  className="shadow-[0_24px_70px_-20px_rgba(0,217,255,0.28)]"
-                />
               )}
             </Reveal>
           </div>
@@ -195,12 +186,7 @@ export default async function CaseStudyDetailPage({
             </div>
             <div className="flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-full bg-white border border-[#168BFF]/20 px-3.5 py-1.5 text-xs font-semibold text-[#06162D]"
-                >
-                  {tech}
-                </span>
+                <TechLogoBadge key={tech} name={tech} />
               ))}
             </div>
           </div>
@@ -293,7 +279,7 @@ export default async function CaseStudyDetailPage({
             <div className="flex items-center gap-2.5 text-[#168BFF]">
               <Info className="h-5 w-5" />
               <h2 className="text-lg font-bold text-[#06162D]">
-                {project.isDemo ? "Blueprint Scope" : "Deployment & Delivery"}
+                Deployment &amp; Delivery
               </h2>
             </div>
             <ul className="space-y-2 text-sm text-[#06162D]/80">
@@ -313,7 +299,7 @@ export default async function CaseStudyDetailPage({
                   href={`/portfolio/${rel.slug}`}
                   className="group rounded-3xl border border-[#168BFF]/15 bg-white p-5 glow-border-hover flex flex-col justify-between gap-4"
                 >
-                  {rel.image ? (
+                  {rel.image && (
                     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#06162D]/10 bg-[#06162D]">
                       <Image
                         src={rel.image}
@@ -323,8 +309,6 @@ export default async function CaseStudyDetailPage({
                         className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                     </div>
-                  ) : (
-                    <ProjectMockup project={rel} />
                   )}
                   <div className="flex items-center justify-between gap-4">
                     <div>

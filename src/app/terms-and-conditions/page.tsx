@@ -92,7 +92,7 @@ export default function TermsPage() {
               5. Intellectual Property &amp; Ownership
             </h2>
             <p>
-              Upon receipt of full final payment, the client receives 100% ownership of the bespoke website code, custom templates, and project deliverables created specifically for them, excluding open-source libraries and third-party licensed assets (which remain governed by their respective licenses). {SITE_CONFIG.name} retains the right to display non-confidential work in its portfolio unless a signed NDA specifies otherwise.
+              Upon receipt of full final payment, the client receives 100% ownership of the custom website code, templates, and project deliverables created specifically for them, excluding open-source libraries and third-party licensed assets (which remain governed by their respective licenses). {SITE_CONFIG.name} retains the right to display non-confidential work in its portfolio unless a signed NDA specifies otherwise.
             </p>
           </div>
 

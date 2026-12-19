@@ -8,6 +8,7 @@ import { buildFaqJsonLd } from "@/data/faq";
 import { SITE_CONFIG } from "@/data/site";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/MotionPrimitives";
 import { ServiceIconBadge, ServiceIllustration } from "@/components/ServiceVisual";
+import { TechLogoBadge } from "@/components/BrandIcons";
 import { ServicePricingCard } from "@/components/ServicePricingCard";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { CTASection } from "@/components/CTASection";
@@ -112,10 +113,6 @@ export default async function ServiceDetailPage({
 
       {/* Service Hero Banner */}
       <section className="relative overflow-hidden bg-navy-mesh pt-32 pb-20 sm:pt-40 sm:pb-28 text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-70"
-        />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/services"
@@ -207,12 +204,7 @@ export default async function ServiceDetailPage({
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {service.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full bg-[#E6F7FF] px-3.5 py-1.5 text-xs font-semibold text-[#06162D]"
-                    >
-                      {tech}
-                    </span>
+                    <TechLogoBadge key={tech} name={tech} className="bg-[#F3FBFF]" />
                   ))}
                 </div>
               </div>
