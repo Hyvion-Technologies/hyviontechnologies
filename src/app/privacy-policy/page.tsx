@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/data/site";
 
+const PAGE_TITLE = "Privacy Policy";
+const PAGE_DESCRIPTION =
+  "Privacy Policy for Hyvion Technologies covering contact form inquiries, newsletter subscriptions, analytics cookies, and data protection practices.";
+
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: `How ${SITE_CONFIG.name} collects, uses, and protects your personal data across contact forms, analytics, and client engagements.`,
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: "/privacy-policy" },
   openGraph: {
-    title: `Privacy Policy | ${SITE_CONFIG.name}`,
-    description: `How ${SITE_CONFIG.name} collects, uses, and protects your personal data.`,
+    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_CONFIG.url}/privacy-policy`,
   },
   twitter: {
-    title: `Privacy Policy | ${SITE_CONFIG.name}`,
-    description: `How ${SITE_CONFIG.name} collects, uses, and protects your personal data.`,
+    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
+    description: PAGE_DESCRIPTION,
   },
 };
 
@@ -42,9 +47,9 @@ export default function PrivacyPolicyPage() {
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#00D9FF]">
             Legal
           </p>
-          <h1 className="mt-3 text-3xl font-bold sm:text-5xl">Privacy Policy</h1>
+          <h1 className="mt-3 text-4xl font-bold sm:text-5xl">Privacy Policy</h1>
           <p className="mt-3 text-sm text-[#8EDBFF]/85">
-            Effective Date: December 2026 · {SITE_CONFIG.name} ({SITE_CONFIG.contact.location})
+            Effective Date: December 2026 &middot; {SITE_CONFIG.name} ({SITE_CONFIG.contact.location})
           </p>
         </div>
       </section>
@@ -56,7 +61,8 @@ export default function PrivacyPolicyPage() {
               1. Information We Collect
             </h2>
             <p>
-              When you submit a project inquiry, newsletter subscription, client review, or job application through {SITE_CONFIG.name}, we collect only the details you choose to provide—such as your full name, email address, phone or WhatsApp number, service interest, budget range, project timeline, and message contents.
+              When you submit a project inquiry, newsletter subscription, or client review on{" "}
+              {SITE_CONFIG.name}, we collect only the information you voluntarily provide—such as your full name, email address, phone or WhatsApp number, selected service, budget range, timeline, and project details. We do not collect sensitive financial data or payment card details on this website.
             </p>
           </div>
 
@@ -64,26 +70,32 @@ export default function PrivacyPolicyPage() {
             <h2 className="text-xl font-bold text-[#06162D] mb-2">
               2. How We Use Your Information
             </h2>
-            <p>
-              We use submitted information strictly to respond to your inquiries, prepare scoped proposals, deliver contracted web development or marketing services, verify client reviews, or send newsletters you opted into. We never sell, rent, or trade your personal information to third-party data brokers.
+            <ul className="list-disc pl-5 space-y-1.5">
+              <li>To respond to your inquiry, scope your project, and prepare written proposals.</li>
+              <li>To communicate via email or WhatsApp regarding active engagements or support requests.</li>
+              <li>To verify genuine client reviews prior to publication on our website.</li>
+              <li>To send occasional agency articles or updates if you explicitly subscribe to our newsletter.</li>
+            </ul>
+            <p className="mt-2.5">
+              We never sell, rent, or trade your personal contact information to third parties.
             </p>
           </div>
 
           <div>
             <h2 className="text-xl font-bold text-[#06162D] mb-2">
-              3. Cookies, Local Storage &amp; Analytics
+              3. Cookies &amp; Analytics
             </h2>
             <p>
-              Our website uses privacy-respecting Vercel Analytics to understand aggregate page traffic without invasive cross-site tracking. If Google Analytics 4 (GA4) is enabled, analytics cookies are only activated after your consent via our cookie notice. We also store your chosen pricing currency (PKR or USD) locally in your browser&apos;s `localStorage` purely for convenience.
+              This website uses privacy-focused Vercel Analytics to understand overall traffic patterns and page performance without tracking personally identifiable profiles. If Google Analytics (GA4) is enabled, analytics cookies are loaded only after you provide consent via our cookie notice. Your display preferences (such as PKR/USD currency selection and cookie choice) are stored locally in your browser.
             </p>
           </div>
 
           <div>
             <h2 className="text-xl font-bold text-[#06162D] mb-2">
-              4. Third-Party Processors
+              4. Third-Party Service Providers
             </h2>
             <p>
-              Form submissions may be routed securely through trusted infrastructure providers (such as Vercel hosting and Resend email delivery) strictly for delivering your message to our inbox. If you choose to message us on WhatsApp, your interaction is also subject to WhatsApp&apos;s privacy policy.
+              Form submissions are transmitted securely over HTTPS and routed through vetted infrastructure providers (such as Vercel for hosting and Resend for transactional email delivery) solely to deliver your message to our team.
             </p>
           </div>
 
@@ -92,12 +104,28 @@ export default function PrivacyPolicyPage() {
               5. Data Retention &amp; Your Rights
             </h2>
             <p>
-              We retain inquiry and project correspondence only for as long as reasonably necessary to manage client relationships, tax/accounting obligations in Pakistan, or active support agreements. You may request access to, correction of, or deletion of your personal records at any time by emailing{" "}
+              We retain project inquiries and client correspondence only as long as reasonably necessary to manage our business relationship, provide ongoing support, or comply with applicable record-keeping obligations. You may request access to, correction of, or deletion of your personal contact details at any time—or unsubscribe from newsletter emails immediately.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-xl font-bold text-[#06162D] mb-2">
+              6. Contact Us About Privacy
+            </h2>
+            <p>
+              For any privacy-related requests or questions, contact {SITE_CONFIG.name} ({SITE_CONFIG.contact.location}) at{" "}
               <a
                 href={`mailto:${SITE_CONFIG.contact.email}`}
-                className="font-semibold text-[#0B5FC7] hover:underline"
+                className="font-medium text-[#0B5CC2] hover:underline"
               >
                 {SITE_CONFIG.contact.email}
+              </a>{" "}
+              or{" "}
+              <a
+                href={SITE_CONFIG.contact.phoneHref}
+                className="font-medium text-[#0B5CC2] hover:underline"
+              >
+                {SITE_CONFIG.contact.phone}
               </a>
               .
             </p>

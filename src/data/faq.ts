@@ -1,59 +1,47 @@
-import type { ServiceFAQ } from "./services";
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
 
-export const GENERAL_FAQS: ServiceFAQ[] = [
+export const GENERAL_FAQS: FAQItem[] = [
   {
     question: "How long does it take to build a website or online store?",
     answer:
-      "A Starter 1–3 page website typically takes 7–10 business days, a Business 5–10 page site takes 2–4 weeks, and a Premium custom Next.js web application or full-stack e-commerce store takes 4–8 weeks depending on integrations and content readiness.",
+      "A Starter 1–3 page site typically takes 7–10 days. A Business 5–10 page website takes 2–4 weeks, while custom Next.js web applications or full-stack e-commerce stores generally take 4–8 weeks depending on integrations and how quickly content and feedback are finalized.",
   },
   {
-    question: "How do your payment terms work?",
+    question: "How do payments work?",
     answer:
-      "For fixed-scope website and store builds, we take 50% advance to start discovery and design, and the remaining 50% upon staging approval right before production launch. Monthly SEO, digital marketing, and maintenance retainers are billed in advance.",
+      "For website and development projects, we require 50% advance to kick off and reserve your build slot, with the remaining 50% due upon staging approval before final production launch and handover. Monthly retainers (SEO, Digital Marketing, Maintenance) are billed in advance at the start of each month.",
   },
   {
     question: "How many revision rounds are included?",
     answer:
-      "Starter websites include 1 structured revision round, Business websites include 2–3 revision rounds, and Premium builds include unlimited design-phase revisions before code freeze so every layout matches your brand.",
+      "Starter websites include 1 structured revision round, Business websites include 2–3 revision rounds, and Premium custom builds include unlimited revisions during the design phase before engineering sign-off. Additional changes requested after sign-off are quoted transparently.",
   },
   {
-    question: "Do your prices include domain name and hosting?",
+    question: "Are domain name and web hosting included in the prices?",
     answer:
-      "No. Domain registration, web hosting, paid ad spend, and paid third-party apps or plugins are billed directly to your accounts so you retain full ownership and direct billing control. We help you choose and configure the best provider (such as Vercel, Cloudflare, Shopify, or managed WordPress hosting) at no extra setup charge.",
+      "No—domain registration, web hosting, paid ad spend, and third-party paid apps or plugins are billed directly by the provider so that every account stays under your own name and control. We help you choose and configure the best setup (such as Vercel, Cloudflare, Shopify, or managed WordPress hosting) at no extra setup fee.",
   },
   {
     question: "Do you work with international clients outside Pakistan?",
     answer:
-      "Yes. While our team operates remotely from Lahore, Pakistan, we work with businesses across the UK, US, UAE, Europe, and Australia. We quote clearly in PKR or USD and schedule calls across convenient overlapping time slots.",
+      "Yes. While Hyvion Technologies operates remotely from Lahore, Pakistan, we work with clients across the UK, US, UAE, Europe, and worldwide. We provide quotes in both PKR and USD and coordinate smoothly over WhatsApp, email, and scheduled video calls.",
   },
   {
-    question: "Will I own 100% of the code, design, and content?",
+    question: "Will I own the source code, design, and website after launch?",
     answer:
-      "Yes. Once final payment is settled, you receive full ownership of the custom codebase, Git repository, design assets, and website content with zero lock-in.",
+      "Yes, 100%. Once the final invoice is settled, full ownership of your custom source code, repository, design assets, and deployed website transfers to you—with zero vendor lock-in.",
   },
   {
-    question: "What kind of support do you provide after launch?",
+    question: "What kind of support do you offer after the website launches?",
     answer:
-      "Business packages include 1 month and Premium packages include 3 months of free post-launch bug fixes and guidance. After that, you can either manage the site in-house or opt into our monthly Website Maintenance & Support plan (starting from PKR 5,000 / $18 per month).",
+      "Business packages include 1 month of free post-launch support and Premium builds include 3 months of free support for bug fixes and minor adjustments. After that, you can opt into our monthly Website Maintenance & Support plan (starting from PKR 5,000 / $18 per month) or reach out on an as-needed basis.",
   },
   {
-    question: "Can I update text, images, products, or blog posts myself?",
+    question: "Will I be able to update text, images, or products myself?",
     answer:
-      "Yes. For WordPress, Shopify, and CMS-powered Next.js builds, we structure clean admin panels and provide a handover walkthrough so your team can publish pages, update prices, or add products without touching code.",
+      "Yes. For WordPress, Shopify, and CMS-powered Business or Premium websites, we structure clean editing dashboards and walk your team through how to update pages, blog posts, or store inventory without needing a developer for day-to-day changes.",
   },
 ];
-
-export function buildFaqJsonLd(faqs: ServiceFAQ[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-}

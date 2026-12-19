@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { getPublishableProjects, getProjectBySlug } from "@/data/portfolio";
 import { SITE_CONFIG } from "@/data/site";
-import { TechLogoBadge } from "@/components/BrandIcons";
+import { ProjectMockup } from "@/components/ProjectMockup";
 import { Reveal } from "@/components/MotionPrimitives";
 import { CTASection } from "@/components/CTASection";
 
@@ -32,6 +32,7 @@ export async function generateMetadata({
   if (!project) return { title: "Case Study Not Found" };
 
   const title = `${project.title} — Case Study`;
+
   return {
     title,
     description: project.shortDescription,
@@ -39,6 +40,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${title} | ${SITE_CONFIG.name}`,
       description: project.shortDescription,
+      url: `${SITE_CONFIG.url}/portfolio/${project.slug}`,
     },
     twitter: {
       title: `${title} | ${SITE_CONFIG.name}`,
@@ -91,6 +93,10 @@ export default async function CaseStudyDetailPage({
       />
 
       <section className="relative overflow-hidden bg-navy-mesh pt-32 pb-20 sm:pt-40 sm:pb-24 text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-70"
+        />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/portfolio"
@@ -137,7 +143,7 @@ export default async function CaseStudyDetailPage({
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg bg-[#168BFF] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#00D9FF] hover:text-[#06162D]"
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#0F6FE0] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#00D9FF] hover:text-[#06162D]"
                     >
                       Visit Live Site
                       <ArrowRight className="h-4 w-4 -rotate-45" />
@@ -158,7 +164,7 @@ export default async function CaseStudyDetailPage({
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-6">
-              {project.image && (
+              {project.image ? (
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#8EDBFF]/25 bg-[#06162D] shadow-[0_24px_70px_-20px_rgba(0,217,255,0.22)]">
                   <Image
                     src={project.image}
@@ -169,6 +175,11 @@ export default async function CaseStudyDetailPage({
                     className="object-cover object-top"
                   />
                 </div>
+              ) : (
+                <ProjectMockup
+                  project={project}
+                  className="shadow-[0_24px_70px_-20px_rgba(0,217,255,0.28)]"
+                />
               )}
             </Reveal>
           </div>
@@ -179,44 +190,49 @@ export default async function CaseStudyDetailPage({
       <section className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           {/* Technologies Used */}
-          <div className="rounded-3xl border border-[#168BFF]/15 bg-[#F3FBFF] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="rounded-3xl border border-[#06162D]/12 bg-[#F3FBFF] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <Layers className="h-5 w-5 text-[#168BFF]" />
+              <Layers className="h-5 w-5 text-[#0B5CC2]" />
               <h2 className="text-lg font-bold text-[#06162D]">Technologies Used</h2>
             </div>
             <div className="flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
-                <TechLogoBadge key={tech} name={tech} />
+                <span
+                  key={tech}
+                  className="rounded-full bg-white border border-[#06162D]/15 px-3.5 py-1.5 text-xs font-semibold text-[#06162D]"
+                >
+                  {tech}
+                </span>
               ))}
             </div>
           </div>
 
           {/* Objectives, Challenges, Solutions */}
           <div className="grid gap-8 lg:grid-cols-3">
-            <div className="rounded-3xl border border-[#168BFF]/15 bg-white p-7 shadow-sm space-y-4">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E6F7FF] text-[#168BFF]">
+            <div className="rounded-3xl border border-[#06162D]/12 bg-white p-7 shadow-sm space-y-4">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E6F7FF] text-[#0B5CC2]">
                 <Target className="h-5 w-5" />
               </span>
               <h2 className="text-xl font-bold text-[#06162D]">Project Objectives</h2>
-              <ul className="space-y-3 text-sm text-[#06162D]/80">
+              <ul className="space-y-3 text-sm text-[#06162D]/82">
                 {project.objectives.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#168BFF] mt-0.5" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0B5CC2] mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-3xl border border-[#168BFF]/15 bg-white p-7 shadow-sm space-y-4">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E6F7FF] text-[#168BFF]">
+            <div className="rounded-3xl border border-[#06162D]/12 bg-white p-7 shadow-sm space-y-4">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E6F7FF] text-[#0B5CC2]">
                 <Wrench className="h-5 w-5" />
               </span>
               <h2 className="text-xl font-bold text-[#06162D]">Key Challenges</h2>
-              <ul className="space-y-3 text-sm text-[#06162D]/80">
+              <ul className="space-y-3 text-sm text-[#06162D]/82">
                 {project.challenges.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#168BFF]" />
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#0B5CC2]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -228,7 +244,7 @@ export default async function CaseStudyDetailPage({
                 <Lightbulb className="h-5 w-5" />
               </span>
               <h2 className="text-xl font-bold text-white">Engineered Solutions</h2>
-              <ul className="space-y-3 text-sm text-[#8EDBFF]/85">
+              <ul className="space-y-3 text-sm text-[#8EDBFF]/90">
                 {project.solutions.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-[#00D9FF] mt-0.5" />
@@ -243,7 +259,7 @@ export default async function CaseStudyDetailPage({
           {project.gallery && project.gallery.length > 0 && (
             <div className="space-y-6">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#168BFF]">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
                   Interface Gallery
                 </p>
                 <h2 className="mt-2 text-2xl font-semibold text-[#06162D]">
@@ -261,6 +277,7 @@ export default async function CaseStudyDetailPage({
                         src={shot.src}
                         alt={`${project.title} — ${shot.caption}`}
                         fill
+                        loading="lazy"
                         sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover object-top"
                       />
@@ -274,12 +291,12 @@ export default async function CaseStudyDetailPage({
             </div>
           )}
 
-          {/* Project Outcomes */}
+          {/* Delivery / Architecture Highlights */}
           <div className="rounded-2xl border border-[#06162D]/12 bg-[#F3FBFF] p-7 sm:p-8 space-y-3">
-            <div className="flex items-center gap-2.5 text-[#168BFF]">
+            <div className="flex items-center gap-2.5 text-[#0B5CC2]">
               <Info className="h-5 w-5" />
               <h2 className="text-lg font-bold text-[#06162D]">
-                Deployment &amp; Delivery
+                {project.isDemo ? "Architecture Highlights" : "Deployment & Delivery"}
               </h2>
             </div>
             <ul className="space-y-2 text-sm text-[#06162D]/80">
@@ -297,27 +314,30 @@ export default async function CaseStudyDetailPage({
                 <Link
                   key={rel.slug}
                   href={`/portfolio/${rel.slug}`}
-                  className="group rounded-3xl border border-[#168BFF]/15 bg-white p-5 glow-border-hover flex flex-col justify-between gap-4"
+                  className="group rounded-3xl border border-[#06162D]/12 bg-white p-5 glow-border-hover flex flex-col justify-between gap-4"
                 >
-                  {rel.image && (
+                  {rel.image ? (
                     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#06162D]/10 bg-[#06162D]">
                       <Image
                         src={rel.image}
                         alt={`${rel.title} preview`}
                         fill
+                        loading="lazy"
                         sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                     </div>
+                  ) : (
+                    <ProjectMockup project={rel} />
                   )}
                   <div className="flex items-center justify-between gap-4">
                     <div>
-                      <p className="text-xs font-semibold text-[#168BFF]">{rel.category}</p>
-                      <h3 className="text-lg font-bold text-[#06162D] group-hover:text-[#168BFF] transition-colors">
+                      <p className="text-xs font-semibold text-[#0B5CC2]">{rel.category}</p>
+                      <h3 className="text-lg font-bold text-[#06162D] group-hover:text-[#0B5CC2] transition-colors">
                         {rel.title}
                       </h3>
                     </div>
-                    <ArrowRight className="h-5 w-5 shrink-0 text-[#168BFF] transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="h-5 w-5 shrink-0 text-[#0B5CC2] transition-transform group-hover:translate-x-1" />
                   </div>
                 </Link>
               ))}
@@ -328,7 +348,7 @@ export default async function CaseStudyDetailPage({
 
       <CTASection
         headline="Have a Similar Digital Project in Mind?"
-        description="Compare transparent packages or request a custom quote tailored to your business."
+        description="Explore our transparent packages or request a custom quote built around your goals."
       />
     </>
   );

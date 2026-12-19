@@ -9,22 +9,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   const staticRoutes = [
-    { path: "", priority: 1.0 },
-    { path: "/about", priority: 0.8 },
-    { path: "/services", priority: 0.9 },
-    { path: "/portfolio", priority: 0.85 },
-    { path: "/pricing", priority: 0.9 },
-    { path: "/process", priority: 0.75 },
-    { path: "/blog", priority: 0.8 },
-    { path: "/careers", priority: 0.6 },
-    { path: "/contact", priority: 0.85 },
-    { path: "/privacy-policy", priority: 0.4 },
-    { path: "/terms-and-conditions", priority: 0.4 },
-  ].map(({ path, priority }) => ({
+    "",
+    "/about",
+    "/services",
+    "/portfolio",
+    "/pricing",
+    "/process",
+    "/blog",
+    "/careers",
+    "/contact",
+    "/privacy-policy",
+    "/terms-and-conditions",
+  ].map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: now,
     changeFrequency: "weekly" as const,
-    priority,
+    priority: path === "" ? 1 : path === "/pricing" ? 0.9 : 0.8,
   }));
 
   const serviceRoutes = SERVICES.map((s) => ({

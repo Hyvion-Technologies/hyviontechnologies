@@ -2,16 +2,14 @@
 
 import { useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2, Info, Mail, Star } from "lucide-react";
-import { getPublishableProjects } from "@/data/portfolio";
+import { getRealProjects } from "@/data/portfolio";
 import { SERVICES } from "@/data/services";
 import { SITE_CONFIG } from "@/data/site";
-import { reviewSchema } from "@/lib/validation";
+import { reviewSchema } from "@/lib/schemas";
 import { cn } from "@/lib/utils";
 
 const PROJECT_OPTIONS = [
-  ...getPublishableProjects()
-    .filter((p) => !p.isDemo)
-    .map((p) => p.title),
+  ...getRealProjects().map((p) => p.title),
   ...SERVICES.map((s) => s.title),
   "Other Project",
 ];
@@ -26,7 +24,9 @@ export function ClientReviewSection() {
   const [feedback, setFeedback] = useState("");
   const [website, setWebsite] = useState(""); // Honeypot
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [status, setStatus] = useState<"idle" | "loading" | "sent" | "unconfigured" | "error">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "sent" | "unconfigured" | "error"
+  >("idle");
   const [statusMessage, setStatusMessage] = useState("");
 
   function validate() {
@@ -78,7 +78,8 @@ export function ClientReviewSection() {
       if (res.ok && data.delivered) {
         setStatus("sent");
         setStatusMessage(
-          data.message || "Thank you! Your review has been submitted for verification."
+          data.message ||
+            "Thank you! Your review has been submitted for verification."
         );
         setClientName("");
         setRoleCompany("");
@@ -90,11 +91,15 @@ export function ClientReviewSection() {
         setStatusMessage(data.message);
       } else {
         setStatus("error");
-        setStatusMessage(data.message || "Please check the form fields and try again.");
+        setStatusMessage(
+          data.message || "Please check the form fields and try again."
+        );
       }
     } catch {
       setStatus("error");
-      setStatusMessage("Unable to reach the review submission endpoint right now.");
+      setStatusMessage(
+        "Unable to reach the review submission endpoint right now."
+      );
     }
   }
 
@@ -113,43 +118,44 @@ export function ClientReviewSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 items-start">
-          {/* Left Context Column */}
           <div className="lg:col-span-5 space-y-5">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#168BFF]">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
               Client Reviews &amp; Feedback
             </p>
             <h2 className="text-3xl font-semibold text-[#06162D] sm:text-4xl leading-[1.15]">
               Worked With Hyvion? Share Your Project Review
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-[#06162D]/80">
-              We publish only genuine feedback from real clients. If our team built your website, e-commerce store, or digital growth program, share your honest experience below.
+            <p className="text-sm sm:text-base leading-relaxed text-[#06162D]/78">
+              We publish only genuine feedback from real clients. If our team built your website, e-commerce store, or digital growth program, share your experience below.
             </p>
 
-            <div className="border-t border-[#06162D]/12 pt-5 space-y-3 text-sm text-[#06162D]/78">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#168BFF]">
+            <div className="border-t border-[#06162D]/12 pt-5 space-y-3 text-sm text-[#06162D]/75">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0B5CC2]">
                 How Reviews Are Published
               </p>
               <ul className="space-y-2 text-xs sm:text-sm">
                 <li className="flex items-start gap-2.5">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#168BFF]" />
-                  <span>Every submission is verified against completed client projects before publishing.</span>
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0B5CC2]" />
+                  <span>
+                    Every submission is verified against completed client projects before publishing.
+                  </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#168BFF]" />
-                  <span>Your email address is used strictly for verification and never shown publicly.</span>
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0B5CC2]" />
+                  <span>
+                    Your email address is used strictly for verification and never shown publicly.
+                  </span>
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* Right Interactive Review Form */}
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
               className="rounded-2xl border border-[#06162D]/12 bg-white p-6 sm:p-8 space-y-5"
             >
-              {/* Interactive Star Rating */}
               <div>
                 <span className="block text-xs font-semibold uppercase tracking-wider text-[#06162D]/80 mb-2">
                   Overall Rating *
@@ -166,13 +172,13 @@ export function ClientReviewSection() {
                       aria-pressed={rating === star}
                       onMouseEnter={() => setHoverRating(star)}
                       onClick={() => setRating(star)}
-                      className="p-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168BFF] transition-transform hover:scale-110"
+                      className="p-1 rounded-md transition-transform hover:scale-110"
                     >
                       <Star
                         className={cn(
                           "h-6 w-6 transition-colors",
                           star <= activeStars
-                            ? "fill-[#168BFF] text-[#168BFF]"
+                            ? "fill-[#0F6FE0] text-[#0F6FE0]"
                             : "text-[#06162D]/25"
                         )}
                       />
@@ -199,10 +205,12 @@ export function ClientReviewSection() {
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
                     placeholder="e.g. Bilal Ahmed"
-                    className="w-full rounded-xl border border-[#168BFF]/25 bg-[#F3FBFF]/75 px-4 py-3 text-sm text-[#06162D] focus:border-[#168BFF] focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-[#06162D]/20 bg-[#F3FBFF]/75 px-4 py-3 text-sm text-[#06162D] focus:border-[#0B5CC2] focus:bg-white focus:outline-none"
                   />
                   {errors.clientName && (
-                    <p className="mt-1.5 text-xs font-medium text-red-700">{errors.clientName}</p>
+                    <p className="mt-1.5 text-xs font-medium text-[#B91C1C]">
+                      {errors.clientName}
+                    </p>
                   )}
                 </div>
 
@@ -220,10 +228,12 @@ export function ClientReviewSection() {
                     value={roleCompany}
                     onChange={(e) => setRoleCompany(e.target.value)}
                     placeholder="e.g. Operations Manager, Z COM Networks"
-                    className="w-full rounded-xl border border-[#168BFF]/25 bg-[#F3FBFF]/75 px-4 py-3 text-sm text-[#06162D] focus:border-[#168BFF] focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-[#06162D]/20 bg-[#F3FBFF]/75 px-4 py-3 text-sm text-[#06162D] focus:border-[#0B5CC2] focus:bg-white focus:outline-none"
                   />
                   {errors.roleCompany && (
-                    <p className="mt-1.5 text-xs font-medium text-red-700">{errors.roleCompany}</p>
+                    <p className="mt-1.5 text-xs font-medium text-[#B91C1C]">
+                      {errors.roleCompany}
+                    </p>
                   )}
                 </div>
               </div>
@@ -243,10 +253,12 @@ export function ClientReviewSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full rounded-xl border border-[#168BFF]/25 bg-[#F3FBFF]/75 px-4 py-3 text-sm text-[#06162D] focus:border-[#168BFF] focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-[#06162D]/20 bg-[#F3FBFF]/75 px-4 py-3 text-sm text-[#06162D] focus:border-[#0B5CC2] focus:bg-white focus:outline-none"
                   />
                   {errors.email && (
-                    <p className="mt-1.5 text-xs font-medium text-red-700">{errors.email}</p>
+                    <p className="mt-1.5 text-xs font-medium text-[#B91C1C]">
+                      {errors.email}
+                    </p>
                   )}
                 </div>
 
@@ -261,7 +273,7 @@ export function ClientReviewSection() {
                     id="review-project"
                     value={project}
                     onChange={(e) => setProject(e.target.value)}
-                    className="w-full rounded-xl border border-[#168BFF]/25 bg-[#F3FBFF]/75 px-4 py-3 text-sm text-[#06162D] focus:border-[#168BFF] focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-[#06162D]/20 bg-[#F3FBFF]/75 px-4 py-3 text-sm text-[#06162D] focus:border-[#0B5CC2] focus:bg-white focus:outline-none"
                   >
                     {PROJECT_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -286,14 +298,15 @@ export function ClientReviewSection() {
                   value={feedback}
                   onChange={(e) => setFeedback(e.target.value)}
                   placeholder="Share how the project went—communication, quality of work, speed, and results..."
-                  className="w-full rounded-xl border border-[#168BFF]/25 bg-[#F3FBFF]/75 px-4 py-3 text-sm text-[#06162D] focus:border-[#168BFF] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#06162D]/20 bg-[#F3FBFF]/75 px-4 py-3 text-sm text-[#06162D] focus:border-[#0B5CC2] focus:bg-white focus:outline-none"
                 />
                 {errors.feedback && (
-                  <p className="mt-1.5 text-xs font-medium text-red-700">{errors.feedback}</p>
+                  <p className="mt-1.5 text-xs font-medium text-[#B91C1C]">
+                    {errors.feedback}
+                  </p>
                 )}
               </div>
 
-              {/* Honeypot anti-spam field */}
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="review-website">Website</label>
                 <input
@@ -309,19 +322,19 @@ export function ClientReviewSection() {
               {statusMessage && (
                 <div
                   role="status"
-                  className="rounded-xl border border-[#168BFF]/30 bg-[#E6F7FF] p-4 text-sm text-[#06162D] flex items-start gap-3"
+                  className="rounded-xl border border-[#0B5CC2]/30 bg-[#E6F7FF] p-4 text-sm text-[#06162D] flex items-start gap-3"
                 >
                   {status === "sent" ? (
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700 mt-0.5" />
+                    <CheckCircle2 className="h-5 w-5 shrink-0 text-[#0B5CC2] mt-0.5" />
                   ) : (
-                    <Info className="h-5 w-5 shrink-0 text-[#0B5FC7] mt-0.5" />
+                    <Info className="h-5 w-5 shrink-0 text-[#0B5CC2] mt-0.5" />
                   )}
                   <div className="space-y-2">
                     <p>{statusMessage}</p>
                     {(status === "unconfigured" || status === "error") && (
                       <a
                         href={mailtoHref}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B5FC7] hover:underline"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B5CC2] hover:underline"
                       >
                         <Mail className="h-3.5 w-3.5" />
                         Send review directly via email app
@@ -334,9 +347,11 @@ export function ClientReviewSection() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#168BFF] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#06162D] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168BFF]"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0F6FE0] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#06162D] disabled:opacity-60"
               >
-                {status === "loading" ? "Submitting Review..." : "Submit Project Review"}
+                {status === "loading"
+                  ? "Submitting Review..."
+                  : "Submit Project Review"}
                 <ArrowRight className="h-4 w-4" />
               </button>
             </form>

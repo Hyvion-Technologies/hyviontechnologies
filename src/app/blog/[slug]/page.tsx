@@ -27,6 +27,7 @@ export async function generateMetadata({
       type: "article",
       title: `${article.title} | ${SITE_CONFIG.name}`,
       description: article.excerpt,
+      url: `${SITE_CONFIG.url}/blog/${article.slug}`,
       publishedTime: article.publishedAt,
     },
     twitter: {
@@ -71,7 +72,12 @@ export default async function BlogDetailPage({
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_CONFIG.url}/blog` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: `${SITE_CONFIG.url}/blog`,
+      },
       {
         "@type": "ListItem",
         position: 3,
@@ -95,6 +101,7 @@ export default async function BlogDetailPage({
       <article>
         {/* Header */}
         <header className="relative overflow-hidden bg-navy-mesh pt-32 pb-16 sm:pt-40 sm:pb-24 text-white">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-70" />
           <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-6">
             <Link
               href="/blog"

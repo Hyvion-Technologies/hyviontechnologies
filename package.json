@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint src"
   },
   "dependencies": {
     "@react-three/fiber": "^9.1.0",
@@ -17,6 +17,7 @@
     "next": "^15.3.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "resend": "^6.50.0",
     "tailwind-merge": "^3.2.0",
     "three": "^0.175.0",
     "zod": "^4.6.7"
@@ -28,7 +29,7 @@
     "@types/react-dom": "^19.1.0",
     "@types/three": "^0.175.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.5.3",
+    "eslint-config-next": "^15.3.0",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.8.2"
   }

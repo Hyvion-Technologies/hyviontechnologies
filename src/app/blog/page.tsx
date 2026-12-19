@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
+import { SITE_CONFIG } from "@/data/site";
 import { Reveal } from "@/components/MotionPrimitives";
 import { BlogExplorer } from "@/components/BlogExplorer";
 import { CTASection } from "@/components/CTASection";
-import { SITE_CONFIG } from "@/data/site";
+
+const PAGE_TITLE = "Blog & Insights";
+const PAGE_DESCRIPTION =
+  "Read technical insights and practical guides from Hyvion Technologies on custom web engineering, Shopify, WordPress, technical SEO, and digital marketing.";
 
 export const metadata: Metadata = {
-  title: "Blog & Insights",
-  description:
-    "Read technical insights and practical guides from Hyvion Technologies on custom web engineering, Shopify, WordPress, technical SEO, and digital marketing.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: "/blog" },
   openGraph: {
-    title: `Blog & Insights | ${SITE_CONFIG.name}`,
-    description:
-      "Practical guides from Hyvion Technologies on web engineering, Shopify, WordPress, technical SEO, and digital marketing.",
+    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_CONFIG.url}/blog`,
   },
   twitter: {
-    title: `Blog & Insights | ${SITE_CONFIG.name}`,
-    description:
-      "Practical guides from Hyvion Technologies on web engineering, Shopify, WordPress, technical SEO, and digital marketing.",
+    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
+    description: PAGE_DESCRIPTION,
   },
 };
 
@@ -27,7 +29,12 @@ export default function BlogPage() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_CONFIG.url}/blog` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: `${SITE_CONFIG.url}/blog`,
+      },
     ],
   };
 
@@ -44,10 +51,10 @@ export default function BlogPage() {
               Blog &amp; Insights
             </p>
             <h1 className="text-3xl font-semibold sm:text-5xl leading-[1.12]">
-              Notes on Websites, Stores &amp; SEO
+              Notes on Web Engineering, Commerce &amp; Search
             </h1>
             <p className="text-base sm:text-lg leading-relaxed text-[#8EDBFF]/85">
-              Short, practical guides from our work building Next.js websites, Shopify and WordPress stores, and technical SEO fixes.
+              Practical articles from the Hyvion Technologies team on website architecture, Shopify and WordPress maintenance, and technical SEO.
             </p>
           </Reveal>
         </div>

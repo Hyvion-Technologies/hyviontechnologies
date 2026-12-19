@@ -31,13 +31,7 @@ export interface ServiceItem {
   technologies: string[];
   faqs: ServiceFAQ[];
   relatedSlugs: string[];
-  visualVariant:
-    | "code"
-    | "commerce"
-    | "shopify"
-    | "wordpress"
-    | "seo"
-    | "marketing";
+  visualVariant: "code" | "commerce" | "shopify" | "wordpress" | "seo" | "marketing";
 }
 
 export const SERVICES: ServiceItem[] = [
@@ -45,104 +39,97 @@ export const SERVICES: ServiceItem[] = [
     slug: "custom-website-development",
     title: "Custom Website Development",
     shortTitle: "Custom Websites",
-    category: "Web Development",
-    tagline: "Fast business websites and web apps built in Next.js and React.",
+    category: "Web Engineering",
+    tagline: "Bespoke digital platforms engineered for speed, clarity, and scale.",
     shortDescription:
-      "Company websites, landing pages, and custom web apps coded from scratch for speed and easy maintenance.",
+      "Business websites, corporate platforms, and custom web applications crafted with modern architecture and responsive precision.",
     heroDescription:
-      "We design and build custom websites and web applications using Next.js, React, and TypeScript so your site loads fast and fits your exact business needs.",
+      "We design and engineer custom websites and web applications from the ground up—combining distinctive brand aesthetics with clean, maintainable code.",
     introduction:
-      "Ready-made templates often come loaded with unused scripts and rigid layouts that look like everyone else. We build clean, responsive websites from the ground up with fast load times, clear navigation, and solid technical SEO.",
+      "Off-the-shelf templates rarely capture what makes a modern business unique. Our custom website development practice focuses on tailored user journeys, modular component systems, fast page loads, and seamless cross-device responsiveness so your website operates as a dependable digital flagship.",
     highlights: [
-      "Business and company websites",
-      "Landing pages built for leads",
-      "Custom dashboards and web apps",
-      "Mobile-first responsive layouts",
+      "Business websites",
+      "Corporate websites",
+      "Custom web applications",
+      "Responsive website development",
     ],
     features: [
       {
-        title: "Company & Service Websites",
+        title: "Tailored Business & Corporate Architecture",
         description:
-          "Clear page structure, sharp typography, and fast-loading pages designed around how your customers evaluate your business.",
+          "Structured information hierarchies, clear brand storytelling, and executive-ready design systems built around your exact positioning.",
       },
       {
-        title: "Custom Web Apps & Portals",
+        title: "Custom Web Applications & Portals",
         description:
-          "Client portals, admin panels, booking forms, and API-connected tools built with TypeScript, React, and Next.js.",
+          "Interactive dashboards, client portals, booking workflows, and API-connected tools built with TypeScript, React, and Next.js.",
       },
       {
-        title: "Responsive Across Every Device",
+        title: "Responsive & Adaptive Layouts",
         description:
-          "Layouts tested across phones, tablets, and wide monitors so menus, tables, and forms always work comfortably.",
+          "Purpose-built mobile, tablet, and desktop layouts that adapt navigation, typography, and interactions rather than simply shrinking screens.",
       },
       {
-        title: "Speed & Technical SEO Built In",
+        title: "Performance & Technical SEO Foundations",
         description:
-          "Clean HTML headings, optimized images, XML sitemaps, canonical URLs, and fast Core Web Vitals included from day one.",
+          "Semantic HTML, optimized asset delivery, clean URL architecture, and Core Web Vitals optimization baked into every release.",
       },
     ],
     benefits: [
       {
-        title: "Stands Out From Templates",
+        title: "Distinctive Brand Authority",
         description:
-          "Your site matches your own brand and content instead of looking like a generic theme used by ten competitors.",
+          "Stand apart from competitors using lookalike templates with a visual system crafted specifically for your identity.",
       },
       {
-        title: "Easy to Extend Later",
+        title: "Long-Term Maintainability",
         description:
-          "Clean component code makes it straightforward to add new pages, calculators, or integrations without rebuilding.",
+          "Modular, type-safe components make adding new landing pages, integrations, and features straightforward as your business evolves.",
       },
       {
-        title: "Built to Convert Visitors",
+        title: "Conversion-Focused User Flows",
         description:
-          "Fast load speeds, clear pricing or service pages, and obvious contact/WhatsApp paths turn visitors into real inquiries.",
+          "Clear calls-to-action, intuitive navigation, and fast load times remove friction between visitor intent and inquiry.",
       },
     ],
     process: [
       {
         step: "01",
-        title: "Sitemap & Scope",
-        detail: "List every page, form, and integration needed before starting design.",
+        title: "Architecture & Sitemap Planning",
+        detail: "Define user journeys, page hierarchy, content models, and integration requirements.",
       },
       {
         step: "02",
-        title: "UI Design",
-        detail: "Create desktop and mobile layouts aligned with your brand and real copy.",
+        title: "Interactive UI/UX Design",
+        detail: "Craft high-fidelity design systems, responsive breakpoints, and subtle motion choreography.",
       },
       {
         step: "03",
-        title: "Development",
-        detail: "Build the frontend, backend routes, and CMS or API connections with weekly staging links.",
+        title: "Full-Stack Engineering",
+        detail: "Develop modular front-end views, API integrations, CMS connections, and accessibility controls.",
       },
       {
         step: "04",
-        title: "Testing & Launch",
-        detail: "Verify forms, mobile responsiveness, SEO tags, and deploy to your live domain.",
+        title: "Cross-Device QA & Deployment",
+        detail: "Audit performance, responsiveness, metadata, and security before launching to production.",
       },
     ],
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Node.js",
-      "REST APIs",
-    ],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "REST & GraphQL APIs"],
     faqs: [
       {
         question: "How is a custom website different from a pre-built template?",
         answer:
-          "A custom site is built specifically around your pages, services, and speed requirements. You avoid heavy unused template scripts and can add custom features whenever your business grows.",
+          "A custom website is designed around your specific audience, workflows, and brand identity. You avoid bloated template scripts, achieve cleaner performance, and gain full flexibility to add custom functionality later.",
       },
       {
-        question: "Will our team be able to edit text and blog posts easily?",
+        question: "Will our team be able to update content easily?",
         answer:
-          "Yes. We can connect a headless CMS or simple admin setup so your team can update copy, case studies, and blog posts without editing code.",
+          "Yes. We can pair your custom frontend with a structured headless CMS or clean content configuration so your team can update copy, case studies, and blog posts without touching code.",
       },
       {
-        question: "Do you handle mobile responsiveness and accessibility?",
+        question: "Do you handle responsive design and accessibility?",
         answer:
-          "Yes. Every page is tested at mobile, tablet, and desktop widths with proper contrast, keyboard navigation, and alt text.",
+          "Every custom website is engineered mobile-first with semantic landmarks, keyboard navigation support, readable contrast, and reduced-motion awareness.",
       },
     ],
     relatedSlugs: ["ecommerce-development", "wordpress-development", "seo"],
@@ -152,104 +139,97 @@ export const SERVICES: ServiceItem[] = [
     slug: "ecommerce-development",
     title: "Custom E-commerce Development",
     shortTitle: "Custom E-commerce",
-    category: "Online Stores",
-    tagline: "Custom-coded online stores with full control over checkout and inventory.",
+    category: "Custom Commerce",
+    tagline: "Fully custom-built online stores engineered from scratch—no platform limitations.",
     shortDescription:
-      "Full-stack custom online stores or WooCommerce builds with custom product catalogs, inventory controls, and local/international payment gateways.",
+      "Bespoke e-commerce stores built from scratch with custom storefronts, tailored cart and checkout flows, product & inventory dashboards, and payment integrations.",
     heroDescription:
-      "When standard store builders restrict your checkout flow, stock rules, or monthly budget, we build custom online stores with complete control over design, inventory, and orders.",
+      "Beyond Shopify and WordPress, we engineer fully custom e-commerce stores from the ground up—giving you complete ownership over design, checkout logic, inventory management, and performance.",
     introduction:
-      "Whether you sell clothing with per-size stock limits, wholesale B2B orders, or local COD and card payments, a custom store gives you exact workflows without stacking expensive monthly plugins.",
+      "When off-the-shelf store builders limit your pricing rules, catalog structure, or customer experience, a custom-built e-commerce store gives you full control. We design and engineer bespoke B2C and B2B online stores from scratch—combining custom storefronts, tailored admin and inventory workflows, direct payment gateway integrations, and conversion-focused UX without recurring platform restrictions.",
     highlights: [
-      "Custom-coded storefronts & admin panels",
-      "COD, JazzCash, Easypaisa & Stripe checkout",
-      "Per-variant inventory & order management",
-      "WhatsApp order confirmation & ad pixels",
+      "100% custom-coded e-commerce stores",
+      "Custom cart, checkout & payment APIs",
+      "Product, order & inventory management",
+      "B2C, B2B & multi-vendor ready architecture",
     ],
     features: [
       {
-        title: "Custom Storefront & Filtering",
+        title: "Custom Storefront Architecture",
         description:
-          "Fast category pages, size/color filters, slide-out carts, and product pages built for phone shoppers.",
+          "Tailored category filtering, variant selectors, quick-view drawers, and rich product storytelling aligned with your brand.",
       },
       {
-        title: "Inventory & Order Admin",
+        title: "Product & Inventory Management",
         description:
-          "Manage products, per-size stock counts, order statuses, and sales summaries from one clean admin dashboard.",
+          "Structured SKU catalogs, multi-variant inventory tracking, automated stock rules, and streamlined back-office operations.",
       },
       {
-        title: "Local & Global Checkout",
+        title: "Streamlined Cart & Checkout Flows",
         description:
-          "Support Cash on Delivery (COD), bank transfers, JazzCash, Easypaisa, PayFast, or Stripe with clear shipping rules.",
+          "Clear shipping calculations, trusted payment gateway integrations, and distraction-free checkout UX designed to minimize drop-off.",
       },
       {
-        title: "Tracking & Analytics Ready",
+        title: "Conversion Rate Optimization (CRO)",
         description:
-          "Clean setup for GA4, Meta Pixel, server-side Conversions API, and TikTok Pixel so ad reporting stays accurate.",
+          "Data-ready event tracking, intuitive merchandising layouts, cross-sell modules, and mobile-first purchasing flows.",
       },
     ],
     benefits: [
       {
-        title: "Faster Mobile Shopping",
+        title: "Higher Shopping Confidence",
         description:
-          "Uncluttered product pages and quick checkout steps reduce cart abandonment on mobile data.",
+          "Fast, uncluttered product pages and transparent checkout flows help visitors move from browsing to purchase without hesitation.",
       },
       {
-        title: "Lower Monthly Overhead",
+        title: "Operational Clarity",
         description:
-          "Build key features directly into your store instead of paying recurring monthly fees for five different plugins.",
+          "Organized product schemas, order notifications, and inventory workflows reduce manual overhead for your fulfillment team.",
       },
       {
-        title: "Fits How You Fulfill Orders",
+        title: "Ready for Multi-Channel Growth",
         description:
-          "From WhatsApp order confirmation to stock restoration on cancelled orders, the store matches your actual workflow.",
+          "Built to integrate cleanly with analytics, email automation, CRM tools, and search visibility strategies.",
       },
     ],
     process: [
       {
         step: "01",
-        title: "Catalog & Workflow Plan",
-        detail: "Map product variants, stock rules, shipping zones, COD/payment options, and order steps.",
+        title: "Commerce & Catalog Discovery",
+        detail: "Map product attributes, pricing rules, shipping regions, tax logic, and fulfillment workflows.",
       },
       {
         step: "02",
-        title: "Storefront Design",
-        detail: "Design homepage, shop filters, product pages, cart drawer, and checkout for mobile first.",
+        title: "Storefront UX & Merchandising Design",
+        detail: "Design high-clarity collection pages, product detail templates, and mobile cart drawers.",
       },
       {
         step: "03",
-        title: "Store & Admin Build",
-        detail: "Code storefront, database, admin dashboard, payment gateways, and tracking pixels.",
+        title: "Platform & Integration Engineering",
+        detail: "Build storefront logic, connect payment gateways, configure inventory sync, and implement analytics.",
       },
       {
         step: "04",
-        title: "Order Testing & Launch",
-        detail: "Run test orders end to end, verify stock updates and emails, then launch live.",
+        title: "Checkout Testing & Launch",
+        detail: "Run end-to-end order simulations, speed audits, and live monitoring prior to public launch.",
       },
     ],
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Node.js",
-      "SQLite / PostgreSQL",
-      "Stripe / JazzCash / Easypaisa",
-    ],
+    technologies: ["Next.js", "TypeScript", "Node.js", "PostgreSQL / Custom APIs", "Stripe & Payment Gateways", "Headless Commerce"],
     faqs: [
       {
-        question: "Do you build custom stores without Shopify or WordPress?",
+        question: "Do you build custom e-commerce stores without Shopify or WordPress?",
         answer:
-          "Yes. Alongside Shopify and WooCommerce, we build 100% custom stores with Next.js/React, a database, an admin panel, and direct payment gateway APIs (like our Rang e Rosh build).",
+          "Yes. In addition to Shopify and WordPress/WooCommerce, we build 100% custom e-commerce stores from scratch using Next.js, React, Node.js, custom databases, and direct payment gateway APIs—giving you complete ownership with zero platform lock-in.",
       },
       {
-        question: "Can you integrate Pakistani payment gateways and COD?",
+        question: "Can you build a custom storefront for both B2C and B2B catalogs?",
         answer:
-          "Yes. We support Cash on Delivery, bank transfer proofs, WhatsApp order confirmations, JazzCash, Easypaisa, PayFast, and Stripe for international buyers.",
+          "Yes. We architect storefronts ranging from focused direct-to-consumer product lines to tiered B2B catalogs with custom pricing rules, bulk ordering, and quote workflows.",
       },
       {
-        question: "Will I be able to add new products and track stock myself?",
+        question: "How do you approach payment, shipping, and inventory integrations?",
         answer:
-          "Yes. Every custom store includes an easy admin panel for adding products, updating prices, managing stock per size/variant, and updating order status.",
+          "We integrate established, PCI-compliant payment providers (such as Stripe and regional gateways) and build tailored product, order, tax, shipping, and inventory management workflows around your operations.",
       },
     ],
     relatedSlugs: ["shopify-development", "custom-website-development", "digital-marketing"],
@@ -259,103 +239,97 @@ export const SERVICES: ServiceItem[] = [
     slug: "shopify-development",
     title: "Shopify Development",
     shortTitle: "Shopify",
-    category: "Shopify Stores",
-    tagline: "Clean Shopify Online Store 2.0 setups, custom themes, and speed fixes.",
+    category: "Commerce Platforms",
+    tagline: "Custom Shopify storefronts, themes, and high-speed store optimization.",
     shortDescription:
-      "Full Shopify store setup, custom Liquid sections, theme customization, and removing slow app bloat.",
+      "End-to-end Shopify store development, custom theme engineering, tailored app integrations, and speed optimization.",
     heroDescription:
-      "We set up and customize Shopify stores with clean Online Store 2.0 sections so your brand looks distinct and your store stays fast on mobile.",
+      "Unlock the full potential of Shopify with custom Liquid themes, tailored storefront features, and lean performance optimization built for growing commerce brands.",
     introduction:
-      "Shopify is a dependable platform for retail brands, but default themes look generic and stacked apps quickly slow down product pages. We build clean Liquid sections and configure your store properly so your team can edit banners and launch drops easily.",
+      "Shopify provides a reliable commerce backbone, but standing out requires more than activating a default theme. Hyvion Technologies builds custom Shopify storefronts and modular Online Store 2.0 sections that give your brand a bespoke look while keeping day-to-day store management effortless for your team.",
     highlights: [
-      "Complete Shopify store setup",
-      "Custom Online Store 2.0 sections",
-      "Theme customization in Liquid",
-      "Speed cleanup & app reduction",
+      "Shopify store development",
+      "Shopify customization",
+      "Theme development",
+      "Store optimization",
     ],
     features: [
       {
-        title: "Full Store Setup & Configuration",
+        title: "Complete Shopify Store Setup & Launch",
         description:
-          "Collections, navigation menus, shipping rates, COD/payment setup, policies, and domain connection handled cleanly.",
+          "From navigation architecture and collection setup to payment, shipping, and tax configuration—prepared cleanly for launch.",
       },
       {
-        title: "Custom Liquid Sections",
+        title: "Custom Online Store 2.0 Theme Development",
         description:
-          "Editable Shopify 2.0 sections, metafield tabs, size guides, and announcement bars built directly into your theme.",
+          "Bespoke Liquid, HTML, CSS, and JavaScript themes with flexible drag-and-drop sections your marketing team can reuse.",
       },
       {
-        title: "Cart & Merchandising Tweaks",
+        title: "Tailored Storefront Customization",
         description:
-          "Slide-out carts, product bundles, cross-sells, and WhatsApp support buttons without heavy third-party widgets.",
+          "Custom product bundlers, slide-out carts, metafield-driven product specs, subscription flows, and thoughtful app integrations.",
       },
       {
-        title: "Speed & Mobile Optimization",
+        title: "Speed & Conversion Optimization",
         description:
-          "Audit installed apps, remove leftover scripts, optimize product images, and speed up mobile page loads.",
+          "Eliminating redundant app bloat, optimizing media loading, and refining mobile product pages for crisp responsiveness.",
       },
     ],
     benefits: [
       {
-        title: "Easy Day-to-Day Editing",
+        title: "Easy Non-Technical Editing",
         description:
-          "Your team can swap banners, add products, and launch sales right from the Shopify theme editor.",
+          "Modular Shopify 2.0 sections empower your team to launch seasonal campaigns and update banners without waiting on developers.",
       },
       {
-        title: "Fewer Monthly App Bills",
+        title: "Lean, Fast Storefront Code",
         description:
-          "Building simple features in native Liquid avoids paying monthly fees for heavy storefront apps.",
+          "Custom-engineered features replace heavy third-party widgets that slow down mobile browsing and hurt conversion.",
       },
       {
-        title: "Consistent Brand Look",
+        title: "Brand-Consistent Shopping Experience",
         description:
-          "Homepage, collections, product pages, and cart drawer share the same fonts, colors, and clean spacing.",
+          "Every touchpoint—from homepage storytelling to cart drawer—reflects your visual identity consistently.",
       },
     ],
     process: [
       {
         step: "01",
-        title: "Store & Catalog Plan",
-        detail: "Map collections, product attributes, required apps, and shipping/payment settings.",
+        title: "Store Audit & Feature Blueprint",
+        detail: "Define catalog structure, metafields, required apps, and custom storefront interactions.",
       },
       {
         step: "02",
-        title: "Theme Layout Design",
-        detail: "Design homepage, collection grid, product page, and mobile cart flow.",
+        title: "Custom Theme UI Design",
+        detail: "Design modular homepage, collection, product, and cart experiences tailored to your brand.",
       },
       {
         step: "03",
-        title: "Liquid Implementation",
-        detail: "Build custom sections, metafields, and responsive styling using Shopify CLI.",
+        title: "Liquid & Section Engineering",
+        detail: "Build clean, responsive theme code with editable Shopify schema controls and lightweight scripts.",
       },
       {
         step: "04",
-        title: "Checkout QA & Handover",
-        detail: "Test orders, check mobile speed, verify SEO tags, and walk your team through editing.",
+        title: "QA, Speed Tuning & Handover",
+        detail: "Validate checkout, mobile responsiveness, SEO metadata, and train your team on managing sections.",
       },
     ],
-    technologies: [
-      "Shopify OS 2.0",
-      "Liquid",
-      "Shopify CLI",
-      "Metafields",
-      "Tailwind CSS",
-    ],
+    technologies: ["Shopify Online Store 2.0", "Liquid", "Shopify CLI", "Storefront API", "Metafields", "Tailwind CSS"],
     faqs: [
       {
-        question: "Should I customize a Shopify theme or build from scratch?",
+        question: "Should we customize an existing Shopify theme or build a custom one?",
         answer:
-          "For most brands, starting from Shopify's clean Dawn foundation and building custom Liquid sections gives the best mix of speed, budget, and unique look.",
+          "It depends on your goals and timeline. We help you decide whether a tailored customization of a clean foundation theme or a fully bespoke Online Store 2.0 theme delivers the best return.",
       },
       {
-        question: "Can you move our existing products to Shopify?",
+        question: "Can you migrate our catalog to Shopify?",
         answer:
-          "Yes. We migrate products, collections, images, and 301 URL redirects so you don't lose existing search traffic.",
+          "Yes. We structure product data, collections, redirects, and URL mappings carefully so your transition to Shopify preserves SEO equity and catalog integrity.",
       },
       {
-        question: "How do you speed up an existing slow Shopify store?",
+        question: "How do you keep Shopify stores fast?",
         answer:
-          "We remove unused apps and orphaned script tags, compress oversized images, lazy-load below-the-fold media, and clean up heavy theme code.",
+          "We minimize unnecessary third-party scripts, use native Shopify image sizing and lazy loading, and write clean, lightweight Liquid and JavaScript.",
       },
     ],
     relatedSlugs: ["ecommerce-development", "seo", "digital-marketing"],
@@ -366,103 +340,96 @@ export const SERVICES: ServiceItem[] = [
     title: "WordPress Development",
     shortTitle: "WordPress",
     category: "CMS & Publishing",
-    tagline: "Fast, secure WordPress and Elementor websites that are easy to edit.",
+    tagline: "Flexible, secure, and high-performing WordPress websites built to last.",
     shortDescription:
-      "Custom WordPress sites, clean Elementor builds, WooCommerce setup, and ongoing updates and backups.",
+      "Custom WordPress websites, Elementor builds, tailored plugin customization, and dependable ongoing website maintenance.",
     heroDescription:
-      "We build clean WordPress and Elementor websites with minimal plugins, proper caching, and locked design styles so your team can publish freely without slowing down the site.",
+      "We build modern, cleanly structured WordPress websites that combine editorial flexibility with strong security, crisp design, and fast loading speeds.",
     introduction:
-      "WordPress is great when your team needs to publish pages and blog posts regularly, but messy page-builder setups quickly get slow and insecure. We keep the plugin stack lean, set up global typography and colors, and configure proper backups and caching.",
+      "WordPress powers a huge portion of the web because of its editorial freedom—but poorly assembled WordPress sites quickly become slow and fragile. Hyvion Technologies approaches WordPress with engineering discipline, delivering custom themes, refined Elementor builds, and proactive maintenance that keep your site reliable.",
     highlights: [
-      "Custom WordPress business sites",
-      "Clean Elementor & ACF builds",
-      "WooCommerce store setup",
-      "Updates, backups & maintenance",
+      "Custom WordPress websites",
+      "Elementor development",
+      "WordPress customization",
+      "Website maintenance",
     ],
     features: [
       {
-        title: "Custom Templates & ACF Fields",
+        title: "Custom WordPress Design & Development",
         description:
-          "Structured post types and clean editing fields for services, portfolios, and blog articles.",
+          "Tailored page templates, custom post types, and structured ACF fields built around your content workflows.",
       },
       {
-        title: "Lightweight Elementor Builds",
+        title: "Clean Elementor Development",
         description:
-          "Global color and font styles with reusable headers, footers, and sections so pages stay consistent.",
+          "Pixel-accurate, lightweight Elementor implementations using global design tokens and reusable templates for easy editing.",
       },
       {
-        title: "Forms, CRM & WooCommerce",
+        title: "WordPress Customization & Integrations",
         description:
-          "Contact forms with spam protection, WhatsApp links, newsletter signups, and WooCommerce store integration.",
+          "Custom functionality, CRM and form integrations, multilingual readiness, and tailored WooCommerce enhancements.",
       },
       {
-        title: "Security & Monthly Maintenance",
+        title: "Proactive Website Maintenance",
         description:
-          "Core and plugin updates, automated off-site backups, caching, and security hardening.",
+          "Scheduled core and plugin updates, backup verification, uptime checks, security hardening, and performance tuning.",
       },
     ],
     benefits: [
       {
-        title: "Edit Content Anytime",
+        title: "Effortless Content Publishing",
         description:
-          "Update copy, swap photos, or publish new articles in minutes without waiting on a developer.",
+          "Publish articles, landing pages, and team updates quickly using an intuitive admin experience tailored to your editors.",
       },
       {
-        title: "Stable & Secure",
+        title: "Hardened Security & Stability",
         description:
-          "Only vetted plugins are installed, reducing conflicts and common WordPress security headaches.",
+          "Carefully vetted plugins, clean code practices, and regular updates protect your site from common WordPress pitfalls.",
       },
       {
-        title: "Built to Load Fast",
+        title: "Fast, SEO-Ready Pages",
         description:
-          "Proper image compression, caching, and clean templates keep your WordPress site responsive on mobile.",
+          "Caching configuration, clean asset loading, and semantic markup help your WordPress site stay competitive in search.",
       },
     ],
     process: [
       {
         step: "01",
-        title: "Content & Plugin Plan",
-        detail: "Define page types, editing needs, and a lean list of required plugins.",
+        title: "Content Model & Plugin Strategy",
+        detail: "Plan custom post types, editorial permissions, and a minimal, vetted plugin stack.",
       },
       {
         step: "02",
-        title: "Global Styles & Templates",
-        detail: "Set up typography, brand colors, header/footer, and key page templates.",
+        title: "Design System & Template Creation",
+        detail: "Establish global typography, brand color tokens, and reusable page layouts.",
       },
       {
         step: "03",
-        title: "Build & Integrations",
-        detail: "Build responsive pages, wire forms and analytics, and optimize images.",
+        title: "WordPress & Elementor Implementation",
+        detail: "Build responsive templates, configure forms and integrations, and optimize media pipelines.",
       },
       {
         step: "04",
-        title: "Security, Caching & Launch",
-        detail: "Set up backups, SSL, caching, and walk your team through managing the admin.",
+        title: "Hardening, Launch & Maintenance",
+        detail: "Configure backups, security headers, caching, and optional ongoing maintenance coverage.",
       },
     ],
-    technologies: [
-      "WordPress",
-      "Elementor Pro",
-      "ACF",
-      "PHP",
-      "WooCommerce",
-      "Caching & Security",
-    ],
+    technologies: ["WordPress", "Elementor Pro", "ACF", "PHP", "WooCommerce", "Performance Caching"],
     faqs: [
       {
         question: "Do you build with Elementor or custom WordPress themes?",
         answer:
-          "Both. Elementor works well when your team wants drag-and-drop page editing; custom block/PHP themes work best when you want minimal code and strict layout control.",
+          "We support both. We recommend Elementor when your marketing team wants visual drag-and-drop flexibility, and custom block/PHP themes when maximum minimalism and bespoke layouts are the priority.",
       },
       {
-        question: "Can you speed up or clean up an existing WordPress site?",
+        question: "Can you fix or modernize an existing slow WordPress website?",
         answer:
-          "Yes. We audit slow plugins, oversized images, and broken layouts to get existing WordPress websites fast and reliable again.",
+          "Yes. We audit bloated plugins, theme bottlenecks, database overhead, and visual inconsistencies to bring existing WordPress sites up to modern standards.",
       },
       {
-        question: "What does monthly WordPress maintenance cover?",
+        question: "What does WordPress website maintenance include?",
         answer:
-          "Routine core/theme/plugin updates, automated backups, uptime checks, basic security monitoring, and small text or layout edits.",
+          "Routine WordPress core, theme, and plugin updates, staging checks before major updates, automated backup verification, security monitoring, and minor content or layout support.",
       },
     ],
     relatedSlugs: ["custom-website-development", "seo", "ecommerce-development"],
@@ -472,103 +439,98 @@ export const SERVICES: ServiceItem[] = [
     slug: "seo",
     title: "Search Engine Optimization (SEO)",
     shortTitle: "SEO",
-    category: "Search & Organic",
-    tagline: "Technical fixes, clean on-page structure, and honest monthly SEO.",
+    category: "Organic Growth",
+    tagline: "Technical precision and content strategy built for sustainable organic visibility.",
     shortDescription:
-      "Technical SEO audits, keyword research, on-page improvements, and monthly Search Console tracking.",
+      "Technical SEO, on-page and off-page optimization, structured keyword research, and long-term organic growth strategy.",
     heroDescription:
-      "We fix the technical issues holding your website back, structure your service and product pages around real customer searches, and report clearly on Search Console progress.",
+      "We help search engines understand, trust, and prioritize your website through clean technical foundations, intent-driven keyword architecture, and ethical authority building.",
     introduction:
-      "Good SEO isn't magic tricks or spammy backlinks. It comes down to making sure Google can crawl and understand your pages cleanly, targeting the terms your customers actually search, and improving content steadily over time.",
+      "Sustainable organic search growth isn't about shortcuts—it's about pairing crawlable technical architecture with genuinely helpful, well-structured content. Hyvion Technologies builds comprehensive SEO roadmaps that align your engineering, content, and authority signals with how real customers search.",
     highlights: [
-      "Technical SEO audits & fixes",
-      "Keyword research by buyer intent",
-      "On-page titles, headings & internal links",
-      "Monthly Search Console reporting",
+      "Technical SEO",
+      "On-page SEO",
+      "Off-page SEO",
+      "Keyword research",
+      "Organic growth strategy",
     ],
     features: [
       {
-        title: "Technical SEO Cleanup",
+        title: "Technical SEO Audits & Implementation",
         description:
-          "Fix broken links, duplicate pages, missing canonicals, sitemap errors, slow mobile speed, and JSON-LD schema.",
+          "Crawlability, indexation control, XML sitemaps, canonical hygiene, Core Web Vitals, structured data (JSON-LD), and clean URL hierarchies.",
       },
       {
-        title: "Practical Keyword Research",
+        title: "Keyword Research & Search Intent Mapping",
         description:
-          "Identify what local and international buyers actually search for your services or products.",
+          "Topic clustering and commercial vs. informational intent analysis so every page targets clear, realistic demand.",
       },
       {
-        title: "On-Page Optimization",
+        title: "On-Page Optimization & Internal Linking",
         description:
-          "Write clear title tags, meta descriptions, single-H1 heading structures, and helpful internal links.",
+          "Metadata architecture, semantic heading hierarchies, content structure refinement, and strategic internal link pathways.",
       },
       {
-        title: "Local & Off-Page Signals",
+        title: "Off-Page SEO & Authority Strategy",
         description:
-          "Google Business Profile optimization, consistent business citations, and link-worthy content guidance.",
+          "Ethical digital PR guidance, brand citation consistency, and link-worthy content assets that build lasting domain trust.",
       },
     ],
     benefits: [
       {
-        title: "Steady Organic Leads",
+        title: "Compounding Organic Discovery",
         description:
-          "Unlike ads that stop the day you pause spend, well-ranked service and product pages keep bringing visitors.",
+          "Unlike temporary ad bursts, well-structured technical and content SEO continues bringing qualified visitors month after month.",
       },
       {
-        title: "Better Site Usability",
+        title: "Better User Experience Overall",
         description:
-          "Faster loads, clearer headings, and fixed broken links make your site easier for real visitors too.",
+          "Faster pages, clearer headings, and logical navigation improve both search visibility and visitor engagement.",
       },
       {
-        title: "Plain-English Reports",
+        title: "Transparent Reporting & Priorities",
         description:
-          "Monthly updates showing real clicks, impressions, indexed pages, and next month's action items.",
+          "Clear action plans focused on measurable indexation, ranking visibility, and organic inquiry trends—never vanity jargon.",
       },
     ],
     process: [
       {
         step: "01",
-        title: "Technical & Site Audit",
-        detail: "Check crawl errors, Search Console issues, mobile speed, and metadata gaps.",
+        title: "Technical & Competitive Audit",
+        detail: "Inspect site health, crawl errors, page speed, metadata gaps, and search landscape.",
       },
       {
         step: "02",
-        title: "Keyword Mapping",
-        detail: "Assign clear search topics to existing pages and spot missing high-intent pages.",
+        title: "Keyword & Content Architecture",
+        detail: "Map high-intent search topics to existing pages and new strategic landing/blog opportunities.",
       },
       {
         step: "03",
-        title: "On-Page & Schema Fixes",
-        detail: "Update metadata, headings, schema markup, internal links, and page copy.",
+        title: "Technical & On-Page Execution",
+        detail: "Resolve technical issues, implement schema markup, and refine copy, headings, and internal links.",
       },
       {
         step: "04",
-        title: "Monthly Tracking",
-        detail: "Review Search Console & GA4 numbers each month and keep improving top pages.",
+        title: "Measurement & Continuous Iteration",
+        detail: "Track Search Console and analytics trends to refine content and capture emerging opportunities.",
       },
     ],
-    technologies: [
-      "Google Search Console",
-      "GA4",
-      "JSON-LD Schema",
-      "Core Web Vitals",
-      "Technical Audits",
-    ],
+    technologies: ["Google Search Console", "GA4", "Schema.org JSON-LD", "Core Web Vitals", "Technical Crawl Audits"],
     faqs: [
       {
         question: "Do you guarantee #1 rankings on Google?",
         answer:
-          "No honest agency can guarantee a specific Google rank. We commit to clean technical fixes, well-structured pages, and transparent monthly reporting that steadily builds organic traffic.",
+          "No ethical SEO partner can guarantee a specific ranking position because search algorithms are controlled by search engines. We commit to transparent, best-practice technical, content, and authority work that steadily strengthens your organic visibility.",
       },
       {
-        question: "How long does SEO take to show results?",
+        question: "How long does SEO typically take to show momentum?",
         answer:
-          "Technical fixes and indexing improvements show up within weeks. Competitive keyword rankings typically build over 3 to 6 months of consistent work.",
+          "Technical fixes and on-page improvements can improve crawl health quickly, while competitive organic ranking growth generally compounds over several months of consistent execution.",
       },
       {
-        question: "Can you include SEO while building our new website?",
+        question: "Can SEO be integrated directly into a new website build?",
         answer:
-          "Yes, and that is the best time to do it. Setting up clean URLs, redirects, speed, and schema during the build saves rework later.",
+          "Yes—and that is the ideal time. Building clean URL structures, semantic markup, fast performance, and redirect maps during development prevents costly rework later.",
       },
     ],
     relatedSlugs: ["digital-marketing", "custom-website-development", "wordpress-development"],
@@ -578,103 +540,97 @@ export const SERVICES: ServiceItem[] = [
     slug: "digital-marketing",
     title: "Digital Marketing",
     shortTitle: "Digital Marketing",
-    category: "Paid & Social",
-    tagline: "Focused social media management, paid ads, and landing pages that convert.",
+    category: "Brand & Demand",
+    tagline: "Connected campaigns, social storytelling, and paid acquisition aligned with real business goals.",
     shortDescription:
-      "Social media management, Meta and Google Ads setup, conversion tracking, and dedicated campaign landing pages.",
+      "Full-funnel digital marketing strategy, social media marketing, targeted paid advertising, and measurable online brand growth.",
     heroDescription:
-      "We manage social channels, run targeted Meta and Google ad campaigns, and set up accurate conversion tracking so you know what your ad budget is producing.",
+      "We combine creative positioning with disciplined campaign management to help your brand reach the right audience, earn attention, and turn interest into lasting demand.",
     introduction:
-      "Even a fast website needs steady traffic to grow. Because we build websites and run campaigns under the same roof, your ads, landing pages, WhatsApp links, and conversion pixels actually line up properly.",
+      "A great website or product still needs consistent visibility to thrive. Hyvion Technologies builds cohesive digital marketing systems that connect brand messaging, social media presence, paid advertising, and landing page optimization—ensuring every channel reinforces the rest.",
     highlights: [
-      "Social media management",
-      "Meta (Facebook/Instagram) & Google Ads",
-      "Pixel & conversion tracking setup",
-      "Campaign landing page alignment",
+      "Digital marketing strategy",
+      "Social media marketing",
+      "Paid advertising",
+      "Online brand growth",
     ],
     features: [
       {
-        title: "Campaign Planning & Setup",
+        title: "Digital Marketing Strategy & Funnel Planning",
         description:
-          "Clear audience targeting, offer angles, and monthly campaign plans built around your actual budget.",
+          "Audience segmentation, channel selection, messaging frameworks, and campaign roadmaps tailored to your growth stage.",
       },
       {
-        title: "Social Media Management",
+        title: "Social Media Marketing & Brand Presence",
         description:
-          "Consistent posting calendars, branded post designs, and clear messaging across Instagram, Facebook, and LinkedIn.",
+          "Consistent visual direction, content calendars, community engagement frameworks, and platform-native creative.",
       },
       {
-        title: "Paid Advertising",
+        title: "Paid Advertising Management",
         description:
-          "Search and social ad campaigns structured for leads or online sales, with regular creative testing and budget checks.",
+          "Structured search and social ad campaigns with clear targeting, creative testing, landing page alignment, and budget discipline.",
       },
       {
-        title: "Tracking & Clear Reporting",
+        title: "Analytics, Attribution & Optimization",
         description:
-          "Set up Meta Pixel, Conversions API, and GA4 events so you see cost per lead or order, not just vanity likes.",
+          "Conversion tracking setup and ongoing campaign refinement focused on qualified leads and sustainable acquisition.",
       },
     ],
     benefits: [
       {
-        title: "Ads & Website Work Together",
+        title: "Unified Brand & Performance",
         description:
-          "We fix landing page friction and tracking directly instead of blaming the web developer.",
+          "Your ads, social channels, and website speak with one consistent voice, building recognition and trust.",
       },
       {
-        title: "Disciplined Ad Spend",
+        title: "Disciplined Budget Allocation",
         description:
-          "Pause what isn't converting and put budget toward audiences and creatives bringing real inquiries.",
+          "Structured testing and conversion tracking help focus spend on messages and audiences that genuinely respond.",
       },
       {
-        title: "Consistent Brand Presence",
+        title: "Seamless Web + Marketing Alignment",
         description:
-          "Your social profiles, ads, and website look and sound like the same reliable company.",
+          "Because we also engineer websites and storefronts, we optimize landing pages and tracking alongside your campaigns.",
       },
     ],
     process: [
       {
         step: "01",
-        title: "Offer & Audience Review",
-        detail: "Clarify your target buyers, budget, and which channels make the most sense.",
+        title: "Audience & Channel Discovery",
+        detail: "Define ideal customer profiles, value propositions, offers, and highest-leverage channels.",
       },
       {
         step: "02",
-        title: "Tracking & Creative Prep",
-        detail: "Verify pixels/analytics, prepare ad creatives, and check landing page speed.",
+        title: "Campaign Architecture & Creative",
+        detail: "Produce messaging angles, visual assets, content calendars, and conversion-focused landing pages.",
       },
       {
         step: "03",
-        title: "Campaign Launch",
-        detail: "Launch initial test sets with controlled daily budgets and clear conversion goals.",
+        title: "Launch & Conversion Tracking",
+        detail: "Deploy campaigns with verified analytics events, pixel configuration, and clear KPI baselines.",
       },
       {
         step: "04",
-        title: "Weekly Tuning & Reports",
-        detail: "Review lead/order costs, adjust targeting and creatives, and share plain reports.",
+        title: "Testing, Reporting & Scaling",
+        detail: "Review performance transparently, iterate on creative and targeting, and scale winning channels.",
       },
     ],
-    technologies: [
-      "Google Ads",
-      "Meta Ads",
-      "LinkedIn Ads",
-      "GA4 & Tag Manager",
-      "Meta Conversions API",
-    ],
+    technologies: ["Google Ads", "Meta Ads", "LinkedIn Campaign Manager", "GA4 & Tag Manager", "Conversion Tracking"],
     faqs: [
       {
-        question: "Does your monthly fee include ad spend?",
+        question: "Do you handle both organic social media and paid advertising?",
         answer:
-          "No. You pay Meta or Google directly from your own ad account so ad spend stays 100% transparent, while our monthly retainer covers strategy, creatives, management, and reporting.",
+          "Yes. We can manage a combined growth program or focus specifically on paid acquisition, social media strategy, or campaign landing pages depending on your priorities.",
       },
       {
-        question: "How do you measure whether campaigns are working?",
+        question: "How do you measure marketing performance?",
         answer:
-          "We track real actions like form inquiries, WhatsApp clicks, and completed store orders rather than vanity reach alone.",
+          "We configure clean conversion tracking (inquiries, sign-ups, purchases) and report on meaningful pipeline and engagement metrics rather than vanity impressions alone.",
       },
       {
-        question: "Can you build dedicated landing pages for our ads?",
+        question: "Can you design custom landing pages for our ad campaigns?",
         answer:
-          "Yes. Sending ad clicks to a fast, focused landing page tailored to that offer almost always converts better than sending traffic to a generic homepage.",
+          "Yes. Pairing paid campaigns with fast, message-matched landing pages is one of the highest-impact ways to improve conversion efficiency.",
       },
     ],
     relatedSlugs: ["seo", "ecommerce-development", "custom-website-development"],

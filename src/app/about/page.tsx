@@ -1,79 +1,69 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Compass,
-  KeyRound,
-  LifeBuoy,
-  MessageSquare,
-  Palette,
-  ShieldCheck,
-  Smartphone,
-  Target,
-  Wrench,
-} from "lucide-react";
-import { HeroSlideIn, ImageReveal, Reveal } from "@/components/MotionPrimitives";
-import { TechLogoBadge } from "@/components/BrandIcons";
+import { ArrowRight } from "lucide-react";
+import { ImageReveal, Reveal, TextReveal } from "@/components/MotionPrimitives";
 import { CTASection } from "@/components/CTASection";
 import { SITE_CONFIG, WHY_CHOOSE_ITEMS } from "@/data/site";
 
+const PAGE_TITLE = "About Us";
+const PAGE_DESCRIPTION =
+  "Learn about Hyvion Technologies—our story, leadership, mission, vision, values, and remote engineering team in Lahore, Pakistan.";
+
 export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "Learn about Hyvion Technologies—our Lahore-based remote team, founder Muhammad Zain Shabbir, mission, values, and technology approach.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: "/about" },
   openGraph: {
-    title: `About Us | ${SITE_CONFIG.name}`,
-    description:
-      "Learn about Hyvion Technologies—our story, leadership, mission, values, and technology approach.",
+    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_CONFIG.url}/about`,
   },
   twitter: {
-    title: `About Us | ${SITE_CONFIG.name}`,
-    description:
-      "Learn about Hyvion Technologies—our story, leadership, mission, values, and technology approach.",
+    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
+    description: PAGE_DESCRIPTION,
   },
 };
 
 const VALUES = [
   {
-    icon: ShieldCheck,
-    title: "Clean Craft Over Shortcuts",
+    number: "01",
+    title: "Craft Over Shortcuts",
     description:
-      "We pay attention to layout, typography, clean code, and SEO fundamentals rather than shipping rushed templates.",
+      "We take care with layout, typography, code structure, and SEO fundamentals rather than shipping rushed templates.",
   },
   {
-    icon: MessageSquare,
+    number: "02",
     title: "Clear Communication",
     description:
-      "We give honest estimates, explain technical choices in plain language, and share real staging links each week.",
+      "We give honest estimates, explain technical trade-offs in plain language, and keep scope and timelines transparent.",
   },
   {
-    icon: Wrench,
-    title: "Practical Stack Choices",
+    number: "03",
+    title: "Practical Engineering",
     description:
-      "We pick tools that fit your team's workflow and stay easy to edit and maintain years after launch.",
+      "We select tools that fit your team's real workflow and remain easy to maintain years after launch.",
   },
   {
-    icon: LifeBuoy,
-    title: "Support After Launch",
+    number: "04",
+    title: "Accountability After Launch",
     description:
-      "Responsive testing, accessibility checks, security headers, and reliable support after launch come standard.",
+      "Testing, accessibility, security headers, and reliable ongoing support are standard parts of how we work.",
   },
 ];
 
 const TECH_PILLARS = [
   {
     area: "Web Applications & Frontends",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "Three.js"],
   },
   {
     area: "Commerce & Content Platforms",
-    stack: ["Custom E-commerce", "Stripe & JazzCash", "Shopify", "WordPress", "Elementor", "WooCommerce"],
+    stack: ["Custom E-commerce Stores", "Stripe & Payment APIs", "Shopify OS 2.0", "WordPress", "Elementor"],
   },
   {
     area: "Search & Digital Marketing",
-    stack: ["Google Search Console", "GA4", "Meta Ads", "Google Ads", "Schema JSON-LD"],
+    stack: ["Technical SEO", "Schema JSON-LD", "Core Web Vitals", "GA4", "Paid Acquisition"],
   },
 ];
 
@@ -83,7 +73,12 @@ export default function AboutPage() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
-      { "@type": "ListItem", position: 2, name: "About", item: `${SITE_CONFIG.url}/about` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "About Us",
+        item: `${SITE_CONFIG.url}/about`,
+      },
     ],
   };
 
@@ -96,17 +91,19 @@ export default function AboutPage() {
       {/* Hero Banner */}
       <section className="relative bg-navy-mesh pt-32 pb-20 sm:pt-40 sm:pb-24 text-white border-b border-[#8EDBFF]/15">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <HeroSlideIn className="max-w-3xl space-y-5">
+          <Reveal className="max-w-3xl space-y-5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8EDBFF]">
               About Hyvion Technologies
             </p>
-            <h1 className="text-3xl font-semibold sm:text-5xl leading-[1.12]">
-              A Small, Focused Team Building Fast Websites and Online Stores
-            </h1>
+            <TextReveal delay={0.05}>
+              <h1 className="text-3xl font-semibold sm:text-5xl leading-[1.12]">
+                A Focused Agency Built Around Clear Design and Dependable Code
+              </h1>
+            </TextReveal>
             <p className="text-base sm:text-lg leading-relaxed text-[#8EDBFF]/85">
-              We operate remotely from Lahore, Pakistan, helping local and international businesses launch clean websites, stores, and practical SEO without bloated agency overhead.
+              Hyvion Technologies is a software development and digital agency helping businesses build reliable websites, online stores, and practical growth channels under one roof.
             </p>
-          </HeroSlideIn>
+          </Reveal>
         </div>
       </section>
 
@@ -125,11 +122,31 @@ export default function AboutPage() {
 
             <div className="lg:col-span-7 space-y-5 text-base leading-relaxed text-[#06162D]/80">
               <p>
-                Many businesses split their website work across separate freelancers: one person designs mockups, another builds the site, and someone else tries to fix SEO months later. Things slip through the cracks and every change takes weeks.
+                Many businesses end up splitting their digital work across separate vendors—one team to design pages, another to build or maintain the website, and a third to manage SEO or campaigns. That handoff creates friction, inconsistent quality, and slow turnaround.
               </p>
               <p>
-                We started Hyvion Technologies to keep design, code, and search under one roof. You deal directly with the team building your site from kickoff to launch and ongoing support.
+                Hyvion Technologies was founded to keep those disciplines connected. Guided by our motto—<strong className="font-semibold text-[#06162D]">Innovate. Connect. Grow.</strong>—we align interface design, clean development, and search visibility from the first planning call through long-term support.
               </p>
+              <div className="grid gap-6 sm:grid-cols-3 border-t border-[#06162D]/12 pt-6 mt-6">
+                <div>
+                  <p className="font-display text-base font-semibold text-[#06162D]">Innovate</p>
+                  <p className="mt-1 text-sm text-[#06162D]/70">
+                    Clean architecture and thoughtful UI tailored to your business.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-display text-base font-semibold text-[#06162D]">Connect</p>
+                  <p className="mt-1 text-sm text-[#06162D]/70">
+                    Clear websites and storefronts built around real customer journeys.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-display text-base font-semibold text-[#06162D]">Grow</p>
+                  <p className="mt-1 text-sm text-[#06162D]/70">
+                    Technical SEO and digital marketing grounded in measurable activity.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -145,8 +162,9 @@ export default function AboutPage() {
                 <div className="relative overflow-hidden rounded-2xl border border-[#8EDBFF]/25 bg-[#0B2242] aspect-[4/5]">
                   <Image
                     src={SITE_CONFIG.founder.image}
-                    alt={`${SITE_CONFIG.founder.name}, ${SITE_CONFIG.founder.role} of ${SITE_CONFIG.name}`}
+                    alt={`${SITE_CONFIG.founder.name} — ${SITE_CONFIG.founder.role} of ${SITE_CONFIG.name}`}
                     fill
+                    loading="lazy"
                     sizes="(max-width: 1024px) 340px, 380px"
                     className="object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                   />
@@ -198,28 +216,26 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 md:grid-cols-2 md:divide-x md:divide-[#06162D]/12">
             <div className="space-y-4 md:pr-10">
-              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#0B5FC7]">
-                <Target className="h-4 w-4" aria-hidden="true" />
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#168BFF]">
                 Our Mission
-              </div>
+              </p>
               <h2 className="text-2xl sm:text-3xl font-semibold text-[#06162D]">
-                Build Websites That Actually Bring In Business
+                Build Digital Products That Serve Real Business Goals
               </h2>
               <p className="text-base leading-relaxed text-[#06162D]/78">
-                Deliver clean websites, reliable online stores, and practical SEO that build customer trust and stay easy to manage as your business grows.
+                To deliver thoughtfully designed websites, online stores, and search strategies that strengthen brand credibility, simplify customer journeys, and stay dependable as businesses grow.
               </p>
             </div>
 
             <div className="space-y-4 md:pl-10">
-              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#0B5FC7]">
-                <Compass className="h-4 w-4" aria-hidden="true" />
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#168BFF]">
                 Our Vision
-              </div>
+              </p>
               <h2 className="text-2xl sm:text-3xl font-semibold text-[#06162D]">
-                Be the Web Team Clients Keep Coming Back To
+                A Trusted Long-Term Partner for Modern Organizations
               </h2>
               <p className="text-base leading-relaxed text-[#06162D]/78">
-                Stay a dependable remote partner known for straightforward pricing, clean code, and honest post-launch support.
+                To be known as a dependable technology partner—recognized for clean software engineering, transparent collaboration, and digital work that ages well.
               </p>
             </div>
           </div>
@@ -239,18 +255,13 @@ export default function AboutPage() {
           </div>
 
           <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {VALUES.map((val) => {
-              const Icon = val.icon;
-              return (
-                <div key={val.title} className="border-t border-[#06162D]/15 pt-5 space-y-2.5">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#E6F7FF] text-[#0B5FC7]">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <h3 className="text-lg font-semibold text-[#06162D]">{val.title}</h3>
-                  <p className="text-sm leading-relaxed text-[#06162D]/75">{val.description}</p>
-                </div>
-              );
-            })}
+            {VALUES.map((val) => (
+              <div key={val.title} className="border-t border-[#06162D]/15 pt-5 space-y-2.5">
+                <span className="font-mono text-xs font-semibold text-[#168BFF]">{val.number}</span>
+                <h3 className="text-lg font-semibold text-[#06162D]">{val.title}</h3>
+                <p className="text-sm leading-relaxed text-[#06162D]/75">{val.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -278,7 +289,12 @@ export default function AboutPage() {
                   </h3>
                   <div className="sm:col-span-7 flex flex-wrap gap-2">
                     {pillar.stack.map((tech) => (
-                      <TechLogoBadge key={tech} name={tech} />
+                      <span
+                        key={tech}
+                        className="rounded-md bg-white border border-[#06162D]/12 px-2.5 py-1 text-xs font-medium text-[#06162D]"
+                      >
+                        {tech}
+                      </span>
                     ))}
                   </div>
                 </div>
@@ -305,22 +321,12 @@ export default function AboutPage() {
               </Link>
             </div>
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {WHY_CHOOSE_ITEMS.map((item, idx) => {
-                const Icon =
-                  [MessageSquare, Wrench, Palette, Smartphone, KeyRound, LifeBuoy][idx] ??
-                  MessageSquare;
-                return (
-                  <div key={item.id} className="space-y-2">
-                    <div className="flex items-center gap-2.5">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white border border-[#168BFF]/20 text-[#0B5FC7]">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <h3 className="text-base font-semibold text-[#06162D]">{item.title}</h3>
-                    </div>
-                    <p className="text-sm leading-relaxed text-[#06162D]/75">{item.description}</p>
-                  </div>
-                );
-              })}
+              {WHY_CHOOSE_ITEMS.map((item) => (
+                <div key={item.id} className="space-y-2">
+                  <h3 className="text-base font-semibold text-[#06162D]">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-[#06162D]/75">{item.description}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

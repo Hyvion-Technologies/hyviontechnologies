@@ -1,24 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
+import { HeroVisualStage } from "@/components/HeroVisualStage";
+import { ClientErrorBoundary } from "@/components/ClientErrorBoundary";
 import {
-  ArrowRight,
-  CalendarCheck,
-  Check,
-  Code2,
-  Headphones,
-  KeyRound,
-  LifeBuoy,
-  MessageSquare,
-  Palette,
-  Search,
-  SearchCheck,
-  ShoppingBag,
-  Smartphone,
-  Wrench,
-} from "lucide-react";
-import { HeroBannerSlider } from "@/components/HeroBannerSlider";
-import {
+  HeroSlideIn,
   Reveal,
   StaggerContainer,
   StaggerItem,
@@ -31,18 +18,18 @@ import { HomePortfolioShowcase } from "@/components/HomePortfolioShowcase";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { CTASection } from "@/components/CTASection";
 import { SERVICES } from "@/data/services";
-import { GENERAL_FAQS, buildFaqJsonLd } from "@/data/faq";
+import { GENERAL_FAQS } from "@/data/faq";
 import {
-  CLIENT_TESTIMONIALS,
   PROOF_STRIP_ITEMS,
   SHOW_TESTIMONIALS,
   SITE_CONFIG,
+  VERIFIED_TESTIMONIALS,
   WHY_CHOOSE_ITEMS,
 } from "@/data/site";
 
 const HOME_TITLE = "Hyvion Technologies | Custom Websites, Shopify & SEO Agency";
 const HOME_DESCRIPTION =
-  "Hyvion Technologies builds custom-coded websites, e-commerce stores, Shopify and WordPress sites, and runs technical SEO and digital marketing from one coordinated team.";
+  "Custom-coded Next.js websites, e-commerce stores, Shopify and WordPress builds, and technical SEO from one coordinated team in Lahore, Pakistan.";
 
 export const metadata: Metadata = {
   title: {
@@ -58,17 +45,38 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: HOME_TITLE,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
+    images: ["/og-image.png"],
   },
 };
 
 export default function HomePage() {
   const [webDev, ecommerce, shopify, wordpress, seo, marketing] = SERVICES;
-  const faqJsonLd = buildFaqJsonLd(GENERAL_FAQS);
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: GENERAL_FAQS.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
 
   return (
     <>
@@ -77,62 +85,98 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      {/* HERO BANNER SLIDER */}
-      <HeroBannerSlider />
+      {/* HERO SECTION */}
+      <section className="relative overflow-hidden bg-navy-mesh pt-28 pb-20 sm:pt-36 sm:pb-28 text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-70"
+        />
 
-      {/* HONEST GUARANTEES STRIP */}
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
+            <HeroSlideIn className="lg:col-span-7 min-w-0 space-y-6">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8EDBFF]">
+                {SITE_CONFIG.name} — {SITE_CONFIG.tagline}
+              </p>
+
+              <h1 className="text-[clamp(2.15rem,3.3vw+0.6rem,3.85rem)] font-semibold tracking-tight text-white leading-[1.06] break-words">
+                Custom Websites &amp; Stores{" "}
+                <span className="text-[#8EDBFF]">Built to Rank and Convert</span>
+              </h1>
+
+              <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[#8EDBFF]/85">
+                Hand-coded Next.js sites, bespoke e-commerce, Shopify, WordPress, and SEO from one team—fast on mobile, clean in search, and built for inquiries.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                <Link
+                  href="/pricing"
+                  className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#0F6FE0] px-7 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#00D9FF] hover:text-[#06162D] hover:-translate-y-0.5 active:scale-[0.98]"
+                >
+                  Start Your Project
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  href="/contact#project-inquiry"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#8EDBFF]/35 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:border-[#8EDBFF] hover:bg-white/5 hover:-translate-y-0.5 active:scale-[0.98]"
+                >
+                  Get a Quote
+                </Link>
+              </div>
+            </HeroSlideIn>
+
+            <div className="lg:col-span-5 min-w-0">
+              <HeroVisualStage />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* HONEST GUARANTEES / PROOF STRIP */}
       <section
-        aria-label="Agency Guarantees"
+        aria-label="Delivery Standards"
         className="bg-[#06162D] border-y border-[#8EDBFF]/15 text-white"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <StaggerContainer
-            staggerDelay={0.07}
+            staggerDelay={0.06}
             className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#8EDBFF]/12"
           >
-            {PROOF_STRIP_ITEMS.map((item, idx) => {
-              const Icon = [Smartphone, SearchCheck, CalendarCheck, Headphones][idx] ?? Smartphone;
-              return (
-                <StaggerItem
-                  key={item.value}
-                  className={`py-5 sm:py-6 flex items-start gap-3 ${
-                    idx % 2 === 0 ? "pr-4 lg:pr-6" : "pl-4 lg:pl-6"
-                  } ${idx > 0 ? "lg:px-6" : "lg:pl-0"}`}
-                >
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#8EDBFF]/20 bg-[#0B2242] text-[#00D9FF]">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-display text-sm sm:text-base font-semibold text-white">
-                      {item.value}
-                    </p>
-                    <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#8EDBFF]/75">
-                      {item.label}
-                    </p>
-                  </div>
-                </StaggerItem>
-              );
-            })}
+            {PROOF_STRIP_ITEMS.map((item, idx) => (
+              <StaggerItem
+                key={item.value}
+                className={`py-5 sm:py-6 ${
+                  idx % 2 === 0 ? "pr-4 lg:pr-6" : "pl-4 lg:pl-6"
+                } ${idx > 0 ? "lg:px-6" : "lg:pl-0"}`}
+              >
+                <p className="font-display text-sm sm:text-base font-semibold text-white">
+                  {item.value}
+                </p>
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#8EDBFF]/75">
+                  {item.label}
+                </p>
+              </StaggerItem>
+            ))}
           </StaggerContainer>
         </div>
       </section>
 
-      {/* TRUSTED TECH STACK MONOCHROME SVG STRIP */}
+      {/* TRUSTED TECH STACK LOGO STRIP */}
       <TechStackStrip />
 
-      {/* TRUST / INTRODUCTION SECTION */}
+      {/* ABOUT / CORE DISCIPLINES */}
       <section className="bg-white py-20 sm:py-28 border-b border-[#06162D]/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-14 lg:grid-cols-12 items-start">
             <Reveal className="lg:col-span-6 space-y-6">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5FC7]">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
                 About Hyvion
               </p>
               <h2 className="text-3xl font-semibold text-[#06162D] sm:text-4xl leading-[1.16]">
-                One Team for Design, Code &amp; Search
+                Your Technology Partner for Digital Growth
               </h2>
-              <p className="text-base leading-relaxed text-[#06162D]/82">
-                When one small team handles your layout, development, and technical SEO, pages load faster, updates stay simple, and you don&apos;t get stuck coordinating three separate vendors.
+              <p className="text-base leading-relaxed text-[#06162D]/80">
+                When design, engineering, and search optimization are handled together by one coordinated team, your website stays faster, cleaner to manage, and aligned with how customers evaluate your business.
               </p>
 
               {/* Founder Attribution */}
@@ -143,6 +187,7 @@ export default function HomePage() {
                       src={SITE_CONFIG.founder.image}
                       alt={`${SITE_CONFIG.founder.name}, ${SITE_CONFIG.founder.role} at ${SITE_CONFIG.name}`}
                       fill
+                      loading="lazy"
                       sizes="48px"
                       className="object-cover object-top"
                     />
@@ -151,14 +196,14 @@ export default function HomePage() {
                     <p className="text-sm font-semibold text-[#06162D]">
                       {SITE_CONFIG.founder.name}
                     </p>
-                    <p className="text-xs text-[#06162D]/70">
+                    <p className="text-xs text-[#06162D]/68">
                       {SITE_CONFIG.founder.role}, {SITE_CONFIG.name}
                     </p>
                   </div>
                 </div>
                 <Link
                   href="/about"
-                  className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5FC7] hover:text-[#06162D] transition-colors"
+                  className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5CC2] hover:text-[#06162D] transition-colors"
                 >
                   About our agency
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -166,46 +211,44 @@ export default function HomePage() {
               </div>
             </Reveal>
 
-            {/* Core Disciplines Index with icons */}
             <StaggerContainer className="lg:col-span-6 lg:pl-8 border-t border-[#06162D]/15 divide-y divide-[#06162D]/12">
               {[
                 {
-                  icon: Code2,
+                  num: "01",
                   title: "Custom Websites & Web Applications",
                   detail:
-                    "Company websites, landing pages, and custom web tools built with Next.js, React, and TypeScript.",
+                    "Business websites, corporate platforms, and bespoke web tools built with clean, responsive code.",
                 },
                 {
-                  icon: ShoppingBag,
-                  title: "Online Stores, Shopify & WordPress",
+                  num: "02",
+                  title: "Custom E-commerce Stores, Shopify & WordPress",
                   detail:
-                    "Custom e-commerce stores with inventory and COD/card checkout, plus clean Shopify 2.0 and WordPress builds.",
+                    "Bespoke e-commerce stores engineered from scratch alongside Shopify 2.0 themes and WordPress builds.",
                 },
                 {
-                  icon: Search,
-                  title: "Search Engine Optimization & Paid Ads",
+                  num: "03",
+                  title: "Search Engine Optimization & Digital Marketing",
                   detail:
-                    "Technical SEO fixes, on-page structure, Search Console reporting, social media, and paid campaigns.",
+                    "Technical SEO foundations, on-page structure, social media, and targeted paid acquisition.",
                 },
-              ].map((row) => {
-                const Icon = row.icon;
-                return (
-                  <StaggerItem
-                    key={row.title}
-                    className="py-6 flex items-start gap-4 transition-transform duration-200 hover:translate-x-1"
-                  >
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#168BFF]/25 bg-[#E6F7FF] text-[#0B5FC7]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h3 className="text-lg font-semibold text-[#06162D]">{row.title}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#06162D]/78">
-                        {row.detail}
-                      </p>
-                    </div>
-                  </StaggerItem>
-                );
-              })}
+              ].map((row) => (
+                <StaggerItem
+                  key={row.num}
+                  className="py-6 flex items-start gap-5 transition-transform duration-200 hover:translate-x-1"
+                >
+                  <span className="font-mono text-xs font-semibold text-[#0B5CC2] pt-1">
+                    {row.num}
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-semibold text-[#06162D]">
+                      {row.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#06162D]/75">
+                      {row.detail}
+                    </p>
+                  </div>
+                </StaggerItem>
+              ))}
             </StaggerContainer>
           </div>
         </div>
@@ -216,27 +259,27 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5FC7]">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
                 Services
               </p>
               <TextReveal>
                 <h2 className="mt-3 text-3xl font-semibold text-[#06162D] sm:text-4xl leading-[1.15]">
-                  What We Build
+                  Digital Solutions That Move Businesses Forward
                 </h2>
               </TextReveal>
             </div>
-            <div className="flex flex-wrap items-center gap-6">
+            <div className="flex flex-wrap items-center gap-5">
               <Link
                 href="/pricing"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5FC7] hover:text-[#06162D] transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5CC2] hover:text-[#06162D] transition-colors"
               >
-                View Pricing
+                Compare pricing
               </Link>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#06162D] hover:text-[#0B5FC7] transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#06162D] hover:text-[#0B5CC2] transition-colors"
               >
-                All Services
+                View all services
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -253,14 +296,16 @@ export default function HomePage() {
                         variant={webDev.visualVariant}
                         className="bg-[#0B2242] border-[#8EDBFF]/25 text-[#00D9FF]"
                       />
-                      <h3 className="text-2xl font-semibold text-white">{webDev.title}</h3>
-                      <p className="text-sm leading-relaxed text-[#E6F7FF]/82">
+                      <h3 className="text-2xl font-semibold text-white">
+                        {webDev.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-[#8EDBFF]/85">
                         {webDev.shortDescription}
                       </p>
                       <ul className="space-y-1.5 text-xs text-[#8EDBFF]">
                         {webDev.highlights.map((h) => (
                           <li key={h} className="flex items-center gap-2">
-                            <Check className="h-3.5 w-3.5 text-[#00D9FF] shrink-0" />
+                            <Check className="h-3.5 w-3.5 text-[#00D9FF]" />
                             <span>{h}</span>
                           </li>
                         ))}
@@ -271,7 +316,9 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div className="pt-4 border-t border-[#8EDBFF]/15 flex flex-wrap items-center justify-between gap-3">
-                    <span className="font-mono text-xs text-[#8EDBFF]/75">{webDev.category}</span>
+                    <span className="font-mono text-xs text-[#8EDBFF]/75">
+                      {webDev.category}
+                    </span>
                     <Link
                       href={`/services/${webDev.slug}`}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#8EDBFF] hover:text-white transition-colors"
@@ -283,23 +330,25 @@ export default function HomePage() {
                 </div>
               </Reveal>
 
-              <Reveal delay={0.1} className="lg:col-span-5">
+              <Reveal delay={0.08} className="lg:col-span-5">
                 <div className="h-full rounded-2xl bg-white p-7 sm:p-8 border border-[#06162D]/10 glow-border-hover flex flex-col justify-between gap-6">
                   <div className="space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <ServiceIconBadge variant={ecommerce.visualVariant} />
                       <span className="font-mono text-xs text-[#06162D]/65">
                         {ecommerce.category}
                       </span>
                     </div>
-                    <h3 className="text-2xl font-semibold text-[#06162D]">{ecommerce.title}</h3>
+                    <h3 className="text-2xl font-semibold text-[#06162D]">
+                      {ecommerce.title}
+                    </h3>
                     <p className="text-sm leading-relaxed text-[#06162D]/78">
                       {ecommerce.shortDescription}
                     </p>
                     <ul className="grid grid-cols-1 gap-1.5 pt-1 text-xs text-[#06162D]/82">
                       {ecommerce.highlights.map((h) => (
                         <li key={h} className="flex items-center gap-2">
-                          <Check className="h-3.5 w-3.5 text-[#0B5FC7] shrink-0" />
+                          <Check className="h-3.5 w-3.5 text-[#0B5CC2]" />
                           <span>{h}</span>
                         </li>
                       ))}
@@ -308,7 +357,7 @@ export default function HomePage() {
                   <div className="pt-4 border-t border-[#06162D]/10">
                     <Link
                       href={`/services/${ecommerce.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5FC7] hover:text-[#06162D] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5CC2] hover:text-[#06162D] transition-colors"
                     >
                       Explore Service
                       <ArrowRight className="h-4 w-4" />
@@ -318,7 +367,7 @@ export default function HomePage() {
               </Reveal>
             </div>
 
-            {/* Row 2: Ruled Editorial Directory for Shopify, WordPress, SEO, Digital Marketing */}
+            {/* Row 2: Ruled Editorial Directory */}
             <StaggerContainer className="rounded-2xl bg-white border border-[#06162D]/10 divide-y divide-[#06162D]/10">
               {[shopify, wordpress, seo, marketing].map((service) => (
                 <StaggerItem
@@ -331,10 +380,10 @@ export default function HomePage() {
                       className="shrink-0 transition-transform duration-200 group-hover:scale-105"
                     />
                     <div>
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-[#0B5FC7]">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-[#0B5CC2]">
                         {service.category}
                       </p>
-                      <h3 className="text-lg font-semibold text-[#06162D] group-hover:text-[#0B5FC7] transition-colors">
+                      <h3 className="text-lg font-semibold text-[#06162D] group-hover:text-[#0B5CC2] transition-colors">
                         {service.title}
                       </h3>
                     </div>
@@ -345,7 +394,7 @@ export default function HomePage() {
                   <div className="lg:col-span-3 flex lg:justify-end">
                     <Link
                       href={`/services/${service.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5FC7] hover:text-[#06162D] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5CC2] hover:text-[#06162D] transition-colors"
                     >
                       Explore Service
                       <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -364,88 +413,99 @@ export default function HomePage() {
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <Reveal className="lg:sticky lg:top-28 space-y-4">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5FC7]">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
                   How We Work
                 </p>
                 <h2 className="text-3xl font-semibold text-[#06162D] sm:text-4xl leading-[1.15]">
-                  Why Clients Work With Us
+                  Why Businesses Choose Hyvion
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed text-[#06162D]/78">
-                  Clear communication, clean code, and honest timelines from kickoff through post-launch support.
+                  Straightforward communication, dependable code quality, and designs built around your actual goals.
                 </p>
               </Reveal>
             </div>
 
             <StaggerContainer className="lg:col-span-8 grid gap-x-10 gap-y-10 sm:grid-cols-2">
-              {WHY_CHOOSE_ITEMS.map((item, idx) => {
-                const Icon =
-                  [MessageSquare, Wrench, Palette, Smartphone, KeyRound, LifeBuoy][idx] ??
-                  MessageSquare;
-                return (
-                  <StaggerItem key={item.id}>
-                    <div className="border-t border-[#06162D]/15 pt-5 space-y-2.5 transition-colors hover:border-[#168BFF]/55">
-                      <div className="flex items-center gap-2.5">
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#E6F7FF] text-[#0B5FC7]">
-                          <Icon className="h-4 w-4" aria-hidden="true" />
-                        </span>
-                        <h3 className="text-lg font-semibold text-[#06162D]">{item.title}</h3>
-                      </div>
-                      <p className="text-sm leading-relaxed text-[#06162D]/78">
-                        {item.description}
-                      </p>
-                    </div>
-                  </StaggerItem>
-                );
-              })}
+              {WHY_CHOOSE_ITEMS.map((item, idx) => (
+                <StaggerItem key={item.id}>
+                  <div className="border-t border-[#06162D]/15 pt-5 space-y-2.5 transition-colors hover:border-[#0B5CC2]/55">
+                    <span className="font-mono text-xs font-semibold text-[#0B5CC2]">
+                      0{idx + 1} / {item.tag}
+                    </span>
+                    <h3 className="text-lg font-semibold text-[#06162D]">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[#06162D]/78">
+                      {item.description}
+                    </p>
+                  </div>
+                </StaggerItem>
+              ))}
             </StaggerContainer>
           </div>
         </div>
       </section>
 
       {/* OUR PROCESS */}
-      <section id="process" className="scroll-mt-20 bg-[#06162D] py-20 sm:py-28 text-white">
+      <section
+        id="process"
+        className="scroll-mt-20 bg-[#06162D] py-20 sm:py-28 text-white"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-2xl mb-12">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8EDBFF]">
               Our Process
             </p>
             <h2 className="mt-3 text-3xl font-semibold text-white sm:text-4xl">
-              How a Project Runs
+              From Vision to Reality
             </h2>
             <p className="mt-3 text-base text-[#8EDBFF]/85">
-              Select any step below to see what we do and what you receive at that stage.
+              Six clear phases from initial discovery through post-launch support. Select any stage to view its deliverable.
             </p>
           </Reveal>
 
-          <HomeProcessTimeline />
+          <ClientErrorBoundary
+            label="HomeProcessTimeline"
+            fallback={
+              <p className="text-sm text-[#8EDBFF]">
+                View our full six-stage workflow on the{" "}
+                <Link href="/process" className="underline text-white">
+                  Process page
+                </Link>
+                .
+              </p>
+            }
+          >
+            <HomeProcessTimeline />
+          </ClientErrorBoundary>
         </div>
       </section>
 
-      {/* PORTFOLIO SECTION */}
+      {/* PORTFOLIO / CAPABILITIES SECTION */}
       <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <Reveal className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5FC7]">
-                Portfolio
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
+                Portfolio &amp; Capabilities
               </p>
               <h2 className="mt-3 text-3xl font-semibold text-[#06162D] sm:text-4xl">
-                Recent Work
+                Client Work &amp; Concept Capabilities
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-[#06162D]/78">
-                Live websites and online stores built and shipped for real clients.
+              <p className="mt-3 text-sm sm:text-base text-[#06162D]/75">
+                Delivered production websites and custom e-commerce stores alongside labeled concept blueprints.
               </p>
             </Reveal>
             <div className="flex flex-wrap items-center gap-6">
               <Link
                 href="/portfolio#client-review"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5FC7] hover:text-[#06162D] transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5CC2] hover:text-[#06162D] transition-colors"
               >
                 Leave a project review
               </Link>
               <Link
                 href="/portfolio"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#06162D] hover:text-[#0B5FC7] transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#06162D] hover:text-[#0B5CC2] transition-colors"
               >
                 Explore all projects
                 <ArrowRight className="h-4 w-4" />
@@ -453,16 +513,29 @@ export default function HomePage() {
             </div>
           </div>
 
-          <HomePortfolioShowcase limit={4} />
+          <ClientErrorBoundary
+            label="HomePortfolioShowcase"
+            fallback={
+              <p className="text-sm text-[#06162D]/80">
+                Browse our work on the{" "}
+                <Link href="/portfolio" className="underline text-[#0B5CC2]">
+                  Portfolio page
+                </Link>
+                .
+              </p>
+            }
+          >
+            <HomePortfolioShowcase limit={4} />
+          </ClientErrorBoundary>
         </div>
       </section>
 
-      {/* TESTIMONIALS — Hidden until verified client testimonials are added */}
-      {SHOW_TESTIMONIALS && CLIENT_TESTIMONIALS.length > 0 && (
+      {/* VERIFIED TESTIMONIALS — Hidden unless SHOW_TESTIMONIALS is true and real testimonials exist */}
+      {SHOW_TESTIMONIALS && VERIFIED_TESTIMONIALS.length > 0 && (
         <section className="bg-[#F3FBFF] py-20 sm:py-24 border-t border-[#06162D]/10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-12">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5FC7]">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
                 Client Feedback
               </p>
               <h2 className="mt-3 text-3xl font-semibold text-[#06162D] sm:text-4xl">
@@ -471,15 +544,20 @@ export default function HomePage() {
             </div>
 
             <div className="grid gap-8 md:grid-cols-3 border-t border-[#06162D]/15 pt-8">
-              {CLIENT_TESTIMONIALS.map((item) => (
-                <div key={item.id} className="flex flex-col justify-between space-y-6">
-                  <p className="text-sm sm:text-base leading-relaxed text-[#06162D]/82">
+              {VERIFIED_TESTIMONIALS.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex flex-col justify-between space-y-6"
+                >
+                  <p className="text-sm sm:text-base leading-relaxed text-[#06162D]/80">
                     &ldquo;{item.quote}&rdquo;
                   </p>
                   <div className="border-t border-[#06162D]/10 pt-4">
-                    <p className="text-sm font-semibold text-[#06162D]">{item.author}</p>
+                    <p className="text-sm font-semibold text-[#06162D]">
+                      {item.author}
+                    </p>
                     <p className="text-xs text-[#06162D]/65">
-                      {item.role} — {item.projectType}
+                      {item.role}, {item.company} — {item.projectType}
                     </p>
                   </div>
                 </div>
@@ -492,22 +570,16 @@ export default function HomePage() {
       {/* HOMEPAGE FAQ SECTION */}
       <section className="bg-[#F3FBFF] py-20 sm:py-24 border-t border-[#06162D]/10">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5FC7]">
-                Questions &amp; Answers
-              </p>
-              <h2 className="text-3xl font-semibold text-[#06162D] sm:text-4xl">
-                Frequently Asked Questions
-              </h2>
-            </div>
-            <Link
-              href="/pricing"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5FC7] hover:text-[#06162D]"
-            >
-              See Full Pricing
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+          <Reveal className="text-center mb-12 space-y-3">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
+              Common Questions
+            </p>
+            <h2 className="text-3xl font-semibold text-[#06162D] sm:text-4xl">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-sm sm:text-base text-[#06162D]/75 max-w-2xl mx-auto">
+              Clear answers about timelines, payments, revisions, hosting, code ownership, and post-launch support.
+            </p>
           </Reveal>
 
           <FaqAccordion faqs={GENERAL_FAQS} />

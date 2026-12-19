@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { reviewSchema } from "@/lib/validation";
-import { deliverSubmission } from "@/lib/email";
+import { reviewSchema } from "@/lib/schemas";
+import { deliverSubmission } from "@/lib/mailer";
+import { SITE_CONFIG } from "@/data/site";
 
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_REQUESTS = 8;
@@ -31,47 +32,60 @@ export async function POST(request: Request) {
       );
     }
 
-    const rawBody = await request.json();
-    const parsed = reviewSchema.safeParse(rawBody);
+    const raw = await request.json();
+
+    if (typeof raw?.website === "string" && raw.website.trim().length > 0) {
+      return NextResponse.json(
+        { delivered: false, message: "Spam submission detected." },
+        { status: 400 }
+      );
+    }
+
+    const parsed = reviewSchema.safeParse(raw);
     if (!parsed.success) {
       return NextResponse.json(
         {
           delivered: false,
           message:
             parsed.error.issues[0]?.message ||
-            "Please check all required review fields.",
+            "Please check the review form fields.",
         },
         { status: 400 }
       );
     }
 
-    const data = parsed.data;
-    if (data.website && data.website.trim().length > 0) {
-      return NextResponse.json(
-        { delivered: false, message: "Submission rejected." },
-        { status: 400 }
-      );
-    }
-
+    const { clientName, roleCompany, email, project, rating, feedback } =
+      parsed.data;
     const submittedAt = new Date().toISOString();
+
+    const text = [
+      `New Client Review — ${SITE_CONFIG.name}`,
+      "",
+      `Client: ${clientName}`,
+      `Role & Company: ${roleCompany}`,
+      `Verification Email: ${email}`,
+      `Project: ${project}`,
+      `Rating: ${rating} / 5`,
+      "",
+      "Feedback:",
+      feedback,
+      "",
+      `Submitted at: ${submittedAt}`,
+    ].join("\n");
+
     const result = await deliverSubmission({
-      subject: `Client Review (${data.rating}/5): ${data.project} — ${data.clientName}`,
-      replyTo: data.email,
-      text: [
-        `Client Name: ${data.clientName}`,
-        `Role & Company: ${data.roleCompany}`,
-        `Email (Verification): ${data.email}`,
-        `Project: ${data.project}`,
-        `Rating: ${data.rating} / 5`,
-        `Submitted At: ${submittedAt}`,
-        ``,
-        `Feedback:`,
-        data.feedback,
-      ].join("\n"),
-      payload: {
+      subject: `[Client Review ${rating}/5] ${project} — ${clientName}`,
+      replyTo: email,
+      text,
+      webhookPayload: {
         source: "Hyvion Technologies Client Review",
         type: "client-review",
-        ...data,
+        clientName,
+        roleCompany,
+        email,
+        project,
+        rating,
+        feedback,
         submittedAt,
       },
     });
@@ -81,7 +95,7 @@ export async function POST(request: Request) {
         {
           delivered: false,
           configured: false,
-          message: result.error,
+          message: `Automated delivery is not configured yet (set RESEND_API_KEY in environment variables). You can send your review directly to ${SITE_CONFIG.contact.email}.`,
         },
         { status: 503 }
       );
@@ -92,7 +106,7 @@ export async function POST(request: Request) {
         {
           delivered: false,
           configured: true,
-          message: result.error,
+          message: `Unable to forward your review right now. Please try again or email ${SITE_CONFIG.contact.email}.`,
         },
         { status: 502 }
       );
@@ -101,7 +115,8 @@ export async function POST(request: Request) {
     return NextResponse.json({
       delivered: true,
       configured: true,
-      message: "Thank you for your review! Our team will verify and publish it shortly.",
+      message:
+        "Thank you for your review! Our team will verify and publish it shortly.",
     });
   } catch {
     return NextResponse.json(

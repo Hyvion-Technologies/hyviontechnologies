@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -18,8 +18,9 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const servicesTriggerRef = useRef<HTMLButtonElement | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
+  const servicesButtonRef = useRef<HTMLButtonElement | null>(null);
+  const firstMegaLinkRef = useRef<HTMLAnchorElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -28,33 +29,34 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const [prevPathname, setPrevPathname] = useState(pathname);
-  if (prevPathname !== pathname) {
-    setPrevPathname(pathname);
-    if (megaOpen) setMegaOpen(false);
-    if (mobileOpen) setMobileOpen(false);
-    if (mobileServicesOpen) setMobileServicesOpen(false);
-  }
+  // Close menus on route change
+  useEffect(() => {
+    setMegaOpen(false);
+    setMobileOpen(false);
+    setMobileServicesOpen(false);
+  }, [pathname]);
 
   // Lock body scroll while mobile drawer is open
   useEffect(() => {
     if (!mobileOpen) return;
-    const originalOverflow = document.body.style.overflow;
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = originalOverflow;
+      document.body.style.overflow = prevOverflow;
     };
   }, [mobileOpen]);
 
-  // Close on Escape or outside click
+  // Close on Escape and click outside
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (megaOpen) {
           setMegaOpen(false);
-          servicesTriggerRef.current?.focus();
+          servicesButtonRef.current?.focus();
         }
-        setMobileOpen(false);
+        if (mobileOpen) {
+          setMobileOpen(false);
+        }
       }
     };
     const onPointerDown = (e: MouseEvent) => {
@@ -67,14 +69,9 @@ export function Navbar() {
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("mousedown", onPointerDown);
-    };
-  }, [megaOpen]);
-
-  useEffect(() => {
-    return () => {
       if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
     };
-  }, []);
+  }, [megaOpen, mobileOpen]);
 
   const openMega = () => {
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
@@ -86,21 +83,43 @@ export function Navbar() {
     closeTimeoutRef.current = setTimeout(() => setMegaOpen(false), 160);
   };
 
+  const handleHeaderBlur = (e: FocusEvent<HTMLElement>) => {
+    if (
+      megaOpen &&
+      headerRef.current &&
+      !headerRef.current.contains(e.relatedTarget as Node)
+    ) {
+      setMegaOpen(false);
+    }
+  };
+
+  const handleServicesKeyDown = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setMegaOpen(true);
+      requestAnimationFrame(() => firstMegaLinkRef.current?.focus());
+    } else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setMegaOpen((prev) => !prev);
+    }
+  };
+
   return (
     <header
       ref={headerRef}
+      onBlur={handleHeaderBlur}
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled || megaOpen || mobileOpen
           ? "bg-[#06162D]/95 backdrop-blur-xl border-b border-[#8EDBFF]/15 shadow-[0_12px_40px_-12px_rgba(6,22,45,0.65)]"
-          : "bg-[#06162D]/40 backdrop-blur-sm border-b border-transparent"
+          : "bg-[#06162D]/70 backdrop-blur-md border-b border-transparent"
       )}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link
           href="/"
-          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] rounded-lg"
+          className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
           aria-label="Hyvion Technologies Home"
         >
           <BrandLogo variant="dark" priority />
@@ -122,38 +141,24 @@ export function Navbar() {
                   onMouseEnter={openMega}
                   onMouseLeave={scheduleCloseMega}
                 >
-                  <Link
-                    href={item.href}
-                    className={cn(
-                      "inline-flex items-center rounded-l-full pl-3.5 pr-1.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]",
-                      isActive || megaOpen
-                        ? "text-[#00D9FF] bg-[#168BFF]/15"
-                        : "text-white/90 hover:text-white hover:bg-white/5"
-                    )}
-                  >
-                    {item.label}
-                  </Link>
                   <button
-                    ref={servicesTriggerRef}
+                    ref={servicesButtonRef}
                     type="button"
-                    aria-label="Toggle services dropdown"
+                    aria-haspopup="menu"
                     aria-expanded={megaOpen}
                     aria-controls="desktop-services-menu"
                     onClick={() => setMegaOpen((prev) => !prev)}
-                    onKeyDown={(e) => {
-                      if (e.key === "ArrowDown") {
-                        e.preventDefault();
-                        openMega();
-                      }
-                    }}
+                    onKeyDown={handleServicesKeyDown}
                     className={cn(
-                      "inline-flex items-center rounded-r-full pl-1 pr-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]",
+                      "inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
                       isActive || megaOpen
-                        ? "text-[#00D9FF] bg-[#168BFF]/15"
-                        : "text-white/90 hover:text-white hover:bg-white/5"
+                        ? "text-[#00D9FF] bg-[#168BFF]/20"
+                        : "text-white/90 hover:text-white hover:bg-white/10"
                     )}
                   >
+                    <span>{item.label}</span>
                     <ChevronDown
+                      aria-hidden="true"
                       className={cn(
                         "h-4 w-4 transition-transform duration-200",
                         megaOpen && "rotate-180 text-[#00D9FF]"
@@ -169,10 +174,10 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-full px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]",
+                  "rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
                   isActive
-                    ? "text-[#00D9FF] bg-[#168BFF]/15"
-                    : "text-white/90 hover:text-white hover:bg-white/5"
+                    ? "text-[#00D9FF] bg-[#168BFF]/20"
+                    : "text-white/90 hover:text-white hover:bg-white/10"
                 )}
               >
                 {item.label}
@@ -182,10 +187,10 @@ export function Navbar() {
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
           <Link
             href="/contact#project-inquiry"
-            className="group inline-flex items-center gap-2 rounded-lg bg-[#168BFF] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#00D9FF] hover:text-[#06162D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
+            className="group inline-flex items-center gap-2 rounded-lg bg-[#0F6FE0] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#00D9FF] hover:text-[#06162D]"
           >
             Get a Quote
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -199,7 +204,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation-drawer"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#8EDBFF]/25 bg-[#0B2242]/80 text-white lg:hidden hover:border-[#00D9FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#8EDBFF]/25 bg-[#0B2242]/80 text-white lg:hidden hover:border-[#00D9FF]"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -228,18 +233,19 @@ export function Navbar() {
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00D9FF]">
                       Capabilities
                     </p>
-                    <h2 className="mt-2 text-xl font-bold text-white">
-                      Websites, Commerce &amp; Search
-                    </h2>
+                    <h3 className="mt-2 text-xl font-bold text-white">
+                      Web, Commerce &amp; Growth Under One Roof
+                    </h3>
                     <p className="mt-3 text-sm leading-relaxed text-[#8EDBFF]/85">
-                      Custom Next.js platforms, online stores, Shopify &amp; WordPress builds, and technical SEO under one roof.
+                      Custom Next.js sites, bespoke e-commerce stores, Shopify, WordPress, technical SEO, and marketing.
                     </p>
                   </div>
                   <div className="mt-6 flex flex-wrap items-center gap-4">
                     <Link
+                      ref={firstMegaLinkRef}
                       href="/services"
                       onClick={() => setMegaOpen(false)}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#00D9FF] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] rounded"
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#0F6FE0] px-4 py-2 text-sm font-semibold text-white hover:bg-[#00D9FF] hover:text-[#06162D] transition-colors"
                     >
                       All Services
                       <ArrowRight className="h-4 w-4" />
@@ -247,7 +253,7 @@ export function Navbar() {
                     <Link
                       href="/pricing"
                       onClick={() => setMegaOpen(false)}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#8EDBFF] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] rounded"
+                      className="text-sm font-semibold text-[#8EDBFF] hover:text-white transition-colors"
                     >
                       View Pricing
                     </Link>
@@ -261,7 +267,7 @@ export function Navbar() {
                       key={service.slug}
                       href={`/services/${service.slug}`}
                       onClick={() => setMegaOpen(false)}
-                      className="group flex items-start gap-3.5 rounded-xl border border-transparent p-3.5 transition-all hover:border-[#00D9FF]/30 hover:bg-[#0B2242]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
+                      className="group flex items-start gap-3.5 rounded-xl border border-transparent p-3.5 transition-all hover:border-[#00D9FF]/30 hover:bg-[#0B2242]/80"
                     >
                       <ServiceIconBadge
                         variant={service.visualVariant}
@@ -304,46 +310,38 @@ export function Navbar() {
                   return (
                     <div
                       key={item.href}
-                      className="rounded-xl border border-[#8EDBFF]/15 bg-[#0B2242]/50"
+                      className="rounded-xl border border-[#8EDBFF]/15 bg-[#0B2242]/60"
                     >
-                      <div className="flex items-center justify-between gap-2 px-4 py-3">
-                        <Link
-                          href={item.href}
-                          onClick={() => setMobileOpen(false)}
-                          className="text-base font-medium text-white hover:text-[#00D9FF]"
-                        >
-                          {item.label}
-                        </Link>
-                        <button
-                          type="button"
-                          aria-label="Toggle services submenu"
-                          aria-expanded={mobileServicesOpen}
-                          onClick={() => setMobileServicesOpen((p) => !p)}
-                          className="rounded-lg p-1.5 text-[#8EDBFF] hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
-                        >
-                          <ChevronDown
-                            className={cn(
-                              "h-5 w-5 transition-transform",
-                              mobileServicesOpen && "rotate-180 text-[#00D9FF]"
-                            )}
-                          />
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        aria-expanded={mobileServicesOpen}
+                        onClick={() => setMobileServicesOpen((p) => !p)}
+                        className="flex w-full items-center justify-between px-4 py-3 text-left text-base font-medium text-white"
+                      >
+                        <span>{item.label}</span>
+                        <ChevronDown
+                          aria-hidden="true"
+                          className={cn(
+                            "h-5 w-5 text-[#8EDBFF] transition-transform",
+                            mobileServicesOpen && "rotate-180 text-[#00D9FF]"
+                          )}
+                        />
+                      </button>
                       {mobileServicesOpen && (
                         <div className="border-t border-[#8EDBFF]/10 px-3 py-2 space-y-1">
                           <Link
                             href="/services"
                             onClick={() => setMobileOpen(false)}
-                            className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#00D9FF] hover:bg-[#168BFF]/15 hover:text-white"
+                            className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#00D9FF] hover:bg-[#168BFF]/20"
                           >
-                            All Services
+                            All Services →
                           </Link>
                           {SERVICES.map((service) => (
                             <Link
                               key={service.slug}
                               href={`/services/${service.slug}`}
                               onClick={() => setMobileOpen(false)}
-                              className="block rounded-lg px-3 py-2 text-sm text-[#8EDBFF] hover:bg-[#168BFF]/15 hover:text-white"
+                              className="block rounded-lg px-3 py-2 text-sm text-[#8EDBFF] hover:bg-[#168BFF]/20 hover:text-white"
                             >
                               {service.title}
                             </Link>
@@ -359,7 +357,7 @@ export function Navbar() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="block rounded-xl px-4 py-3 text-base font-medium text-white/90 hover:bg-[#0B2242] hover:text-[#00D9FF]"
+                    className="block rounded-xl px-4 py-3 text-base font-medium text-white/95 hover:bg-[#0B2242] hover:text-[#00D9FF]"
                   >
                     {item.label}
                   </Link>
@@ -370,7 +368,7 @@ export function Navbar() {
                 <Link
                   href="/contact#project-inquiry"
                   onClick={() => setMobileOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#168BFF] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#00D9FF] hover:text-[#06162D] transition-colors"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0F6FE0] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#00D9FF] hover:text-[#06162D] transition-colors"
                 >
                   Get a Quote
                   <ArrowRight className="h-4 w-4" />

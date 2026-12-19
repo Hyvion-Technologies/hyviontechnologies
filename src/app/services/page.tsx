@@ -3,25 +3,26 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { SERVICES } from "@/data/services";
 import { SITE_CONFIG } from "@/data/site";
-import { HeroSlideIn } from "@/components/MotionPrimitives";
+import { Reveal, TextReveal } from "@/components/MotionPrimitives";
 import { ServiceIconBadge, ServiceIllustration } from "@/components/ServiceVisual";
-import { TechLogoBadge } from "@/components/BrandIcons";
 import { CTASection } from "@/components/CTASection";
 
+const PAGE_TITLE = "Services";
+const PAGE_DESCRIPTION =
+  "Explore Hyvion Technologies services: Custom Website Development, E-commerce Development, Shopify Development, WordPress Development, SEO, and Digital Marketing.";
+
 export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "Explore Hyvion Technologies services: Custom Website Development, E-commerce Development, Shopify Development, WordPress Development, SEO, and Digital Marketing.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: "/services" },
   openGraph: {
-    title: `Services | ${SITE_CONFIG.name}`,
-    description:
-      "Explore Hyvion Technologies services: Custom Website Development, E-commerce, Shopify, WordPress, SEO, and Digital Marketing.",
+    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_CONFIG.url}/services`,
   },
   twitter: {
-    title: `Services | ${SITE_CONFIG.name}`,
-    description:
-      "Explore Hyvion Technologies services: Custom Website Development, E-commerce, Shopify, WordPress, SEO, and Digital Marketing.",
+    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
+    description: PAGE_DESCRIPTION,
   },
 };
 
@@ -31,7 +32,12 @@ export default function ServicesPage() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
-      { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_CONFIG.url}/services` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Services",
+        item: `${SITE_CONFIG.url}/services`,
+      },
     ],
   };
 
@@ -44,17 +50,19 @@ export default function ServicesPage() {
       {/* Hero Banner */}
       <section className="bg-navy-mesh pt-32 pb-20 sm:pt-40 sm:pb-24 text-white border-b border-[#8EDBFF]/15">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <HeroSlideIn className="max-w-3xl space-y-5">
+          <Reveal className="max-w-3xl space-y-5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8EDBFF]">
               Capabilities
             </p>
-            <h1 className="text-3xl font-semibold sm:text-5xl leading-[1.12]">
-              What We Build &amp; Manage
-            </h1>
+            <TextReveal delay={0.05}>
+              <h1 className="text-3xl font-semibold sm:text-5xl leading-[1.12]">
+                Digital Solutions That Move Businesses Forward
+              </h1>
+            </TextReveal>
             <p className="text-base sm:text-lg leading-relaxed text-[#8EDBFF]/85">
-              Six focused services covering custom Next.js sites, online stores, Shopify, WordPress, technical SEO, and paid/social marketing.
+              Six core practices covering custom web engineering, online commerce, CMS publishing, technical SEO, and digital marketing.
             </p>
-          </HeroSlideIn>
+          </Reveal>
         </div>
       </section>
 
@@ -134,7 +142,12 @@ export default function ServicesPage() {
                     <ServiceIllustration variant={service.visualVariant} />
                     <div className="flex flex-wrap gap-1.5">
                       {service.technologies.map((tech) => (
-                        <TechLogoBadge key={tech} name={tech} className="bg-[#F3FBFF]" />
+                        <span
+                          key={tech}
+                          className="rounded-md bg-[#F3FBFF] border border-[#06162D]/10 px-2.5 py-1 text-xs font-medium text-[#06162D]/80"
+                        >
+                          {tech}
+                        </span>
                       ))}
                     </div>
                   </div>

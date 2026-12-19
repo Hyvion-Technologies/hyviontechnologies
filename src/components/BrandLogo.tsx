@@ -9,7 +9,7 @@ interface BrandLogoProps {
 
 /**
  * Displays the official Hyvion Technologies logo (/brand/hyvion-logo.png)
- * while preserving its original aspect ratio (898x496).
+ * preserving its original proportions (898x496).
  */
 export function BrandLogo({
   variant = "dark",
@@ -26,10 +26,9 @@ export function BrandLogo({
     >
       <Image
         src="/brand/hyvion-logo.png"
-        alt="Hyvion Technologies logo"
+        alt="Hyvion Technologies"
         width={898}
         height={496}
-        sizes="160px"
         priority={priority}
         className="h-9 min-h-[36px] w-auto sm:h-10 sm:min-h-[40px] object-contain"
       />

@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Sora, IBM_Plex_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ScrollProgressBar } from "@/components/MotionPrimitives";
-import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
-import { CookieAnalyticsNotice } from "@/components/CookieAnalyticsNotice";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { AnalyticsWithConsent } from "@/components/AnalyticsWithConsent";
 import { SITE_CONFIG } from "@/data/site";
 
 const dmSans = DM_Sans({
@@ -34,7 +33,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const DEFAULT_TITLE = `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`;
+const DEFAULT_OG_TITLE = `${SITE_CONFIG.name} | Custom Websites, Shopify & SEO Agency`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
@@ -42,40 +41,50 @@ export const metadata: Metadata = {
     canonical: "./",
   },
   title: {
-    default: DEFAULT_TITLE,
+    default: DEFAULT_OG_TITLE,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "48x48" },
-      { url: "/icon.png", sizes: "64x64", type: "image/png" },
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/icon.svg", type: "image/svg+xml" },
     ],
-    shortcut: "/favicon.ico",
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
+  manifest: "/manifest.webmanifest",
   description: SITE_CONFIG.description,
   keywords: [
     "Hyvion Technologies",
+    "Web Development Agency Pakistan",
     "Custom Website Development",
+    "Next.js Development Agency",
     "E-commerce Development",
     "Shopify Development",
     "WordPress Development",
     "Search Engine Optimization",
-    "Digital Marketing Agency",
-    "Web Development Agency Lahore Pakistan",
+    "Digital Marketing Agency Lahore",
   ],
   openGraph: {
     type: "website",
     locale: "en_US",
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.name,
-    title: DEFAULT_TITLE,
+    title: DEFAULT_OG_TITLE,
     description: SITE_CONFIG.description,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: `${SITE_CONFIG.name} — Custom Websites, E-commerce, Shopify & SEO`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: DEFAULT_TITLE,
+    title: DEFAULT_OG_TITLE,
     description: SITE_CONFIG.description,
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
@@ -95,20 +104,20 @@ export default function RootLayout({
     slogan: SITE_CONFIG.tagline,
     url: SITE_CONFIG.url,
     logo: `${SITE_CONFIG.url}/brand/hyvion-logo.png`,
-    description: SITE_CONFIG.description,
     email: SITE_CONFIG.contact.email,
-    telephone: SITE_CONFIG.contact.phoneRaw,
+    telephone: SITE_CONFIG.contact.phone,
+    description: SITE_CONFIG.description,
     address: {
       "@type": "PostalAddress",
       addressLocality: SITE_CONFIG.contact.city,
-      addressCountry: SITE_CONFIG.contact.country,
+      addressCountry: "PK",
     },
-    sameAs: SITE_CONFIG.social.map((s) => s.href),
     founder: {
       "@type": "Person",
       name: SITE_CONFIG.founder.name,
       jobTitle: SITE_CONFIG.founder.role,
     },
+    sameAs: SITE_CONFIG.social.map((s) => s.href),
   };
 
   const websiteJsonLd = {
@@ -127,17 +136,21 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col bg-white text-[#06162D] selection:bg-[#00D9FF]/30 selection:text-[#06162D]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-lg focus:bg-[#00D9FF] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#06162D] focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-[#00D9FF] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#06162D] focus:shadow-lg"
         >
-          Skip to main content
+          Skip to content
         </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteJsonLd),
+          }}
         />
         <ScrollProgressBar />
         <Navbar />
@@ -145,9 +158,8 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <FloatingWhatsApp />
-        <CookieAnalyticsNotice />
-        {process.env.VERCEL && <Analytics />}
+        <WhatsAppFloat />
+        <AnalyticsWithConsent />
       </body>
     </html>
   );

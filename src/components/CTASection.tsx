@@ -12,8 +12,8 @@ interface CTASectionProps {
 }
 
 export function CTASection({
-  headline = "Have a Project in Mind?",
-  description = "Tell us what you need and we'll reply with a realistic scope, timeline, and starting price.",
+  headline = "Have an Idea? Let's Build Something Amazing.",
+  description = "Explore our transparent packages or send your project requirements for a tailored proposal.",
   primaryLabel = "Start Your Project",
   primaryHref = "/pricing",
   secondaryLabel = "Get a Quote",
@@ -38,14 +38,14 @@ export function CTASection({
             <div className="lg:col-span-5 flex flex-col sm:flex-row lg:justify-end gap-3.5">
               <Link
                 href={primaryHref}
-                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#168BFF] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#00D9FF] hover:text-[#06162D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
+                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#0F6FE0] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#00D9FF] hover:text-[#06162D]"
               >
                 {primaryLabel}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
               <Link
                 href={secondaryHref}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#8EDBFF]/30 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#8EDBFF] hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#8EDBFF]/35 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#8EDBFF] hover:bg-white/5"
               >
                 {secondaryLabel}
               </Link>

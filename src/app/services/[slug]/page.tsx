@@ -3,13 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { SERVICES, getServiceBySlug } from "@/data/services";
-import { getServicePricingBySlug } from "@/data/pricing";
-import { buildFaqJsonLd } from "@/data/faq";
 import { SITE_CONFIG } from "@/data/site";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/MotionPrimitives";
 import { ServiceIconBadge, ServiceIllustration } from "@/components/ServiceVisual";
-import { TechLogoBadge } from "@/components/BrandIcons";
-import { ServicePricingCard } from "@/components/ServicePricingCard";
+import { ServicePricingBanner } from "@/components/ServicePricingCard";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { CTASection } from "@/components/CTASection";
 
@@ -35,6 +32,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${service.title} | ${SITE_CONFIG.name}`,
       description: service.heroDescription,
+      url: `${SITE_CONFIG.url}/services/${service.slug}`,
     },
     twitter: {
       title: `${service.title} | ${SITE_CONFIG.name}`,
@@ -55,8 +53,6 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
-  const pricingRow = getServicePricingBySlug(service.slug);
-
   const relatedServices = service.relatedSlugs
     .map((s) => getServiceBySlug(s))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
@@ -66,7 +62,7 @@ export default async function ServiceDetailPage({
     "@type": "Service",
     name: service.title,
     description: service.heroDescription,
-    areaServed: ["PK", "Worldwide"],
+    url: `${SITE_CONFIG.url}/services/${service.slug}`,
     provider: {
       "@type": "Organization",
       name: SITE_CONFIG.name,
@@ -94,7 +90,18 @@ export default async function ServiceDetailPage({
     ],
   };
 
-  const faqJsonLd = buildFaqJsonLd(service.faqs);
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: service.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
 
   return (
     <>
@@ -111,8 +118,12 @@ export default async function ServiceDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      {/* Service Hero Banner */}
+      {/* Hero Banner */}
       <section className="relative overflow-hidden bg-navy-mesh pt-32 pb-20 sm:pt-40 sm:pb-28 text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-70"
+        />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/services"
@@ -139,14 +150,14 @@ export default async function ServiceDetailPage({
               <div className="flex flex-col sm:flex-row gap-3.5 pt-2">
                 <Link
                   href={`/contact?service=${encodeURIComponent(service.title)}#project-inquiry`}
-                  className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#168BFF] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#00D9FF] hover:text-[#06162D]"
+                  className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#0F6FE0] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#00D9FF] hover:text-[#06162D]"
                 >
                   Get a Quote
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="/pricing"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#8EDBFF]/30 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#8EDBFF]"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#8EDBFF]/35 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#8EDBFF]"
                 >
                   Start Your Project — Pricing
                 </Link>
@@ -175,21 +186,22 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
-      {/* Matching Starting-From Pricing Range */}
-      {pricingRow && (
-        <section className="bg-white pt-12 sm:pt-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <ServicePricingCard pricing={pricingRow} serviceTitle={service.title} />
-          </div>
-        </section>
-      )}
+      {/* Matching Pricing Range Banner */}
+      <section className="bg-white pt-12 sm:pt-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ServicePricingBanner
+            serviceSlug={service.slug}
+            serviceTitle={service.title}
+          />
+        </div>
+      </section>
 
       {/* Introduction & Key Features */}
       <section className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-5 space-y-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#168BFF]">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0B5CC2]">
                 Overview
               </p>
               <h2 className="text-3xl font-bold text-[#06162D] sm:text-4xl">
@@ -204,7 +216,12 @@ export default async function ServiceDetailPage({
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {service.technologies.map((tech) => (
-                    <TechLogoBadge key={tech} name={tech} className="bg-[#F3FBFF]" />
+                    <span
+                      key={tech}
+                      className="rounded-full bg-[#E6F7FF] px-3.5 py-1.5 text-xs font-semibold text-[#06162D]"
+                    >
+                      {tech}
+                    </span>
                   ))}
                 </div>
               </div>
@@ -214,10 +231,12 @@ export default async function ServiceDetailPage({
               {service.features.map((feat, idx) => (
                 <StaggerItem key={feat.title}>
                   <div className="border-t border-[#06162D]/15 pt-5 space-y-2">
-                    <span className="font-mono text-xs font-semibold text-[#168BFF]">
+                    <span className="font-mono text-xs font-semibold text-[#0B5CC2]">
                       0{idx + 1}
                     </span>
-                    <h3 className="text-lg font-semibold text-[#06162D]">{feat.title}</h3>
+                    <h3 className="text-lg font-semibold text-[#06162D]">
+                      {feat.title}
+                    </h3>
                     <p className="text-sm leading-relaxed text-[#06162D]/78">
                       {feat.description}
                     </p>
@@ -233,7 +252,7 @@ export default async function ServiceDetailPage({
       <section className="bg-[#E6F7FF]/60 py-20 sm:py-24 border-y border-[#8EDBFF]/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-2xl mb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#168BFF]">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0B5CC2]">
               Business Value
             </p>
             <h2 className="mt-3 text-3xl font-bold text-[#06162D] sm:text-4xl">
@@ -244,11 +263,13 @@ export default async function ServiceDetailPage({
           <div className="grid gap-6 md:grid-cols-3">
             {service.benefits.map((benefit, idx) => (
               <Reveal key={benefit.title} delay={idx * 0.08}>
-                <div className="h-full rounded-3xl bg-white p-7 border border-[#168BFF]/15 shadow-sm">
-                  <span className="font-mono text-xs font-bold text-[#168BFF]">
+                <div className="h-full rounded-3xl bg-white p-7 border border-[#06162D]/10 shadow-sm">
+                  <span className="font-mono text-xs font-bold text-[#0B5CC2]">
                     BENEFIT 0{idx + 1}
                   </span>
-                  <h3 className="mt-3 text-xl font-bold text-[#06162D]">{benefit.title}</h3>
+                  <h3 className="mt-3 text-xl font-bold text-[#06162D]">
+                    {benefit.title}
+                  </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-[#06162D]/78">
                     {benefit.description}
                   </p>
@@ -281,7 +302,9 @@ export default async function ServiceDetailPage({
                   {step.step}
                 </span>
                 <h3 className="text-lg font-bold text-white">{step.title}</h3>
-                <p className="text-sm leading-relaxed text-[#8EDBFF]/85">{step.detail}</p>
+                <p className="text-sm leading-relaxed text-[#8EDBFF]/85">
+                  {step.detail}
+                </p>
               </div>
             ))}
           </div>
@@ -292,7 +315,7 @@ export default async function ServiceDetailPage({
       <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center mb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#168BFF]">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0B5CC2]">
               Questions &amp; Answers
             </p>
             <h2 className="mt-3 text-3xl font-bold text-[#06162D] sm:text-4xl">
@@ -315,16 +338,21 @@ export default async function ServiceDetailPage({
               <Link
                 key={rel.slug}
                 href={`/services/${rel.slug}`}
-                className="group rounded-3xl border border-[#168BFF]/15 bg-white p-6 glow-border-hover flex flex-col justify-between gap-4"
+                className="group rounded-3xl border border-[#06162D]/12 bg-white p-6 glow-border-hover flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
-                  <ServiceIconBadge variant={rel.visualVariant} className="h-10 w-10" />
-                  <h3 className="text-lg font-bold text-[#06162D] group-hover:text-[#168BFF] transition-colors">
+                  <ServiceIconBadge
+                    variant={rel.visualVariant}
+                    className="h-10 w-10"
+                  />
+                  <h3 className="text-lg font-bold text-[#06162D] group-hover:text-[#0B5CC2] transition-colors">
                     {rel.title}
                   </h3>
-                  <p className="text-sm text-[#06162D]/78">{rel.shortDescription}</p>
+                  <p className="text-sm text-[#06162D]/78">
+                    {rel.shortDescription}
+                  </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#168BFF]">
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5CC2]">
                   Explore Service
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
@@ -335,8 +363,8 @@ export default async function ServiceDetailPage({
       </section>
 
       <CTASection
-        headline={`Planning a ${service.shortTitle} Project?`}
-        description={`Compare our transparent starting ranges or send your requirements for a tailored ${service.title.toLowerCase()} quote.`}
+        headline={`Ready to Plan Your ${service.shortTitle} Project?`}
+        description={`Compare transparent packages or request a custom ${service.title.toLowerCase()} quote.`}
         secondaryHref={`/contact?service=${encodeURIComponent(service.title)}#project-inquiry`}
       />
     </>

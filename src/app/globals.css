@@ -4,6 +4,8 @@
   /* Official Hyvion Brand Color Palette */
   --color-sky-brand: #8EDBFF;
   --color-electric-blue: #168BFF;
+  --color-electric-blue-accessible: #0F6FE0;
+  --color-electric-blue-text: #0B5CC2;
   --color-accent-cyan: #00D9FF;
   --color-midnight-navy: #06162D;
   --color-midnight-surface: #0B2242;
@@ -42,11 +44,13 @@
     font-weight: 600;
   }
 
+  /* Accessible visible focus rings for all interactive elements */
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
   select:focus-visible,
-  textarea:focus-visible {
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
     outline: 2px solid #00D9FF;
     outline-offset: 2px;
   }
@@ -64,6 +68,20 @@
   background-color: #F3FBFF;
 }
 
+.bg-tech-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(142, 219, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(142, 219, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-tech-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(6, 22, 45, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 22, 45, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
 .glass-dark {
   background: rgba(6, 22, 45, 0.82);
   backdrop-filter: blur(12px);
@@ -72,7 +90,7 @@
 }
 
 .text-gradient-brand {
-  color: #168BFF;
+  color: #0B5CC2;
 }
 
 .text-gradient-light {
@@ -84,7 +102,7 @@
 }
 
 .glow-border-hover:hover {
-  border-color: rgba(22, 139, 255, 0.48);
+  border-color: rgba(15, 111, 224, 0.48);
   transform: translateY(-3px);
   box-shadow: 0 20px 44px -24px rgba(6, 22, 45, 0.22);
 }

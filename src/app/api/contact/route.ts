@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { contactSchema } from "@/lib/validation";
-import { deliverSubmission } from "@/lib/email";
+import { contactInquirySchema } from "@/lib/schemas";
+import { deliverSubmission } from "@/lib/mailer";
+import { SITE_CONFIG } from "@/data/site";
 
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_REQUESTS = 10;
@@ -31,9 +32,17 @@ export async function POST(request: Request) {
       );
     }
 
-    const rawBody = await request.json();
-    const parsed = contactSchema.safeParse(rawBody);
+    const raw = await request.json();
 
+    // Honeypot check
+    if (typeof raw?.website === "string" && raw.website.trim().length > 0) {
+      return NextResponse.json(
+        { delivered: false, message: "Spam submission detected." },
+        { status: 400 }
+      );
+    }
+
+    const parsed = contactInquirySchema.safeParse(raw);
     if (!parsed.success) {
       const firstIssue = parsed.error.issues[0];
       return NextResponse.json(
@@ -46,44 +55,40 @@ export async function POST(request: Request) {
       );
     }
 
-    const data = parsed.data;
+    const { fullName, email, phone, service, budget, timeline, message } =
+      parsed.data;
 
-    // Honeypot check: reject automated bots cleanly
-    if (data.website && data.website.trim().length > 0) {
-      return NextResponse.json(
-        { delivered: false, message: "Submission rejected." },
-        { status: 400 }
-      );
-    }
+    const text = [
+      `New Project Inquiry — ${SITE_CONFIG.name}`,
+      "",
+      `Name: ${fullName}`,
+      `Email: ${email}`,
+      `Phone / WhatsApp: ${phone || "Not provided"}`,
+      `Service: ${service}`,
+      `Budget Range: ${budget}`,
+      `Timeline: ${timeline}`,
+      "",
+      "Project Details:",
+      message,
+      "",
+      `Submitted at: ${new Date().toISOString()}`,
+    ].join("\n");
 
-    const submittedAt = new Date().toISOString();
     const result = await deliverSubmission({
-      subject: `New Project Inquiry: ${data.service} — ${data.fullName}`,
-      replyTo: data.email,
-      text: [
-        `Source: Hyvion Technologies Website`,
-        `Full Name: ${data.fullName}`,
-        `Email: ${data.email}`,
-        `Phone / WhatsApp: ${data.phone || "Not provided"}`,
-        `Service: ${data.service}`,
-        `Budget Range: ${data.budget}`,
-        `Timeline: ${data.timeline}`,
-        `Submitted At: ${submittedAt}`,
-        ``,
-        `Project Details:`,
-        data.message,
-      ].join("\n"),
-      payload: {
+      subject: `[Project Inquiry] ${service} — ${fullName}`,
+      replyTo: email,
+      text,
+      webhookPayload: {
         source: "Hyvion Technologies Website",
         type: "project-inquiry",
-        fullName: data.fullName,
-        email: data.email,
-        phone: data.phone || "Not provided",
-        service: data.service,
-        budget: data.budget,
-        timeline: data.timeline,
-        message: data.message,
-        submittedAt,
+        fullName,
+        email,
+        phone,
+        service,
+        budget,
+        timeline,
+        message,
+        submittedAt: new Date().toISOString(),
       },
     });
 
@@ -92,7 +97,7 @@ export async function POST(request: Request) {
         {
           delivered: false,
           configured: false,
-          message: result.error,
+          message: `Automated email delivery is not configured on this server yet (set RESEND_API_KEY in environment variables). You can email us directly at ${SITE_CONFIG.contact.email} or message us on WhatsApp.`,
         },
         { status: 503 }
       );
@@ -103,7 +108,7 @@ export async function POST(request: Request) {
         {
           delivered: false,
           configured: true,
-          message: result.error,
+          message: `We could not deliver your inquiry right now. Please try again or email ${SITE_CONFIG.contact.email} directly.`,
         },
         { status: 502 }
       );
@@ -113,7 +118,7 @@ export async function POST(request: Request) {
       delivered: true,
       configured: true,
       message:
-        "Thank you! Your project inquiry has been sent to Hyvion Technologies. We'll respond within 24 hours.",
+        "Thank you! Your project inquiry has been sent to Hyvion Technologies. We will reply within 24 hours.",
     });
   } catch {
     return NextResponse.json(

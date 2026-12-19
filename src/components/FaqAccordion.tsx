@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { HelpCircle } from "lucide-react";
-import type { ServiceFAQ } from "@/data/services";
+import type { FAQItem } from "@/data/faq";
 import { cn } from "@/lib/utils";
 
-export function FaqAccordion({ faqs }: { faqs: ServiceFAQ[] }) {
+export function FaqAccordion({ faqs }: { faqs: FAQItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const prefersReducedMotion = useReducedMotion();
 
@@ -35,13 +35,13 @@ export function FaqAccordion({ faqs }: { faqs: ServiceFAQ[] }) {
                 className="flex w-full items-center justify-between gap-4 p-5 sm:p-6 text-left font-display text-base sm:text-lg font-semibold text-[#06162D]"
               >
                 <span className="flex items-center gap-3">
-                  <HelpCircle className="h-5 w-5 shrink-0 text-[#168BFF]" />
+                  <HelpCircle className="h-5 w-5 shrink-0 text-[#0B5CC2]" />
                   <span>{faq.question}</span>
                 </span>
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "text-xl text-[#168BFF] transition-transform duration-250 shrink-0",
+                    "text-xl text-[#0B5CC2] transition-transform duration-250 shrink-0",
                     isOpen && "rotate-45"
                   )}
                 >

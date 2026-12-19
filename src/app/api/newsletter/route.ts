@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { newsletterSchema } from "@/lib/validation";
-import { deliverSubmission } from "@/lib/email";
+import { newsletterSchema } from "@/lib/schemas";
+import { deliverSubmission } from "@/lib/mailer";
+import { SITE_CONFIG } from "@/data/site";
 
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_REQUESTS = 10;
@@ -31,8 +32,16 @@ export async function POST(request: Request) {
       );
     }
 
-    const rawBody = await request.json();
-    const parsed = newsletterSchema.safeParse(rawBody);
+    const raw = await request.json();
+
+    if (typeof raw?.website === "string" && raw.website.trim().length > 0) {
+      return NextResponse.json(
+        { delivered: false, message: "Spam submission detected." },
+        { status: 400 }
+      );
+    }
+
+    const parsed = newsletterSchema.safeParse(raw);
     if (!parsed.success) {
       return NextResponse.json(
         {
@@ -45,20 +54,14 @@ export async function POST(request: Request) {
       );
     }
 
-    const { email, website } = parsed.data;
-    if (website && website.trim().length > 0) {
-      return NextResponse.json(
-        { delivered: false, message: "Submission rejected." },
-        { status: 400 }
-      );
-    }
-
+    const { email } = parsed.data;
     const submittedAt = new Date().toISOString();
+
     const result = await deliverSubmission({
-      subject: `Newsletter Subscription: ${email}`,
+      subject: `[Newsletter Signup] ${email}`,
       replyTo: email,
-      text: `New newsletter subscriber on Hyvion Technologies:\n\nEmail: ${email}\nSubscribed At: ${submittedAt}`,
-      payload: {
+      text: `New newsletter subscriber on ${SITE_CONFIG.name}\n\nEmail: ${email}\nSubscribed at: ${submittedAt}`,
+      webhookPayload: {
         source: "Hyvion Technologies Newsletter",
         type: "newsletter-subscription",
         email,
@@ -71,7 +74,7 @@ export async function POST(request: Request) {
         {
           delivered: false,
           configured: false,
-          message: result.error,
+          message: `Newsletter delivery is not configured yet (set RESEND_API_KEY in environment variables). Reach us anytime at ${SITE_CONFIG.contact.email}.`,
         },
         { status: 503 }
       );
@@ -82,7 +85,7 @@ export async function POST(request: Request) {
         {
           delivered: false,
           configured: true,
-          message: result.error,
+          message: "Subscription delivery failed. Please try again shortly.",
         },
         { status: 502 }
       );
