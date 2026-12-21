@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "hyviontechnologies",
   "main": ".open-next/worker.js",
-  "compatibility_date": "2026-12-22",
+  "compatibility_date": "2026-12-17",
   "compatibility_flags": [
     "nodejs_compat",
     "global_fetch_strictly_public"
