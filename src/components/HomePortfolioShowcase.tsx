@@ -12,6 +12,7 @@ import {
   type PortfolioProject,
 } from "@/data/portfolio";
 import { ProjectMockup } from "./ProjectMockup";
+import { TechLogoBadge } from "./BrandIcons";
 import { cn } from "@/lib/utils";
 
 function ProjectCardVisual({ project }: { project: PortfolioProject }) {
@@ -274,12 +275,7 @@ export function HomePortfolioShowcase({ limit }: { limit?: number }) {
                 <div className="mt-6 space-y-4">
                   <div className="flex flex-wrap gap-2">
                     {project.technologies.slice(0, 4).map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md border border-[#06162D]/10 bg-[#F3FBFF] px-2.5 py-1 text-[11px] font-medium text-[#06162D]/85"
-                      >
-                        {tech}
-                      </span>
+                      <TechLogoBadge key={tech} name={tech} tone="light" />
                     ))}
                   </div>
 

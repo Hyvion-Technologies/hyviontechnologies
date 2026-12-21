@@ -1,4 +1,5 @@
-import {
+﻿import {
+  Check,
   Code2,
   Layers,
   Megaphone,
@@ -7,6 +8,7 @@ import {
   Store,
 } from "lucide-react";
 import type { ServiceItem } from "@/data/services";
+import { TechLogoBadge } from "./BrandIcons";
 import { cn } from "@/lib/utils";
 
 export function ServiceIconBadge({
@@ -37,66 +39,66 @@ export function ServiceIconBadge({
   );
 }
 
-const SPEC_BLOCKS: Record<
+const SERVICE_TOOLKIT: Record<
   ServiceItem["visualVariant"],
   {
-    header: string;
-    meta: string;
-    rows: { label: string; value: string }[];
+    title: string;
+    tools: string[];
+    deliverables: string[];
   }
 > = {
   code: {
-    header: "WEB ARCHITECTURE",
-    meta: "Next.js / TypeScript",
-    rows: [
-      { label: "Rendering", value: "SSR, SSG & App Router" },
-      { label: "Responsive", value: "Mobile, Tablet & Desktop" },
-      { label: "Codebase", value: "Modular & Type-Safe" },
+    title: "Built With Modern Web Tools",
+    tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js"],
+    deliverables: [
+      "Fast mobile & desktop pages",
+      "Clean HTML & technical SEO tags",
+      "Full Git repository ownership",
     ],
   },
   commerce: {
-    header: "CUSTOM E-COMMERCE",
-    meta: "Bespoke Full-Stack",
-    rows: [
-      { label: "Storefront", value: "Custom-Coded From Scratch" },
-      { label: "Operations", value: "Products, Orders & Inventory" },
-      { label: "Checkout", value: "Direct Payment & Shipping APIs" },
+    title: "Storefront & Payment Stack",
+    tools: ["Next.js", "React", "Node.js", "SQLite / PostgreSQL", "Stripe & JazzCash"],
+    deliverables: [
+      "Custom cart & per-size inventory",
+      "COD, bank transfer & card gateways",
+      "Admin panel for orders & stock",
     ],
   },
   shopify: {
-    header: "SHOPIFY OS 2.0",
-    meta: "Liquid & Metafields",
-    rows: [
-      { label: "Themes", value: "Custom Sections & Blocks" },
-      { label: "Speed", value: "Minimal Third-Party Bloat" },
-      { label: "Handover", value: "Editor-Friendly Admin" },
+    title: "Shopify Online Store 2.0",
+    tools: ["Shopify", "Liquid", "Metafields", "Tailwind CSS", "Stripe"],
+    deliverables: [
+      "Custom editable Liquid sections",
+      "Fast theme with zero app bloat",
+      "Easy admin training on handover",
     ],
   },
   wordpress: {
-    header: "WORDPRESS & ELEMENTOR",
-    meta: "Editorial CMS",
-    rows: [
-      { label: "Templates", value: "Global Design Tokens" },
-      { label: "Structure", value: "Custom Post Types & ACF" },
-      { label: "Care", value: "Updates, Backups & Hardening" },
+    title: "WordPress & Elementor Stack",
+    tools: ["WordPress", "Elementor", "WooCommerce", "ACF", "Security & Caching"],
+    deliverables: [
+      "Global colors & typography setup",
+      "Easy blog & page publishing",
+      "Automated backups & caching",
     ],
   },
   seo: {
-    header: "TECHNICAL & ON-PAGE SEO",
-    meta: "Organic Visibility",
-    rows: [
-      { label: "Crawlability", value: "Sitemaps, Canonicals & Schema" },
-      { label: "Content", value: "Intent-Mapped Keywords" },
-      { label: "Authority", value: "Ethical Off-Page Strategy" },
+    title: "SEO & Search Measurement",
+    tools: ["Google Search Console", "GA4", "Schema JSON-LD", "Core Web Vitals"],
+    deliverables: [
+      "Sitemap, canonicals & crawl fixes",
+      "Buyer-intent keyword mapping",
+      "Clear monthly progress reports",
     ],
   },
   marketing: {
-    header: "DIGITAL MARKETING",
-    meta: "Acquisition & Brand",
-    rows: [
-      { label: "Channels", value: "Search, Social & Paid Media" },
-      { label: "Landing Pages", value: "Message-Matched Funnels" },
-      { label: "Measurement", value: "GA4 & Conversion Attribution" },
+    title: "Ads, Social & Tracking Stack",
+    tools: ["Meta Ads", "Google Ads", "LinkedIn", "GA4", "Meta Conversions API"],
+    deliverables: [
+      "Targeted search & social campaigns",
+      "Pixel & server-side conversion tracking",
+      "Dedicated campaign landing pages",
     ],
   },
 };
@@ -108,36 +110,37 @@ export function ServiceIllustration({
   variant: ServiceItem["visualVariant"];
   className?: string;
 }) {
-  const spec = SPEC_BLOCKS[variant];
+  const kit = SERVICE_TOOLKIT[variant];
 
   return (
     <div
       className={cn(
-        "rounded-xl border border-[#8EDBFF]/20 bg-[#06162D] text-white overflow-hidden min-w-0",
+        "rounded-xl border border-[#8EDBFF]/20 bg-[#081C38] p-5 text-white space-y-4 min-w-0",
         className
       )}
     >
-      <div className="flex flex-col gap-0.5 border-b border-[#8EDBFF]/15 px-4 py-3 font-mono min-w-0">
-        <span className="text-[10px] uppercase tracking-[0.14em] text-[#8EDBFF]/75 break-words">
-          {spec.header}
-        </span>
-        <span className="text-xs font-medium text-[#00D9FF] break-words">
-          {spec.meta}
-        </span>
+      <div className="flex items-center gap-3">
+        <ServiceIconBadge
+          variant={variant}
+          className="h-9 w-9 bg-[#0B2242] border-[#8EDBFF]/25 text-[#00D9FF] shrink-0"
+        />
+        <p className="text-sm font-semibold text-white">{kit.title}</p>
       </div>
-      <div className="divide-y divide-[#8EDBFF]/12 px-4">
-        {spec.rows.map((row) => (
-          <div
-            key={row.label}
-            className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-3 text-xs min-w-0"
-          >
-            <span className="text-[#8EDBFF]/65 shrink-0">{row.label}</span>
-            <span className="font-medium text-white text-right break-words min-w-0">
-              {row.value}
-            </span>
-          </div>
+
+      <div className="flex flex-wrap gap-2">
+        {kit.tools.map((tool) => (
+          <TechLogoBadge key={tool} name={tool} tone="dark" />
         ))}
       </div>
+
+      <ul className="space-y-2 border-t border-[#8EDBFF]/12 pt-3.5 text-xs text-[#E6F7FF]/85">
+        {kit.deliverables.map((item) => (
+          <li key={item} className="flex items-center gap-2">
+            <Check className="h-3.5 w-3.5 shrink-0 text-[#00D9FF]" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

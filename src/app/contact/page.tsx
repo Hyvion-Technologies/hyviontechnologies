@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { Reveal } from "@/components/MotionPrimitives";
+import { SocialIcon } from "@/components/BrandIcons";
 import { ContactForm } from "@/components/ContactForm";
 
 const PAGE_TITLE = "Contact Us";
@@ -160,9 +161,10 @@ export default function ContactPage() {
                       href={soc.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-md border border-[#06162D]/15 bg-[#F3FBFF] px-3.5 py-1.5 text-xs font-medium text-[#06162D] transition-colors hover:border-[#0B5CC2] hover:text-[#0B5CC2]"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-[#06162D]/15 bg-[#F3FBFF] px-3.5 py-1.5 text-xs font-medium text-[#06162D] transition-colors hover:border-[#0B5CC2] hover:text-[#0B5CC2]"
                     >
-                      {soc.name}
+                      <SocialIcon name={soc.name} className="h-3.5 w-3.5" />
+                      <span>{soc.name}</span>
                     </a>
                   ))}
                 </div>

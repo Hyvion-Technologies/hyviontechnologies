@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Info, Mail, MapPin, Phone } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
+import { SocialIcon } from "./BrandIcons";
 import { SERVICES } from "@/data/services";
 import { SITE_CONFIG } from "@/data/site";
 
@@ -125,9 +126,10 @@ export function Footer() {
                   href={soc.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-[#8EDBFF]/25 bg-[#0B2242]/75 px-3.5 py-1.5 text-xs font-medium text-[#8EDBFF] transition hover:border-[#00D9FF] hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#8EDBFF]/25 bg-[#0B2242]/75 px-3.5 py-1.5 text-xs font-medium text-[#8EDBFF] transition hover:border-[#00D9FF] hover:text-white"
                 >
-                  {soc.name}
+                  <SocialIcon name={soc.name} className="h-3.5 w-3.5" />
+                  <span>{soc.name}</span>
                 </a>
               ))}
             </div>
