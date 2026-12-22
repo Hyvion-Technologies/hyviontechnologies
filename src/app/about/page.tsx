@@ -5,25 +5,14 @@ import { ArrowRight } from "lucide-react";
 import { ImageReveal, Reveal, TextReveal } from "@/components/MotionPrimitives";
 import { CTASection } from "@/components/CTASection";
 import { SITE_CONFIG, WHY_CHOOSE_ITEMS } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-const PAGE_TITLE = "About Us";
-const PAGE_DESCRIPTION =
-  "Learn about Hyvion Technologies—our story, leadership, mission, vision, values, and remote engineering team in Lahore, Pakistan.";
-
-export const metadata: Metadata = {
-  title: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-    url: `${SITE_CONFIG.url}/about`,
-  },
-  twitter: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Us",
+  description:
+    "Meet Hyvion Technologies—our founder, mission, values, and remote web engineering team in Lahore, Pakistan building custom websites, stores, and SEO.",
+  path: "/about",
+});
 
 const VALUES = [
   {

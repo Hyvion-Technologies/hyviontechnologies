@@ -10,25 +10,14 @@ import {
   TextReveal,
 } from "@/components/MotionPrimitives";
 import { CTASection } from "@/components/CTASection";
+import { buildPageMetadata } from "@/lib/seo";
 
-const PAGE_TITLE = "Our Process";
-const PAGE_DESCRIPTION =
-  "How Hyvion Technologies takes websites, custom e-commerce stores, Shopify & WordPress builds, and SEO projects from discovery to launch and ongoing growth.";
-
-export const metadata: Metadata = {
-  title: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  alternates: { canonical: "/process" },
-  openGraph: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-    url: `${SITE_CONFIG.url}/process`,
-  },
-  twitter: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Our Process",
+  description:
+    "How Hyvion Technologies takes websites, custom e-commerce, Shopify, WordPress, and SEO projects from discovery to launch and ongoing growth.",
+  path: "/process",
+});
 
 export default function ProcessPage() {
   const breadcrumbJsonLd = {

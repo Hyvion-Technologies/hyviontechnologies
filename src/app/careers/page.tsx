@@ -4,25 +4,14 @@ import { ArrowRight, Mail } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { Reveal } from "@/components/MotionPrimitives";
 import { CTASection } from "@/components/CTASection";
+import { buildPageMetadata } from "@/lib/seo";
 
-const PAGE_TITLE = "Careers";
-const PAGE_DESCRIPTION =
-  "Join Hyvion Technologies. We work remotely from Lahore, Pakistan and welcome open applications from web developers, UI designers, and SEO specialists.";
-
-export const metadata: Metadata = {
-  title: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  alternates: { canonical: "/careers" },
-  openGraph: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-    url: `${SITE_CONFIG.url}/careers`,
-  },
-  twitter: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Careers",
+  description:
+    "Work remotely with Hyvion Technologies from Lahore, Pakistan. Send your CV and portfolio for web engineering, UI design, and SEO roles.",
+  path: "/careers",
+});
 
 export default function CareersPage() {
   const breadcrumbJsonLd = {

@@ -12,6 +12,12 @@ export interface VerifiedTestimonial {
   projectType: string;
 }
 
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://hyviontechnologies.com"
+).replace(/\/+$/, "");
+
+export const CONTACT_EMAIL = "hyviontechnologies@gmail.com";
+
 export const SITE_CONFIG = {
   name: "Hyvion Technologies",
   tagline: "Innovate. Connect. Grow.",
@@ -24,11 +30,10 @@ export const SITE_CONFIG = {
     bio: "As CEO & Founder of Hyvion Technologies, Muhammad Zain Shabbir oversees client partnerships, technical direction, and delivery standards across custom websites, bespoke e-commerce stores, Shopify, WordPress, SEO, and digital marketing.",
   },
   description:
-    "Hyvion Technologies is a Pakistan-based web development and digital agency building custom Next.js websites, e-commerce stores, Shopify and WordPress platforms, SEO, and digital marketing.",
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL || "https://hyviontechnologies.vercel.app",
+    "Hyvion Technologies builds custom Next.js websites, e-commerce stores, Shopify & WordPress sites, and technical SEO from Lahore, Pakistan.",
+  url: SITE_URL,
   contact: {
-    email: "hyviontechnologies@gmail.com",
+    email: CONTACT_EMAIL,
     phone: "+92 315 4909015",
     phoneHref: "tel:+923154909015",
     whatsappNumber: "923154909015",

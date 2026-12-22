@@ -144,7 +144,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       "Bespoke e-commerce stores built from scratch with custom storefronts, tailored cart and checkout flows, product & inventory dashboards, and payment integrations.",
     heroDescription:
-      "Beyond Shopify and WordPress, we engineer fully custom e-commerce stores from the ground up—giving you complete ownership over design, checkout logic, inventory management, and performance.",
+      "We engineer custom e-commerce stores from the ground up with full control over storefront design, checkout logic, inventory management, and speed.",
     introduction:
       "When off-the-shelf store builders limit your pricing rules, catalog structure, or customer experience, a custom-built e-commerce store gives you full control. We design and engineer bespoke B2C and B2B online stores from scratch—combining custom storefronts, tailored admin and inventory workflows, direct payment gateway integrations, and conversion-focused UX without recurring platform restrictions.",
     highlights: [
@@ -244,7 +244,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       "End-to-end Shopify store development, custom theme engineering, tailored app integrations, and speed optimization.",
     heroDescription:
-      "Unlock the full potential of Shopify with custom Liquid themes, tailored storefront features, and lean performance optimization built for growing commerce brands.",
+      "Unlock Shopify Online Store 2.0 with custom Liquid themes, tailored storefront sections, and lean performance built for growing commerce brands.",
     introduction:
       "Shopify provides a reliable commerce backbone, but standing out requires more than activating a default theme. Hyvion Technologies builds custom Shopify storefronts and modular Online Store 2.0 sections that give your brand a bespoke look while keeping day-to-day store management effortless for your team.",
     highlights: [
@@ -444,7 +444,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       "Technical SEO, on-page and off-page optimization, structured keyword research, and long-term organic growth strategy.",
     heroDescription:
-      "We help search engines understand, trust, and prioritize your website through clean technical foundations, intent-driven keyword architecture, and ethical authority building.",
+      "We help search engines crawl, trust, and rank your website through clean technical SEO foundations, intent-driven keywords, and ethical authority.",
     introduction:
       "Sustainable organic search growth isn't about shortcuts—it's about pairing crawlable technical architecture with genuinely helpful, well-structured content. Hyvion Technologies builds comprehensive SEO roadmaps that align your engineering, content, and authority signals with how real customers search.",
     highlights: [
@@ -545,7 +545,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       "Full-funnel digital marketing strategy, social media marketing, targeted paid advertising, and measurable online brand growth.",
     heroDescription:
-      "We combine creative positioning with disciplined campaign management to help your brand reach the right audience, earn attention, and turn interest into lasting demand.",
+      "We pair clear brand positioning with disciplined campaign management to reach the right audience, earn attention, and turn clicks into inquiries.",
     introduction:
       "A great website or product still needs consistent visibility to thrive. Hyvion Technologies builds cohesive digital marketing systems that connect brand messaging, social media presence, paid advertising, and landing page optimization—ensuring every channel reinforces the rest.",
     highlights: [

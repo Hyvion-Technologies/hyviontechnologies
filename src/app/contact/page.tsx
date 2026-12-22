@@ -5,25 +5,14 @@ import { SITE_CONFIG } from "@/data/site";
 import { Reveal } from "@/components/MotionPrimitives";
 import { SocialIcon } from "@/components/BrandIcons";
 import { ContactForm } from "@/components/ContactForm";
+import { buildPageMetadata } from "@/lib/seo";
 
-const PAGE_TITLE = "Contact Us";
-const PAGE_DESCRIPTION =
-  "Start a conversation with Hyvion Technologies. Request a quote for custom website development, e-commerce, Shopify, WordPress, SEO, or digital marketing.";
-
-export const metadata: Metadata = {
-  title: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-    url: `${SITE_CONFIG.url}/contact`,
-  },
-  twitter: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact Us",
+  description:
+    "Start a conversation with Hyvion Technologies. Request a quote for custom websites, e-commerce, Shopify, WordPress, SEO, or digital marketing.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   const breadcrumbJsonLd = {

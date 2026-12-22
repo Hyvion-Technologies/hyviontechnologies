@@ -16,6 +16,7 @@ export interface PortfolioProject {
   gallery?: { src: string; caption: string }[];
   url?: string;
   repoUrl?: string;
+  showRepoLink?: boolean;
   category: Exclude<PortfolioCategory, "All">;
   shortDescription: string;
   summary: string;
@@ -54,11 +55,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     isDemo: false,
     category: "Websites",
     shortDescription:
-      "Corporate website for Z COM Networks Private Limited, an Internet Service Provider delivering high-speed fiber internet for corporate and residential clients.",
+      "Corporate website for Z COM Networks Private Limited, an ISP delivering high-speed fiber internet for corporate and residential clients.",
     summary:
       "Designed and engineered a modern ISP corporate website for Z COM Networks Private Limited, presenting fiber internet plans, business connectivity, uptime reliability, and 24/7 local support with clear navigation across desktop and mobile.",
     url: "https://zcomnetworks.com.pk/",
     repoUrl: "https://github.com/zainshabbir04/zcom-networks",
+    showRepoLink: false,
     image: "/portfolio/zcom-networks/04_fiber.jpg",
     gallery: [
       {
@@ -74,7 +76,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
         caption: "Network Infrastructure & Switching",
       },
       {
-        src: "/portfolio/zcom-networks.png",
+        src: "/portfolio/zcom-networks.jpg",
         caption: "Live Website — zcomnetworks.com.pk",
       },
     ],
@@ -105,15 +107,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     isDemo: false,
     category: "Websites",
     shortDescription:
-      "Enterprise telecom website for Earthlink Broadband (Pvt.) Ltd., showcasing Dedicated Internet Access (DIA), optical fiber, MPLS VPNs, and Managed IT services.",
+      "Enterprise telecom website for Earthlink Broadband showcasing Dedicated Internet Access (DIA), optical fiber, MPLS VPNs, and Managed IT services.",
     summary:
       "Built an enterprise-focused digital presence for Earthlink Broadband (Pvt.) Ltd. to communicate its carrier-grade optical fiber network, 1:1 symmetrical Dedicated Internet Access (DIA), Point-to-Point connectivity, MPLS VPNs, and Cloud & Managed IT solutions.",
     url: "https://earthlink-psi.vercel.app",
     repoUrl: "https://github.com/zainshabbir04/Earthlink",
-    image: "/portfolio/earthlink-broadband.png",
+    showRepoLink: false,
+    image: "/portfolio/earthlink-broadband.jpg",
     gallery: [
       {
-        src: "/portfolio/earthlink-broadband.png",
+        src: "/portfolio/earthlink-broadband.jpg",
         caption: "Live Homepage — Enterprise Fiber",
       },
       {
@@ -156,19 +159,20 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     isDemo: false,
     category: "Websites",
     shortDescription:
-      "Industrial business website for Asghar Engineering Works, highlighting precision engineering components, manufacturing capabilities, quality inspection, and direct inquiry support.",
+      "Industrial website for Asghar Engineering Works showcasing precision CNC engineering, manufacturing capabilities, quality inspection, and B2B inquiries.",
     summary:
       "Developed a clean industrial corporate website for Asghar Engineering Works to present precision engineering components, manufacturing capabilities, quality inspection standards, and direct B2B inquiry support.",
-    url: "https://asgharengineeringworks.vercel.app",
+    url: "https://asgharengineeringworks.com",
     repoUrl: "https://github.com/zainshabbir04/asgharengineeringworks",
-    image: "/portfolio/asghar-engineering-works.png",
+    showRepoLink: false,
+    image: "/portfolio/asghar-engineering-works.jpg",
     gallery: [
       {
-        src: "/portfolio/asghar-engineering-works.png",
+        src: "/portfolio/asghar-engineering-works.jpg",
         caption: "Live Homepage — Industrial Engineering",
       },
       {
-        src: "/portfolio/asghar-engineering-works/02_manufacturing.png",
+        src: "/portfolio/asghar-engineering-works/02_manufacturing.jpg",
         caption: "Precision Manufacturing Floor",
       },
       {
@@ -177,7 +181,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       },
     ],
     client: "Asghar Engineering Works",
-    timeline: "Delivered — Live on Vercel",
+    timeline: "Delivered — Live at asgharengineeringworks.com",
     technologies: ["React", "Vite", "React Router", "Tailwind CSS"],
     objectives: [
       "Establish a trustworthy online presence for industrial precision engineering and manufacturing.",
@@ -193,7 +197,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Added clear call-to-action sections for direct engineering inquiries.",
     ],
     outcomes: [
-      "Live production web presence deployed at asgharengineeringworks.vercel.app.",
+      "Live production web presence deployed at asgharengineeringworks.com.",
     ],
     visualTheme: "editorial-wp",
   },
@@ -203,15 +207,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     isDemo: false,
     category: "E-commerce",
     shortDescription:
-      "Full-stack custom e-commerce store and admin console for Rang e Rosh (rangerosh.com) featuring Pret stitched-suit catalog browsing, per-size inventory control, WhatsApp order confirmation, and Meta/TikTok conversion tracking.",
+      "Full-stack custom e-commerce store and admin console for Rang e Rosh with per-size stock control, WhatsApp confirmation, and Meta/TikTok tracking.",
     summary:
       "A custom-coded online store and operations console for Rang e Rosh (rangerosh.com), a Pakistani ladies' stitched-suit (Pret) brand. Built with a luxury storefront, per-size stock limits, WhatsApp order confirmation workflow, JWT-secured admin console (orders, products, per-size inventory, analytics), and Meta Pixel + server-side Conversions API & TikTok Pixel tracking.",
-    url: "https://rangeroshecommercestore.vercel.app",
+    url: "https://rangerosh.com",
     repoUrl: "https://github.com/zainshabbir04/rangeroshecommercestore",
-    image: "/portfolio/rang-e-rosh-ecommerce.png",
+    showRepoLink: false,
+    image: "/portfolio/rang-e-rosh-ecommerce.jpg",
     gallery: [
       {
-        src: "/portfolio/rang-e-rosh/01_home.png",
+        src: "/portfolio/rang-e-rosh/01_home.jpg",
         caption: "Luxury Storefront Homepage",
       },
       {

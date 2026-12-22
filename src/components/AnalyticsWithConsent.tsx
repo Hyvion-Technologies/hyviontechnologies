@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Script from "next/script";
 import Link from "next/link";
-import { Analytics } from "@vercel/analytics/next";
 
 const CONSENT_KEY = "hyvion_cookie_consent";
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "";
@@ -36,11 +35,11 @@ export function AnalyticsWithConsent() {
     }
   };
 
+  if (!GA_ID) return null;
+
   return (
     <>
-      <Analytics />
-
-      {GA_ID && consent === "accepted" && (
+      {consent === "accepted" && (
         <>
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`}
@@ -52,14 +51,17 @@ export function AnalyticsWithConsent() {
         </>
       )}
 
-      {GA_ID && mounted && consent === "unknown" && (
+      {mounted && consent === "unknown" && (
         <aside
           aria-label="Cookie preference notice"
-          className="fixed bottom-5 left-5 right-20 sm:right-auto sm:max-w-md z-40 rounded-xl border border-[#8EDBFF]/25 bg-[#06162D]/95 p-4 text-xs text-[#8EDBFF] shadow-xl backdrop-blur-md"
+          className="fixed bottom-4 left-4 right-4 sm:right-auto sm:bottom-5 sm:left-5 sm:max-w-md z-50 rounded-xl border border-[#8EDBFF]/25 bg-[#06162D]/95 p-4 text-xs text-[#8EDBFF] shadow-xl backdrop-blur-md"
         >
           <p className="leading-relaxed">
-            We use privacy-friendly analytics cookies to understand site traffic. See our{" "}
-            <Link href="/privacy-policy" className="text-white underline hover:text-[#00D9FF]">
+            We use optional Google Analytics cookies to understand site traffic. See our{" "}
+            <Link
+              href="/privacy-policy"
+              className="text-white underline hover:text-[#00D9FF]"
+            >
               Privacy Policy
             </Link>
             .

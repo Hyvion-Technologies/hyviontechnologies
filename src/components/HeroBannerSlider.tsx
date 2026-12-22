@@ -59,8 +59,8 @@ const HERO_SLIDES: HeroBannerSlide[] = [
       "radial-gradient(ellipse 60% 50% at 85% 0%, rgba(22, 139, 255, 0.16), transparent 65%)",
     visual: {
       siteLabel: "Live Client Website",
-      domainLabel: "asgharengineeringworks.vercel.app",
-      image: "/portfolio/asghar-engineering-works.png",
+      domainLabel: "asgharengineeringworks.com",
+      image: "/portfolio/asghar-engineering-works.jpg",
       imageAlt: "Asghar Engineering Works precision manufacturing website built by Hyvion Technologies",
       projectHref: "/portfolio/asghar-engineering-works",
       projectTitle: "Asghar Engineering Works — Industrial Web",
@@ -89,7 +89,7 @@ const HERO_SLIDES: HeroBannerSlide[] = [
     visual: {
       siteLabel: "Live Client Store",
       domainLabel: "rangerosh.com",
-      image: "/portfolio/rang-e-rosh/01_home.png",
+      image: "/portfolio/rang-e-rosh/01_home.jpg",
       imageAlt: "Rang e Rosh custom online clothing storefront built by Hyvion Technologies",
       projectHref: "/portfolio/rang-e-rosh-ecommerce",
       projectTitle: "Rang e Rosh — Storefront & Admin Panel",
@@ -112,7 +112,7 @@ const HERO_SLIDES: HeroBannerSlide[] = [
     visual: {
       siteLabel: "Live Corporate Build",
       domainLabel: "earthlink-psi.vercel.app",
-      image: "/portfolio/earthlink-broadband.png",
+      image: "/portfolio/earthlink-broadband.jpg",
       imageAlt: "Earthlink Broadband enterprise telecom website built by Hyvion Technologies",
       projectHref: "/portfolio/earthlink-broadband",
       projectTitle: "Earthlink Broadband — Enterprise Fiber",

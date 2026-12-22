@@ -20,7 +20,7 @@ export function CTASection({
   secondaryHref = "/contact#project-inquiry",
 }: CTASectionProps) {
   return (
-    <section className="relative bg-[#06162D] py-20 sm:py-24 border-t border-[#8EDBFF]/15 text-white">
+    <section className="relative bg-[#06162D] py-12 sm:py-24 border-t border-[#8EDBFF]/15 text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end border-t border-[#8EDBFF]/20 pt-10">

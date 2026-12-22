@@ -5,25 +5,14 @@ import { Reveal } from "@/components/MotionPrimitives";
 import { HomePortfolioShowcase } from "@/components/HomePortfolioShowcase";
 import { ClientReviewSection } from "@/components/ClientReviewSection";
 import { CTASection } from "@/components/CTASection";
+import { buildPageMetadata } from "@/lib/seo";
 
-const PAGE_TITLE = "Portfolio & Capabilities";
-const PAGE_DESCRIPTION =
-  "Explore delivered client websites, custom e-commerce platforms, and concept blueprints from Hyvion Technologies across Next.js, Shopify, and WordPress.";
-
-export const metadata: Metadata = {
-  title: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  alternates: { canonical: "/portfolio" },
-  openGraph: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-    url: `${SITE_CONFIG.url}/portfolio`,
-  },
-  twitter: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Portfolio & Capabilities",
+  description:
+    "Explore delivered client websites, custom e-commerce stores, and concept blueprints by Hyvion Technologies across Next.js, Shopify, and WordPress.",
+  path: "/portfolio",
+});
 
 export default function PortfolioPage() {
   const breadcrumbJsonLd = {

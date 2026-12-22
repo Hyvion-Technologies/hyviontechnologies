@@ -22,8 +22,5 @@
       "binding": "WORKER_SELF_REFERENCE",
       "service": "hyviontechnologies"
     }
-  ],
-  "images": {
-    "binding": "IMAGES"
-  }
+  ]
 }

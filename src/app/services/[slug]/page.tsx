@@ -9,6 +9,7 @@ import { ServiceIconBadge, ServiceIllustration } from "@/components/ServiceVisua
 import { ServicePricingBanner } from "@/components/ServicePricingCard";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { CTASection } from "@/components/CTASection";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return SERVICES.map((service) => ({ slug: service.slug }));
@@ -23,22 +24,11 @@ export async function generateMetadata({
   const service = getServiceBySlug(slug);
   if (!service) return { title: "Service Not Found" };
 
-  return {
+  return buildPageMetadata({
     title: service.title,
     description: service.heroDescription,
-    alternates: {
-      canonical: `/services/${service.slug}`,
-    },
-    openGraph: {
-      title: `${service.title} | ${SITE_CONFIG.name}`,
-      description: service.heroDescription,
-      url: `${SITE_CONFIG.url}/services/${service.slug}`,
-    },
-    twitter: {
-      title: `${service.title} | ${SITE_CONFIG.name}`,
-      description: service.heroDescription,
-    },
-  };
+    path: `/services/${service.slug}`,
+  });
 }
 
 export default async function ServiceDetailPage({

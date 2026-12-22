@@ -6,25 +6,14 @@ import { SITE_CONFIG } from "@/data/site";
 import { Reveal, TextReveal } from "@/components/MotionPrimitives";
 import { ServiceIconBadge, ServiceIllustration } from "@/components/ServiceVisual";
 import { CTASection } from "@/components/CTASection";
+import { buildPageMetadata } from "@/lib/seo";
 
-const PAGE_TITLE = "Services";
-const PAGE_DESCRIPTION =
-  "Explore Hyvion Technologies services: Custom Website Development, E-commerce Development, Shopify Development, WordPress Development, SEO, and Digital Marketing.";
-
-export const metadata: Metadata = {
-  title: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  alternates: { canonical: "/services" },
-  openGraph: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-    url: `${SITE_CONFIG.url}/services`,
-  },
-  twitter: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Services",
+  description:
+    "Explore Hyvion Technologies services: custom Next.js websites, e-commerce stores, Shopify, WordPress, technical SEO, and digital marketing.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   const breadcrumbJsonLd = {

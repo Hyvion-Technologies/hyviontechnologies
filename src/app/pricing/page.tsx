@@ -4,25 +4,14 @@ import { GENERAL_FAQS } from "@/data/faq";
 import { PricingExperience } from "@/components/PricingExperience";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Reveal } from "@/components/MotionPrimitives";
+import { buildPageMetadata } from "@/lib/seo";
 
-const PAGE_TITLE = "Pricing & Packages";
-const PAGE_DESCRIPTION =
-  "Transparent PKR and USD pricing for custom websites, Next.js apps, e-commerce stores, Shopify, WordPress, SEO, and digital marketing from Hyvion Technologies.";
-
-export const metadata: Metadata = {
-  title: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  alternates: { canonical: "/pricing" },
-  openGraph: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-    url: `${SITE_CONFIG.url}/pricing`,
-  },
-  twitter: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Pricing & Packages",
+  description:
+    "Transparent PKR and USD pricing for custom websites, Next.js apps, e-commerce stores, Shopify, WordPress, SEO, and marketing by Hyvion Technologies.",
+  path: "/pricing",
+});
 
 export default function PricingPage() {
   const breadcrumbJsonLd = {

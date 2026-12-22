@@ -29,22 +29,37 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
-  if (!project) return { title: "Case Study Not Found" };
+  if (!project) return { title: "Project Not Found" };
 
-  const title = `${project.title} — Case Study`;
+  const title = project.isDemo
+    ? `${project.title} — Demo Concept`
+    : `${project.title} — Case Study`;
+  const ogImage = project.image || "/og-image.png";
 
   return {
     title,
     description: project.shortDescription,
     alternates: { canonical: `/portfolio/${project.slug}` },
     openGraph: {
+      type: "article",
+      siteName: SITE_CONFIG.name,
       title: `${title} | ${SITE_CONFIG.name}`,
       description: project.shortDescription,
       url: `${SITE_CONFIG.url}/portfolio/${project.slug}`,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: `${project.title} preview`,
+        },
+      ],
     },
     twitter: {
+      card: "summary_large_image",
       title: `${title} | ${SITE_CONFIG.name}`,
       description: project.shortDescription,
+      images: [ogImage],
     },
   };
 }
@@ -136,7 +151,7 @@ export default async function CaseStudyDetailPage({
                 </div>
               </div>
 
-              {(project.url || project.repoUrl) && (
+              {(project.url || (project.showRepoLink && project.repoUrl)) && (
                 <div className="flex flex-wrap gap-3 pt-2">
                   {project.url && (
                     <a
@@ -149,7 +164,7 @@ export default async function CaseStudyDetailPage({
                       <ArrowRight className="h-4 w-4 -rotate-45" />
                     </a>
                   )}
-                  {project.repoUrl && (
+                  {project.showRepoLink && project.repoUrl && (
                     <a
                       href={project.repoUrl}
                       target="_blank"

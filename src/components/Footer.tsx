@@ -43,7 +43,7 @@ export function Footer() {
 
   return (
     <footer className="bg-[#06162D] text-white border-t border-[#8EDBFF]/15">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pt-16 sm:pb-10">
         {/* Top Row: Newsletter Bar */}
         <div className="mb-14 grid gap-6 rounded-xl border border-[#8EDBFF]/15 bg-[#081C38] p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">

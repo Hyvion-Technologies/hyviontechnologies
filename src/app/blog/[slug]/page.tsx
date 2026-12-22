@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Calendar, Clock, Tag } from "lucide-react";
 import { BLOG_ARTICLES, getArticleBySlug } from "@/data/blog";
 import { SITE_CONFIG } from "@/data/site";
 import { CTASection } from "@/components/CTASection";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return BLOG_ARTICLES.map((article) => ({ slug: article.slug }));
@@ -19,22 +20,13 @@ export async function generateMetadata({
   const article = getArticleBySlug(slug);
   if (!article) return { title: "Article Not Found" };
 
-  return {
+  return buildPageMetadata({
     title: article.title,
     description: article.excerpt,
-    alternates: { canonical: `/blog/${article.slug}` },
-    openGraph: {
-      type: "article",
-      title: `${article.title} | ${SITE_CONFIG.name}`,
-      description: article.excerpt,
-      url: `${SITE_CONFIG.url}/blog/${article.slug}`,
-      publishedTime: article.publishedAt,
-    },
-    twitter: {
-      title: `${article.title} | ${SITE_CONFIG.name}`,
-      description: article.excerpt,
-    },
-  };
+    path: `/blog/${article.slug}`,
+    type: "article",
+    publishedTime: article.publishedAt,
+  });
 }
 
 export default async function BlogDetailPage({

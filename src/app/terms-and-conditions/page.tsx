@@ -1,24 +1,13 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-const PAGE_TITLE = "Terms & Conditions";
-const PAGE_DESCRIPTION =
-  "Terms and Conditions for working with Hyvion Technologies—covering project scope, payments, revisions, refunds, intellectual property ownership, and support.";
-
-export const metadata: Metadata = {
-  title: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  alternates: { canonical: "/terms-and-conditions" },
-  openGraph: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-    url: `${SITE_CONFIG.url}/terms-and-conditions`,
-  },
-  twitter: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Terms & Conditions",
+  description:
+    "Terms and Conditions for working with Hyvion Technologies—covering project scope, payments, revisions, refunds, IP ownership, and support.",
+  path: "/terms-and-conditions",
+});
 
 export default function TermsPage() {
   const breadcrumbJsonLd = {

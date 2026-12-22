@@ -32,7 +32,7 @@ export function FaqAccordion({ faqs }: { faqs: FAQItem[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="flex w-full items-center justify-between gap-4 p-5 sm:p-6 text-left font-display text-base sm:text-lg font-semibold text-[#06162D]"
+                className="flex w-full items-center justify-between gap-3 p-4 sm:p-6 text-left font-display text-sm sm:text-lg font-semibold text-[#06162D]"
               >
                 <span className="flex items-center gap-3">
                   <HelpCircle className="h-5 w-5 shrink-0 text-[#0B5CC2]" />

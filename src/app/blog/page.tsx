@@ -3,25 +3,14 @@ import { SITE_CONFIG } from "@/data/site";
 import { Reveal } from "@/components/MotionPrimitives";
 import { BlogExplorer } from "@/components/BlogExplorer";
 import { CTASection } from "@/components/CTASection";
+import { buildPageMetadata } from "@/lib/seo";
 
-const PAGE_TITLE = "Blog & Insights";
-const PAGE_DESCRIPTION =
-  "Read technical insights and practical guides from Hyvion Technologies on custom web engineering, Shopify, WordPress, technical SEO, and digital marketing.";
-
-export const metadata: Metadata = {
-  title: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  alternates: { canonical: "/blog" },
-  openGraph: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-    url: `${SITE_CONFIG.url}/blog`,
-  },
-  twitter: {
-    title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
-    description: PAGE_DESCRIPTION,
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Blog & Insights",
+  description:
+    "Practical engineering guides from Hyvion Technologies on custom Next.js websites, Shopify, WordPress, technical SEO, and digital marketing.",
+  path: "/blog",
+});
 
 export default function BlogPage() {
   const breadcrumbJsonLd = {

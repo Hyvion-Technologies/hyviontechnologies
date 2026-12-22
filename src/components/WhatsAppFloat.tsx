@@ -1,15 +1,21 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { SITE_CONFIG } from "@/data/site";
 
 export function WhatsAppFloat() {
+  const pathname = usePathname();
+
+  // Hide on /contact where WhatsApp is already shown inline in Direct Channels
+  if (pathname === "/contact") return null;
+
   return (
     <a
       href={SITE_CONFIG.contact.whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Hyvion Technologies on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full bg-[#0E7A3E] px-4 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_-8px_rgba(6,22,45,0.55)] ring-1 ring-white/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0A6432] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06162D]"
+      className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#0E7A3E] p-3 sm:px-4 sm:py-3 text-sm font-semibold text-white shadow-[0_12px_32px_-8px_rgba(6,22,45,0.55)] ring-1 ring-white/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0A6432] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06162D]"
     >
       <svg
         viewBox="0 0 24 24"

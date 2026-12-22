@@ -227,7 +227,7 @@ export function HomePortfolioShowcase({ limit }: { limit?: number }) {
       </div>
 
       {/* Project Cards Grid */}
-      <div className="grid gap-8 md:grid-cols-2">
+      <div className="grid gap-5 sm:gap-8 md:grid-cols-2">
         {visibleProjects.map((project) => {
           const target = getProjectHref(project);
           return (
@@ -237,7 +237,7 @@ export function HomePortfolioShowcase({ limit }: { limit?: number }) {
             >
               <ProjectCardVisual project={project} />
 
-              <div className="flex flex-1 flex-col justify-between p-6">
+              <div className="flex flex-1 flex-col justify-between p-4 sm:p-6">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -272,10 +272,15 @@ export function HomePortfolioShowcase({ limit }: { limit?: number }) {
                   </p>
                 </div>
 
-                <div className="mt-6 space-y-4">
+                <div className="mt-5 sm:mt-6 space-y-4">
                   <div className="flex flex-wrap gap-2">
-                    {project.technologies.slice(0, 4).map((tech) => (
-                      <TechLogoBadge key={tech} name={tech} tone="light" />
+                    {project.technologies.slice(0, 4).map((tech, idx) => (
+                      <TechLogoBadge
+                        key={tech}
+                        name={tech}
+                        tone="light"
+                        className={idx === 3 ? "hidden sm:inline-flex" : undefined}
+                      />
                     ))}
                   </div>
 
@@ -284,7 +289,7 @@ export function HomePortfolioShowcase({ limit }: { limit?: number }) {
                       href={`/portfolio/${project.slug}`}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#06162D] hover:text-[#0B5CC2] transition-colors"
                     >
-                      View Case Study
+                      {project.isDemo ? "View Demo Concept" : "View Case Study"}
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                     </Link>
                     {target.external && (

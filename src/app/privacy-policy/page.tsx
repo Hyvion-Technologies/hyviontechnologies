@@ -3,20 +3,25 @@ import { SITE_CONFIG } from "@/data/site";
 
 const PAGE_TITLE = "Privacy Policy";
 const PAGE_DESCRIPTION =
-  "Privacy Policy for Hyvion Technologies covering contact form inquiries, newsletter subscriptions, analytics cookies, and data protection practices.";
+  "Privacy Policy for Hyvion Technologies covering contact form inquiries, newsletter signups, optional analytics cookies, and Cloudflare hosting.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   alternates: { canonical: "/privacy-policy" },
   openGraph: {
+    type: "website",
+    siteName: SITE_CONFIG.name,
     title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
     description: PAGE_DESCRIPTION,
     url: `${SITE_CONFIG.url}/privacy-policy`,
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${PAGE_TITLE} | ${SITE_CONFIG.name}` }],
   },
   twitter: {
+    card: "summary_large_image",
     title: `${PAGE_TITLE} | ${SITE_CONFIG.name}`,
     description: PAGE_DESCRIPTION,
+    images: ["/og-image.png"],
   },
 };
 
@@ -86,16 +91,16 @@ export default function PrivacyPolicyPage() {
               3. Cookies &amp; Analytics
             </h2>
             <p>
-              This website uses privacy-focused Vercel Analytics to understand overall traffic patterns and page performance without tracking personally identifiable profiles. If Google Analytics (GA4) is enabled, analytics cookies are loaded only after you provide consent via our cookie notice. Your display preferences (such as PKR/USD currency selection and cookie choice) are stored locally in your browser.
+              By default, this website does not load third-party analytics tracking cookies. If Google Analytics 4 (GA4) is enabled, analytics scripts and cookies are loaded only after you accept via our cookie notice, with IP anonymization enabled. Essential browser storage (<code>localStorage</code>) is used solely to remember your display currency (PKR or USD) and your cookie preference.
             </p>
           </div>
 
           <div>
             <h2 className="text-xl font-bold text-[#06162D] mb-2">
-              4. Third-Party Service Providers
+              4. Hosting &amp; Third-Party Service Providers
             </h2>
             <p>
-              Form submissions are transmitted securely over HTTPS and routed through vetted infrastructure providers (such as Vercel for hosting and Resend for transactional email delivery) solely to deliver your message to our team.
+              This website is hosted on <strong>Cloudflare Workers</strong>, which processes standard technical request logs (such as IP address and request metadata) to deliver pages securely and protect against abuse. Form submissions (project inquiries, newsletter signups, and client reviews) are transmitted over HTTPS and delivered to our team via <strong>Resend</strong> (or an optional configured webhook endpoint) strictly to handle your request.
             </p>
           </div>
 

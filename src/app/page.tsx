@@ -150,9 +150,9 @@ export default function HomePage() {
       <TechStackStrip />
 
       {/* ABOUT / CORE DISCIPLINES */}
-      <section className="bg-white py-20 sm:py-28 border-b border-[#06162D]/10">
+      <section className="bg-white py-12 sm:py-24 border-b border-[#06162D]/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-14 lg:grid-cols-12 items-start">
+          <div className="grid gap-8 lg:gap-14 lg:grid-cols-12 items-start">
             <Reveal className="lg:col-span-6 space-y-6">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
                 About Hyvion
@@ -219,7 +219,7 @@ export default function HomePage() {
               ].map((row) => (
                 <StaggerItem
                   key={row.num}
-                  className="py-6 flex items-start gap-5 transition-transform duration-200 hover:translate-x-1"
+                  className="py-3.5 sm:py-6 flex items-start gap-4 sm:gap-5 transition-transform duration-200 hover:translate-x-1"
                 >
                   <span className="font-mono text-xs font-semibold text-[#0B5CC2] pt-1">
                     {row.num}
@@ -240,9 +240,9 @@ export default function HomePage() {
       </section>
 
       {/* SERVICES SECTION */}
-      <section className="bg-[#F3FBFF] py-20 sm:py-28">
+      <section className="bg-[#F3FBFF] py-12 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-14">
             <div className="max-w-2xl">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
                 Services
@@ -274,7 +274,7 @@ export default function HomePage() {
             {/* Row 1: Featured 2-Column Split */}
             <div className="grid gap-6 lg:grid-cols-12">
               <Reveal className="lg:col-span-7">
-                <div className="h-full rounded-2xl bg-[#06162D] p-7 sm:p-8 text-white flex flex-col justify-between gap-6 border border-[#8EDBFF]/15 transition-all duration-300 hover:-translate-y-1 hover:border-[#00D9FF]/40">
+                <div className="h-full rounded-2xl bg-[#06162D] p-5 sm:p-8 text-white flex flex-col justify-between gap-5 sm:gap-6 border border-[#8EDBFF]/15 transition-all duration-300 hover:-translate-y-1 hover:border-[#00D9FF]/40">
                   <div className="grid gap-6 sm:grid-cols-12 items-start">
                     <div className="sm:col-span-7 space-y-4">
                       <ServiceIconBadge
@@ -296,7 +296,7 @@ export default function HomePage() {
                         ))}
                       </ul>
                     </div>
-                    <div className="sm:col-span-5">
+                    <div className="hidden sm:block sm:col-span-5">
                       <ServiceIllustration variant="code" />
                     </div>
                   </div>
@@ -316,7 +316,7 @@ export default function HomePage() {
               </Reveal>
 
               <Reveal delay={0.08} className="lg:col-span-5">
-                <div className="h-full rounded-2xl bg-white p-7 sm:p-8 border border-[#06162D]/10 glow-border-hover flex flex-col justify-between gap-6">
+                <div className="h-full rounded-2xl bg-white p-5 sm:p-8 border border-[#06162D]/10 glow-border-hover flex flex-col justify-between gap-5 sm:gap-6">
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <ServiceIconBadge variant={ecommerce.visualVariant} />
@@ -357,7 +357,7 @@ export default function HomePage() {
               {[shopify, wordpress, seo, marketing].map((service) => (
                 <StaggerItem
                   key={service.slug}
-                  className="group grid gap-5 p-6 sm:p-7 lg:grid-cols-12 lg:items-center transition-colors hover:bg-[#F3FBFF]/75"
+                  className="group grid gap-3 sm:gap-5 p-4 sm:p-7 lg:grid-cols-12 lg:items-center transition-colors hover:bg-[#F3FBFF]/75"
                 >
                   <div className="lg:col-span-4 flex items-center gap-4">
                     <ServiceIconBadge
@@ -373,7 +373,7 @@ export default function HomePage() {
                       </h3>
                     </div>
                   </div>
-                  <p className="lg:col-span-5 text-sm leading-relaxed text-[#06162D]/78">
+                  <p className="lg:col-span-5 text-sm leading-relaxed text-[#06162D]/78 line-clamp-2 sm:line-clamp-none">
                     {service.shortDescription}
                   </p>
                   <div className="lg:col-span-3 flex lg:justify-end">
@@ -393,9 +393,9 @@ export default function HomePage() {
       </section>
 
       {/* WHY CHOOSE HYVION */}
-      <section className="bg-white py-20 sm:py-28 border-t border-[#06162D]/10">
+      <section className="bg-white py-12 sm:py-24 border-t border-[#06162D]/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-12">
+          <div className="grid gap-8 sm:gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <Reveal className="lg:sticky lg:top-28 space-y-4">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
@@ -410,10 +410,10 @@ export default function HomePage() {
               </Reveal>
             </div>
 
-            <StaggerContainer className="lg:col-span-8 grid gap-x-10 gap-y-10 sm:grid-cols-2">
+            <StaggerContainer className="lg:col-span-8 grid gap-x-8 gap-y-5 sm:gap-x-10 sm:gap-y-10 sm:grid-cols-2">
               {WHY_CHOOSE_ITEMS.map((item, idx) => (
                 <StaggerItem key={item.id}>
-                  <div className="border-t border-[#06162D]/15 pt-5 space-y-2.5 transition-colors hover:border-[#0B5CC2]/55">
+                  <div className="border-t border-[#06162D]/15 pt-3.5 sm:pt-5 space-y-1.5 sm:space-y-2.5 transition-colors hover:border-[#0B5CC2]/55">
                     <span className="font-mono text-xs font-semibold text-[#0B5CC2]">
                       0{idx + 1} / {item.tag}
                     </span>
@@ -434,10 +434,10 @@ export default function HomePage() {
       {/* OUR PROCESS */}
       <section
         id="process"
-        className="scroll-mt-20 bg-[#06162D] py-20 sm:py-28 text-white"
+        className="scroll-mt-20 bg-[#06162D] py-12 sm:py-24 text-white"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-2xl mb-12">
+          <Reveal className="max-w-2xl mb-8 sm:mb-12">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8EDBFF]">
               Our Process
             </p>
@@ -467,9 +467,9 @@ export default function HomePage() {
       </section>
 
       {/* PORTFOLIO / CAPABILITIES SECTION */}
-      <section className="bg-white py-20 sm:py-28">
+      <section className="bg-white py-12 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-10">
             <Reveal className="max-w-2xl">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
                 Portfolio &amp; Capabilities
@@ -553,9 +553,9 @@ export default function HomePage() {
       )}
 
       {/* HOMEPAGE FAQ SECTION */}
-      <section className="bg-[#F3FBFF] py-20 sm:py-24 border-t border-[#06162D]/10">
+      <section className="bg-[#F3FBFF] py-12 sm:py-24 border-t border-[#06162D]/10">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="text-center mb-12 space-y-3">
+          <Reveal className="text-center mb-8 sm:mb-12 space-y-2.5 sm:space-y-3">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
               Common Questions
             </p>
