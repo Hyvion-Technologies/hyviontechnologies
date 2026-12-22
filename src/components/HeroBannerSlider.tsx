@@ -16,6 +16,7 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import { TechLogoBadge } from "./BrandIcons";
+import { HeroBackdrop3D } from "./HeroBackdrop3D";
 import { SITE_CONFIG } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -202,7 +203,8 @@ export function HeroBannerSlider() {
         backgroundImage: `${activeSlide.accentGlow}, linear-gradient(180deg, #06162D 0%, #081C38 100%)`,
       }}
     >
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <HeroBackdrop3D activeSlideIndex={activeIndex} />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Main Hero Slide Content */}
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -248,8 +250,8 @@ export function HeroBannerSlider() {
             </div>
 
             {/* Right Real Client Project Banner Frame */}
-            <div className="lg:col-span-6 min-w-0">
-              <div className="relative mx-auto w-full max-w-[580px] overflow-hidden rounded-2xl border border-[#8EDBFF]/20 bg-[#081C38] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)]">
+            <div className="lg:col-span-6 min-w-0 [perspective:1200px]">
+              <div className="relative mx-auto w-full max-w-[580px] overflow-hidden rounded-2xl border border-[#8EDBFF]/25 bg-[#081C38]/95 shadow-[0_28px_70px_-24px_rgba(0,217,255,0.22)] transition-transform duration-500 ease-out hover:[transform:rotateY(-2deg)_rotateX(1.5deg)_translateY(-4px)]">
                 {/* Clean browser window bar */}
                 <div className="flex items-center justify-between gap-2 border-b border-[#8EDBFF]/12 px-4 py-2.5 text-xs text-[#8EDBFF]/80">
                   <div className="flex items-center gap-2">
