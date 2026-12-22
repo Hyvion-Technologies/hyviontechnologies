@@ -134,17 +134,45 @@
   }
 }
 
+@keyframes heroOrbDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(36px, 24px, 0) scale(1.08);
+  }
+}
+
+@keyframes heroOrbDriftReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-32px, -22px, 0) scale(1.06);
+  }
+}
+
+.hero-orb-drift {
+  animation: heroOrbDrift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-orb-drift-reverse {
+  animation: heroOrbDriftReverse 17s ease-in-out infinite;
+  will-change: transform;
+}
+
 .hero-3d-grid-plane {
   background-image:
-    linear-gradient(to right, rgba(0, 217, 255, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(22, 139, 255, 0.16) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 217, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 139, 255, 0.24) 1px, transparent 1px);
   background-size: 56px 56px;
-  animation: heroGridGlide 3.6s linear infinite;
+  animation: heroGridGlide 3.2s linear infinite;
   will-change: background-position;
 }
 
 .hero-light-beam {
-  animation: heroBeamSweep 11s ease-in-out infinite;
+  animation: heroBeamSweep 9.5s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
@@ -155,7 +183,9 @@
   }
 
   .hero-3d-grid-plane,
-  .hero-light-beam {
+  .hero-light-beam,
+  .hero-orb-drift,
+  .hero-orb-drift-reverse {
     animation: none;
   }
 }
